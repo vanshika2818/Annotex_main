@@ -279,7 +279,7 @@ Each of these is deliberate, and reversing one has a real monthly price:
 - **Recovery point is 24 hours.** The nightly `pg_dump` at 03:30 UTC is the only
   one. Uploads have the same exposure — they are on local disk, not S3.
 - **Changing `domain` requires rebuilding the frontend image.**
-  `NEXT_PUBLIC_API_BASE_URL` is inlined into the browser bundle at build time,
+  `NEXT_API_BASE_URL` is inlined into the browser bundle at build time,
   so a `terraform apply` alone leaves the old host compiled in.
 - **Secrets are in Terraform state** in plaintext (`random_password` →
   `aws_ssm_parameter`). The state bucket is private, encrypted and versioned,

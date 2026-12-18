@@ -129,7 +129,7 @@ Notes:
 - Backend runs Prisma migrations at startup using `prisma migrate deploy`, which reads
   `DIRECT_URL` (not `DATABASE_URL`). Both are set in the compose file.
 - Backend refuses to start in production when required env vars are missing or JWT secrets are left on insecure defaults.
-- `NEXT_PUBLIC_API_BASE_URL` is compiled into the frontend bundle at **build** time, so
+- `NEXT_API_BASE_URL` is compiled into the frontend bundle at **build** time, so
   changing it requires a rebuild, not just a restart.
 - The first Admin must be promoted directly in the database — signup cannot grant the
   admin role. See [DEPLOYMENT.md](DEPLOYMENT.md#part-4--make-yourself-an-admin).

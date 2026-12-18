@@ -11,7 +11,7 @@ root_volume_gb = 16
 
 // Empty derives an sslip.io hostname from the Elastic IP, which needs no DNS.
 // Setting a real domain here also requires rebuilding the frontend image, since
-// NEXT_PUBLIC_API_BASE_URL is inlined at build time.
+// NEXT_API_BASE_URL is inlined at build time.
 domain = ""
 
 // Hostnames that 301-redirect to `domain` instead of serving the app, and are

@@ -29,7 +29,7 @@ locals {
       JWT_EXPIRES_IN           = "24h"
       JWT_REFRESH_EXPIRES_IN   = "7d"
       CORS_ORIGIN              = local.base_url
-      NEXT_PUBLIC_API_BASE_URL = "${local.base_url}/api/v1"
+      NEXT_API_BASE_URL = "${local.base_url}/api/v1"
       NEXTAUTH_URL             = local.base_url
       BLOCKCHAIN_NETWORK       = var.blockchain_network
       SOLANA_RPC_URL           = var.solana_rpc_url

@@ -86,7 +86,7 @@ verify() {
   check "https serving"         bash -c "curl -fsS -o /dev/null https://$HOST"
   # No -f here: we WANT the 4xx. It proves the API is reachable over HTTPS and
   # validating input, which is what breaks when the frontend was built without
-  # NEXT_PUBLIC_API_BASE_URL.
+  # NEXT_API_BASE_URL.
   check "api reachable (https)"  bash -c "curl -sS -o /dev/null -w '%{http_code}' -X POST https://$HOST/api/v1/auth/login | grep -qE '^(400|401|422)$'"
   check "ports loopback-only"   bash -c "! ss -tln | grep -qE '0\.0\.0\.0:(3000|5000|5433)'"
   check "cert auto-renew"       sudo certbot renew --dry-run
@@ -213,7 +213,7 @@ LOG_LEVEL=info
 # Without it, backups live only on this instance's disk.
 S3_BUCKET=
 
-NEXT_PUBLIC_API_BASE_URL=https://$HOST/api/v1
+NEXT_API_BASE_URL=https://$HOST/api/v1
 NEXTAUTH_URL=https://$HOST
 NEXTAUTH_SECRET=$(openssl rand -hex 32)
 EOF
@@ -225,7 +225,7 @@ else
 fi
 
 # --------------------------------------------------------------- 5. build
-# NEXT_PUBLIC_API_BASE_URL is compiled into the browser bundle here, before the
+# NEXT_API_BASE_URL is compiled into the browser bundle here, before the
 # certificate exists. That is fine, it is only a string, and it means one build
 # instead of two.
 say "Building and starting containers"

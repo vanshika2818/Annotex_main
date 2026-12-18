@@ -103,7 +103,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:5000/api/v1}
+        NEXT_API_BASE_URL: ${NEXT_API_BASE_URL:-http://localhost:5000/api/v1}
     restart: unless-stopped
     logging: *default-logging
     depends_on:
@@ -112,7 +112,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
-      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:5000/api/v1}
+      NEXT_API_BASE_URL: ${NEXT_API_BASE_URL:-http://localhost:5000/api/v1}
       NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3000}
       NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
     ports:

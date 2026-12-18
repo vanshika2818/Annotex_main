@@ -85,7 +85,7 @@ Detailed in `DEPLOYMENT.md` (and `deploy/ec2-bootstrap.sh`):
 - **Environment Variables**:
   - `DIRECT_URL`: Used by Prisma migrations (`prisma migrate deploy`).
   - `DATABASE_URL`: Connection string used by backend application.
-  - `NEXT_PUBLIC_API_BASE_URL`: Compiled into the frontend bundle at **build** time.
+  - `NEXT_API_BASE_URL`: Compiled into the frontend bundle at **build** time.
 - **Nginx & SSL**:
   - Let's Encrypt SSL via Certbot.
   - Reverse proxy blocks, proxy headers (`X-Forwarded-For`, `X-Forwarded-Proto`), client max body size 20M for dataset uploads.
@@ -163,7 +163,7 @@ cd frontend && npm run build   # next build (creates standalone bundle)
 1. **TypeScript ESM**: In `backend/src/`, all relative imports MUST include the `.js` extension (e.g., `import { prisma } from "./lib/prisma.js";`).
 2. **Never Edit Generated Code**: Never hand-edit files in `backend/src/generated/prisma`. Modify `schema.prisma` and run `npm run prisma:migrate`.
 3. **Protect Secrets**: Never hardcode private keys, JWT secrets, database passwords, or production credentials in source code.
-4. **Frontend API URL**: Changing `NEXT_PUBLIC_API_BASE_URL` requires a complete frontend rebuild (`npm run build`), not just a container restart.
+4. **Frontend API URL**: Changing `NEXT_API_BASE_URL` requires a complete frontend rebuild (`npm run build`), not just a container restart.
 5. **Admin Role Promotion**: The signup endpoint never creates admins. First admin must be promoted via DB:
    ```sql
    UPDATE users SET role = 'admin' WHERE email = 'admin@annotex.com';

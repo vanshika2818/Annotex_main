@@ -110,7 +110,7 @@ resource "aws_iam_role_policy" "github_actions" {
         # before building the image.
         Effect   = "Allow"
         Action   = ["ssm:GetParameter"]
-        Resource = "arn:aws:ssm:${var.region}:${local.account_id}:parameter${local.ssm_prefix}/NEXT_PUBLIC_API_BASE_URL"
+        Resource = "arn:aws:ssm:${var.region}:${local.account_id}:parameter${local.ssm_prefix}/NEXT_API_BASE_URL"
       },
     ]
   })

@@ -30,7 +30,7 @@ jobs:
       # On main the build-push job builds this image for real, so only validate
       # the Dockerfile on pull requests.
       - if: github.event_name == 'pull_request'
-        run: docker build -t annotex-frontend:ci --build-arg NEXT_PUBLIC_API_BASE_URL=http://localhost:5000/api/v1 .
+        run: docker build -t annotex-frontend:ci --build-arg NEXT_API_BASE_URL=http://localhost:5000/api/v1 .
 
   backend:
     runs-on: ubuntu-latest
@@ -132,11 +132,11 @@ jobs:
           context: ./frontend
           push: true
           tags: ${{ steps.ecr.outputs.registry }}/annotex/frontend:${{ steps.meta.outputs.tag }}
-          # NEXT_PUBLIC_API_BASE_URL is inlined into the browser bundle here, so
+          # NEXT_API_BASE_URL is inlined into the browser bundle here, so
           # the image is environment-specific. Getting it wrong fails silently:
           # the site loads and every XHR goes to localhost:5000.
           build-args: |
-            NEXT_PUBLIC_API_BASE_URL=${{ vars.PUBLIC_API_BASE_URL }}
+            NEXT_API_BASE_URL=${{ vars.PUBLIC_API_BASE_URL }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 

@@ -248,7 +248,7 @@ There is one check a script cannot do for you, and it is the important one:
 > `YOUR-ELASTIC-IP.sslip.io/api/v1/...`.
 >
 > **If you see requests to `localhost:5000`, the frontend was built without
-> `NEXT_PUBLIC_API_BASE_URL`.** The site will look fine and load its pages, but every
+> `NEXT_API_BASE_URL`.** The site will look fine and load its pages, but every
 > logged-in feature will fail, because the browser is trying to reach a server on the
 > visitor's own machine. See [Troubleshooting](#troubleshooting).
 
@@ -388,7 +388,7 @@ domains.
 2. **Environment**: edit `~/Annotex/.env.production` and change all three URLs:
    ```ini
    CORS_ORIGIN=https://yourdomain.com
-   NEXT_PUBLIC_API_BASE_URL=https://yourdomain.com/api/v1
+   NEXT_API_BASE_URL=https://yourdomain.com/api/v1
    NEXTAUTH_URL=https://yourdomain.com
    ```
 
@@ -501,7 +501,7 @@ sudo docker compose --env-file .env.production -f docker-compose.prod.yml logs b
 ### The site loads but login and dashboards fail
 
 Check the DevTools Network tab. If requests go to `localhost:5000`, the frontend was built
-without the API URL. Confirm `NEXT_PUBLIC_API_BASE_URL` is set in `.env.production`, then
+without the API URL. Confirm `NEXT_API_BASE_URL` is set in `.env.production`, then
 **rebuild** — restarting is not enough, because the value is compiled in at build time:
 
 ```bash
@@ -627,7 +627,7 @@ PAYOUT_TOKEN_MINT=
 
 LOG_LEVEL=info
 
-NEXT_PUBLIC_API_BASE_URL=https://HOST/api/v1
+NEXT_API_BASE_URL=https://HOST/api/v1
 NEXTAUTH_URL=https://HOST
 NEXTAUTH_SECRET=<a third random>
 ```
