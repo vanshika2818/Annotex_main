@@ -22,6 +22,39 @@ type NextAuthUser = AuthUser & {
 const nextAuthSecret = process.env.NEXTAUTH_SECRET ?? process.env.AUTH_SECRET ?? "annotex-local-dev-secret";
 const TOKEN_EXPIRY_SKEW_MS = 30_000;
 
+function getSafeDiagnosticError(error: unknown, sensitiveUrl?: string): { name: string; message: string } {
+  const rawName = error instanceof Error ? error.name : "Error";
+  const name = /^[A-Za-z][A-Za-z0-9._-]{0,63}$/.test(rawName) ? rawName : "Error";
+  const rawMessage = error instanceof Error ? error.message : "Unknown error";
+  const message = (sensitiveUrl ? rawMessage.split(sensitiveUrl).join("[redacted-url]") : rawMessage)
+    .replace(/https?:\/\/[^\s"'<>]+/gi, "[redacted-url]")
+    .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "[redacted-email]")
+    .replace(/\b(password|token|secret|authorization|cookie|api[_-]?key)\b\s*[:=]\s*[^,\s;]+/gi, "$1=[redacted]")
+    .replace(/\b[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g, "[redacted-token]")
+    .slice(0, 200);
+
+  return { name, message: message || "Unknown error" };
+}
+
+function getSafeBackendRequestMetadata(endpoint: string, mode: "login" | "register") {
+  try {
+    const url = new URL(endpoint);
+    const requestPath = /^\/api\/v\d+\/auth\/(?:login|register)$/.test(url.pathname)
+      ? url.pathname
+      : `/auth/${mode}`;
+
+    return {
+      hostname: url.hostname || "unavailable",
+      requestPath,
+    };
+  } catch {
+    return {
+      hostname: "unavailable",
+      requestPath: `/auth/${mode}`,
+    };
+  }
+}
+
 function getAccessTokenExpiry(accessToken?: string): number | undefined {
   if (!accessToken) {
     return undefined;
@@ -108,6 +141,10 @@ export const authOptions: NextAuthOptions = {
       async authorize(rawCredentials) {
         const credentials = rawCredentials as CredentialsInput | undefined;
         const mode = credentials?.mode === "register" ? "register" : "login";
+        console.info("[auth diagnostic] authorize called", {
+          mode,
+          backendUrlConfigured: Boolean(process.env.NEXT_API_BASE_URL),
+        });
         const email = credentials?.email?.trim();
         const password = credentials?.password;
 
@@ -127,15 +164,55 @@ export const authOptions: NextAuthOptions = {
               }
             : { email, password };
 
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(body),
+        const requestMetadata = getSafeBackendRequestMetadata(endpoint, mode);
+        console.info("[auth diagnostic] requesting backend", {
+          mode,
+          ...requestMetadata,
         });
 
-        const payload = (await response.json()) as ApiResponse<AuthPayload>;
+        let response: Response;
+        try {
+          response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(body),
+          });
+        } catch (error) {
+          console.error("[auth diagnostic] backend fetch failed", {
+            mode,
+            ...requestMetadata,
+            fetchSucceeded: false,
+            ...getSafeDiagnosticError(error, API_BASE_URL),
+          });
+          throw error;
+        }
+
+        console.info("[auth diagnostic] backend response received", {
+          mode,
+          ...requestMetadata,
+          fetchSucceeded: true,
+          httpStatus: response.status,
+        });
+
+        let payload: ApiResponse<AuthPayload>;
+        try {
+          payload = (await response.json()) as ApiResponse<AuthPayload>;
+          console.info("[auth diagnostic] backend JSON parsed", {
+            mode,
+            validJson: true,
+          });
+        } catch (error) {
+          const diagnosticError = getSafeDiagnosticError(error);
+          console.warn("[auth diagnostic] backend JSON parsing failed", {
+            mode,
+            validJson: false,
+            name: diagnosticError.name,
+            message: "Backend response JSON parsing failed",
+          });
+          throw error;
+        }
 
         if (!response.ok || !payload.success || !payload.data?.user) {
           // NextAuth surfaces a thrown credentials-provider error to the client
