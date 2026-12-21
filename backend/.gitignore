@@ -57,3 +57,17 @@ temp/
 *.db
 
 /generated/prisma
+
+# Sensitive environment files
+.env
+.env.*
+
+# Allow example files
+!.env.example
+!.env.*.example
+
+# Dependencies and build files
+node_modules/
+.next/
+dist/
+build/

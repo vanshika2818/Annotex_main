@@ -37,3 +37,37 @@ yarn-error.log*
 next-env.d.ts
 frontend/AGENTS.md
 frontend/CLAUDE.md
+
+# Sensitive environment files
+.env
+.env.*
+
+# Allow example files
+!.env.example
+!.env.*.example
+
+# Dependencies and build files
+node_modules/
+.next/
+dist/
+build/
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Dependencies
+node_modules/
+
+# Build and cache files
+.next/
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log

@@ -1,10 +1,11 @@
 import { getSession } from 'next-auth/react';
+import { API_BASE_URL } from '@/lib/constants';
 
 export class ApiClient {
   private baseUrl: string;
   private inflightGetRequests = new Map<string, Promise<unknown>>();
 
-  constructor(baseUrl: string = process.env.NEXT_API_BASE_URL || 'http://localhost:5000/api/v1') {
+  constructor(baseUrl: string = API_BASE_URL) {
     this.baseUrl = baseUrl;
   }
 
