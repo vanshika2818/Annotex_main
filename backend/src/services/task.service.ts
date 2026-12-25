@@ -1,7 +1,9 @@
 import { logger } from '../config/logger.js';
 import { prisma } from '../config/prisma.js';
 import { AppError } from '../middlewares/errorHandler.js';
-import { TaskStatus } from '../types/index.js';
+import { TaskStatus, UserRole } from '../types/index.js';
+import { getAuthenticatedImageUrl } from './cloudinary.service.js';
+import { canAccessTaskImage } from '../lib/image-access.js';
 
 export class TaskService {
   /**
@@ -114,6 +116,61 @@ export class TaskService {
     }
 
     return task;
+  }
+
+  async getTaskImageUrl(
+    taskId: string,
+    userId: string,
+    role: UserRole,
+    recordNumber?: number
+  ): Promise<string> {
+    const task = await prisma.task.findUnique({
+      where: { id: taskId },
+      include: {
+        dataset: { select: { createdById: true } },
+        record: { select: { recordNumber: true, rawData: true } },
+      },
+    });
+
+    if (!task) {
+      throw new AppError('Task not found', 404);
+    }
+
+    if (!canAccessTaskImage({
+      datasetOwnerId: task.dataset.createdById,
+      taskStatus: task.status,
+      assignedToId: task.assignedToId,
+    }, userId, role)) {
+      throw new AppError('You are not allowed to view this dataset image', 403);
+    }
+
+    if (task.record && recordNumber && recordNumber !== task.record.recordNumber) {
+      throw new AppError('Dataset image not found for this task', 404);
+    }
+
+    const record = recordNumber && recordNumber !== task.record?.recordNumber
+      ? await prisma.dataRecord.findFirst({
+          where: { datasetId: task.datasetId, recordNumber },
+          select: { rawData: true },
+        })
+      : task.record;
+    const rawData = record?.rawData;
+    const publicId = rawData && typeof rawData === 'object' && !Array.isArray(rawData)
+      ? (rawData as Record<string, unknown>).cloudinaryPublicId
+      : undefined;
+
+    if (typeof publicId !== 'string' || !publicId) {
+      throw new AppError('Cloudinary image not found for this task', 404);
+    }
+    const expectedPrefix = `annotex/datasets/${task.datasetId}/`;
+    if (
+      !publicId.startsWith(expectedPrefix) ||
+      !/^[\da-f-]{36}$/i.test(publicId.slice(expectedPrefix.length))
+    ) {
+      throw new AppError('Cloudinary image not found for this task', 404);
+    }
+
+    return getAuthenticatedImageUrl(publicId);
   }
 
   /**

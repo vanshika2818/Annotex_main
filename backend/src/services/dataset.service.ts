@@ -1,5 +1,6 @@
 import { execFileSync } from 'child_process';
 import { parse } from 'csv-parse/sync';
+import { randomUUID } from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { config } from '../config/index.js';
@@ -7,6 +8,7 @@ import { logger } from '../config/logger.js';
 import { prisma } from '../config/prisma.js';
 import { AppError } from '../middlewares/errorHandler.js';
 import { DatasetFormat } from '../types/index.js';
+import { deleteCloudinaryImages, uploadDatasetImage } from './cloudinary.service.js';
 
 /**
  * Reject archives that expand to more than `limit` bytes.
@@ -114,6 +116,12 @@ export class DatasetService {
     for (const key of candidateKeys) {
       const value = normalizedRecord[key];
       if (typeof value === 'string' && value.trim()) {
+        if (/^https?:\/\//i.test(value)) {
+          normalizedRecord.imagePath = value;
+          normalizedRecord.filePath = value;
+          normalizedRecord.imageUrl = value;
+          break;
+        }
         const resolvedPath = path.isAbsolute(value) ? value : path.resolve(baseDirectory, value);
         const relativePath = this.toRelativeUploadPath(resolvedPath);
         normalizedRecord.imagePath = relativePath;
@@ -134,37 +142,46 @@ export class DatasetService {
       assertArchiveWithinLimit(filePath, config.upload.maxExtractedSize);
 
       const extractDir = fs.mkdtempSync(path.join(this.getUploadRoot(), `${bundleName}-`));
+      try {
+        const archiveEntries = execFileSync('unzip', ['-Z1', filePath], {
+          encoding: 'utf-8',
+          maxBuffer: 16 * 1024 * 1024,
+        }).split(/\r?\n/);
+        if (archiveEntries.some((entry) => path.isAbsolute(entry) || entry.split(/[\\/]/).includes('..'))) {
+          throw new AppError('Image archive contains an unsafe file path', 400);
+        }
 
-      execFileSync('unzip', ['-oq', filePath, '-d', extractDir], { stdio: 'ignore' });
+        execFileSync('unzip', ['-oq', filePath, '-d', extractDir], { stdio: 'ignore' });
 
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
+        const manifestFile = this.findManifestFile(extractDir);
+        if (manifestFile) {
+          const manifestFormat = path.extname(manifestFile).toLowerCase() === '.json' ? DatasetFormat.JSON : DatasetFormat.CSV;
+          const manifestRecords = this.parseStructuredFile(manifestFile, manifestFormat);
 
-      const manifestFile = this.findManifestFile(extractDir);
-      if (manifestFile) {
-        const manifestFormat = path.extname(manifestFile).toLowerCase() === '.json' ? DatasetFormat.JSON : DatasetFormat.CSV;
-        const manifestRecords = this.parseStructuredFile(manifestFile, manifestFormat);
+          return {
+            storagePath: extractDir,
+            records: manifestRecords.map((record) => this.parseImageRecord(record, path.dirname(manifestFile))),
+          };
+        }
+
+        const imageFiles = this.findFilesRecursively(extractDir).filter((entry) => this.isImageFile(entry));
+        if (imageFiles.length === 0) {
+          throw new AppError('Image archive does not contain any supported image files', 400);
+        }
 
         return {
           storagePath: extractDir,
-          records: manifestRecords.map((record) => this.parseImageRecord(record, path.dirname(manifestFile))),
+          records: imageFiles.map((imagePath, index) => ({
+            record_id: index + 1,
+            imagePath: this.toRelativeUploadPath(imagePath),
+            fileName: path.basename(imagePath),
+          })),
         };
+      } catch (error) {
+        fs.rmSync(extractDir, { recursive: true, force: true });
+        if (error instanceof AppError) throw error;
+        throw new AppError('Could not safely extract image archive', 400);
       }
-
-      const imageFiles = this.findFilesRecursively(extractDir).filter((entry) => this.isImageFile(entry));
-      if (imageFiles.length === 0) {
-        throw new AppError('Image archive does not contain any supported image files', 400);
-      }
-
-      return {
-        storagePath: extractDir,
-        records: imageFiles.map((imagePath, index) => ({
-          record_id: index + 1,
-          imagePath: this.toRelativeUploadPath(imagePath),
-          fileName: path.basename(imagePath),
-        })),
-      };
     }
 
     if (!this.isImageFile(filePath)) {
@@ -244,81 +261,156 @@ export class DatasetService {
       throw new AppError('Unsupported file format', 400);
     }
 
-    // Parse file to get records and schema.
     let records: Array<Record<string, unknown>> = [];
-    let schema = null;
+    let schema: string[] | null = null;
     let storagePath = file.path;
+    let uploadPersisted = false;
+    const cloudinaryPublicIds: string[] = [];
+    const temporaryPaths = new Set([file.path]);
 
     try {
+      try {
+        if (format === DatasetFormat.IMAGE) {
+          const imageDataset = this.parseImageDataset(file.path, file.originalname);
+          records = imageDataset.records;
+          storagePath = imageDataset.storagePath;
+          if (storagePath !== file.path) temporaryPaths.add(storagePath);
+        } else {
+          records = this.parseStructuredFile(file.path, format);
+        }
+      } catch (error) {
+        logger.error('Error parsing dataset file:', error);
+        if (error instanceof AppError) throw error;
+        throw new AppError('Invalid file format or corrupted file', 400);
+      }
+
+      if (records.length === 0) {
+        throw new AppError('Dataset is empty', 400);
+      }
+
+      const datasetId = randomUUID();
       if (format === DatasetFormat.IMAGE) {
-        const imageDataset = this.parseImageDataset(file.path, file.originalname);
-        records = imageDataset.records;
-        storagePath = imageDataset.storagePath;
-      } else {
-        records = this.parseStructuredFile(file.path, format);
+        const uploadRoot = this.getUploadRoot();
+        const uploadedByPath = new Map<string, { publicId: string; url: string }>();
+
+        const cloudinaryRecords: Array<Record<string, unknown>> = [];
+        for (const record of records) {
+          const sourcePath = record.imagePath ?? record.image_path ?? record.filePath ?? record.file_path;
+          if (typeof sourcePath !== 'string' || !sourcePath.trim()) {
+            throw new AppError('Image record does not contain an image path', 400);
+          }
+
+          if (/^https?:\/\//i.test(sourcePath)) {
+            throw new AppError('Image records must reference files included in the uploaded dataset', 400);
+          }
+
+          const localPath = path.resolve(uploadRoot, sourcePath);
+          if (localPath !== uploadRoot && !localPath.startsWith(`${uploadRoot}${path.sep}`)) {
+            throw new AppError('Image record contains an unsafe file path', 400);
+          }
+          if (!fs.existsSync(localPath) || !fs.statSync(localPath).isFile() || !this.isImageFile(localPath)) {
+            throw new AppError('Image referenced by dataset could not be found', 400);
+          }
+          const realLocalPath = fs.realpathSync(localPath);
+          const realUploadRoot = fs.realpathSync(uploadRoot);
+          if (!realLocalPath.startsWith(`${realUploadRoot}${path.sep}`)) {
+            throw new AppError('Image record contains an unsafe file path', 400);
+          }
+
+          let asset = uploadedByPath.get(localPath);
+          if (!asset) {
+            try {
+              asset = await uploadDatasetImage(localPath, datasetId);
+            } catch (error) {
+              logger.error('Cloudinary image upload failed');
+              if (error instanceof AppError) throw error;
+              throw new AppError('Could not store dataset image in Cloudinary', 502);
+            }
+            uploadedByPath.set(localPath, asset);
+            cloudinaryPublicIds.push(asset.publicId);
+          }
+
+          cloudinaryRecords.push({
+            ...record,
+            cloudinaryPublicId: asset.publicId,
+            imageUrl: asset.url,
+            imagePath: asset.url,
+            filePath: asset.url,
+          });
+        }
+        records = cloudinaryRecords;
+        storagePath = `cloudinary://datasets/${datasetId}`;
       }
 
-      if (records.length > 0) {
-        schema = Object.keys(records[0]);
-      }
-    } catch (error) {
-      logger.error('Error parsing dataset file:', error);
-      throw new AppError('Invalid file format or corrupted file', 400);
-    }
+      schema = Object.keys(records[0]);
+      const totalRecords = records.length;
+      const totalRewardSOL = options?.totalRewardSOL ?? 0;
+      const rewardPerRecord = totalRewardSOL / totalRecords;
 
-    const totalRecords = records.length;
-    if (totalRecords === 0) {
-      throw new AppError('Dataset is empty', 400);
-    }
-
-    const totalRewardSOL = options?.totalRewardSOL ?? 0;
-    const rewardPerRecord = totalRecords > 0 ? totalRewardSOL / totalRecords : 0;
-
-    const dataset = await prisma.$transaction(async (tx) => {
-      const createdDataset = await tx.dataset.create({
-        data: {
-          name,
-          description,
-          format,
-          filePath: storagePath,
-          totalRecords,
-          schema: schema ?? undefined,
-          labelType: options?.labelType ?? 'text',
-          labelOptions: options?.labelOptions as any,
-          labelSchema: options?.labelSchema as any,
-          totalRewardSOL,
-          rewardPerRecord,
-          maxLabelsPerRecord: options?.maxLabelsPerRecord ?? 3,
-          consensusThreshold: options?.consensusThreshold ?? 0.67,
-          deadline: options?.deadline ?? null,
-          createdById,
-        },
-      });
-
-      await tx.dataRecord.createMany({
-        data: records.map((record, index) => ({
-          datasetId: createdDataset.id,
-          recordNumber: index + 1,
-          rawData: record as any,
-        })),
-      });
-
-      return tx.dataset.findUniqueOrThrow({
-        where: { id: createdDataset.id },
-        include: {
-          createdBy: true,
-          records: {
-            select: { id: true, recordNumber: true },
-            orderBy: { recordNumber: 'asc' },
-            take: 5,
+      const dataset = await prisma.$transaction(async (tx) => {
+        const createdDataset = await tx.dataset.create({
+          data: {
+            id: datasetId,
+            name,
+            description,
+            format,
+            filePath: storagePath,
+            totalRecords,
+            schema: schema ?? undefined,
+            labelType: options?.labelType ?? 'text',
+            labelOptions: options?.labelOptions as any,
+            labelSchema: options?.labelSchema as any,
+            totalRewardSOL,
+            rewardPerRecord,
+            maxLabelsPerRecord: options?.maxLabelsPerRecord ?? 3,
+            consensusThreshold: options?.consensusThreshold ?? 0.67,
+            deadline: options?.deadline ?? null,
+            createdById,
           },
-        },
+        });
+
+        await tx.dataRecord.createMany({
+          data: records.map((record, index) => ({
+            datasetId: createdDataset.id,
+            recordNumber: index + 1,
+            rawData: record as any,
+          })),
+        });
+
+        return tx.dataset.findUniqueOrThrow({
+          where: { id: createdDataset.id },
+          include: {
+            createdBy: true,
+            records: {
+              select: { id: true, recordNumber: true },
+              orderBy: { recordNumber: 'asc' },
+              take: 5,
+            },
+          },
+        });
       });
-    });
 
-    logger.info(`Dataset uploaded: ${dataset.id} by user ${createdById}`);
-
-    return dataset;
+      logger.info(`Dataset uploaded: ${dataset.id} by user ${createdById}`);
+      uploadPersisted = true;
+      return dataset;
+    } catch (error) {
+      if (cloudinaryPublicIds.length > 0) {
+        try {
+          await deleteCloudinaryImages(cloudinaryPublicIds);
+        } catch {
+          logger.error('Failed to clean up Cloudinary assets after dataset upload failure');
+        }
+      }
+      throw error;
+    } finally {
+      for (const temporaryPath of format === DatasetFormat.IMAGE || !uploadPersisted ? temporaryPaths : []) {
+        if (temporaryPath.startsWith('cloudinary://')) continue;
+        const resolvedPath = path.resolve(temporaryPath);
+        if (resolvedPath === path.resolve(file.path) || resolvedPath.startsWith(`${this.getUploadRoot()}${path.sep}`)) {
+          fs.rmSync(resolvedPath, { recursive: true, force: true });
+        }
+      }
+    }
   }
 
   /**
@@ -350,20 +442,22 @@ export class DatasetService {
   async deleteDataset(datasetId: string) {
     const dataset = await prisma.dataset.findUnique({
       where: { id: datasetId },
+      include: { records: { select: { rawData: true } } },
     });
 
     if (!dataset) {
       throw new AppError('Dataset not found', 404);
     }
 
-    // Delete physical file
+    // Remove legacy local files when present; Cloudinary assets are removed below.
     try {
-      if (fs.existsSync(dataset.filePath)) {
-        const fileStats = fs.statSync(dataset.filePath);
+      const localPath = path.resolve(dataset.filePath);
+      if (!dataset.filePath.startsWith('cloudinary://') && fs.existsSync(localPath)) {
+        const fileStats = fs.statSync(localPath);
         if (fileStats.isDirectory()) {
-          fs.rmSync(dataset.filePath, { recursive: true, force: true });
+          fs.rmSync(localPath, { recursive: true, force: true });
         } else {
-          fs.unlinkSync(dataset.filePath);
+          fs.unlinkSync(localPath);
         }
       }
     } catch (error) {
@@ -374,6 +468,17 @@ export class DatasetService {
     await prisma.dataset.delete({
       where: { id: datasetId },
     });
+
+    const publicIds = dataset.records.flatMap((record) => {
+      if (!record.rawData || typeof record.rawData !== 'object' || Array.isArray(record.rawData)) return [];
+      const publicId = (record.rawData as Record<string, unknown>).cloudinaryPublicId;
+      return typeof publicId === 'string' ? [publicId] : [];
+    });
+    try {
+      await deleteCloudinaryImages(publicIds);
+    } catch {
+      logger.error('Error deleting Cloudinary dataset images');
+    }
 
     logger.info(`Dataset deleted: ${datasetId}`);
   }

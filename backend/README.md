@@ -157,6 +157,35 @@ Once the server is running, visit:
 
 See `.env.example` for all available configuration options.
 
+### Persistent image storage
+
+Image and ZIP dataset uploads store each image in Cloudinary as an authenticated asset. Neon keeps the Cloudinary public ID and delivery URL in each record's existing `rawData` JSON; this does not require a Prisma schema change or migration. The original image is uploaded without resizing or format/quality transformations so annotation dimensions are preserved.
+
+Set these backend-only environment variables:
+
+- `CLOUDINARY_CLOUD_NAME`
+- `CLOUDINARY_API_KEY`
+- `CLOUDINARY_API_SECRET`
+
+They are required only for image uploads and image delivery. Keep all three out of frontend/Vercel environment variables and source control. The authenticated task-image endpoint checks the caller's role/task assignment and streams the image from Cloudinary; do not make these assets public in Cloudinary.
+
+Uploads and extracted ZIP contents are temporary local files and are removed after the request, including failed uploads. Existing records that point to local `/uploads` files continue to use the legacy image path while those files still exist. Files already lost from an ephemeral Render filesystem cannot be restored by this code; re-upload the original dataset to restore those images.
+
+### Render backend and Vercel frontend
+
+**Render (backend web service):**
+
+1. Set the service root directory to `backend`.
+2. Use `npm ci && npm run prisma:generate && npm run build` as the build command and `npm start` as the start command. Provide the existing `DIRECT_URL` during build because Prisma configuration reads it when generating the client.
+3. In the Render service's secret environment variables, set `DATABASE_URL`, `DIRECT_URL`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`, along with the other required backend settings. Use Neon pooled `DATABASE_URL` for runtime and the Neon direct `DIRECT_URL` for Prisma CLI operations.
+4. Set `CORS_ORIGIN` to the Vercel site origin. No Render disk is needed for durable images; local upload/extraction files are temporary.
+
+**Vercel (frontend):**
+
+1. Set `NEXT_PUBLIC_API_BASE_URL` to the Render API base URL, ending in `/api/v1` (for example, `https://your-backend.onrender.com/api/v1`).
+2. Do not configure Cloudinary credentials on Vercel. Image bytes are requested from the authenticated Render API using the user's bearer token.
+3. Redeploy after changing the public API URL or the backend CORS origin.
+
 ## Scripts
 
 - `npm run dev` - Start development server

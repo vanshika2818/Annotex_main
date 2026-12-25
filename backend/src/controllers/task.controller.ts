@@ -4,6 +4,9 @@ import { TaskService } from '../services/task.service.js';
 import { ApiResponse, TaskStatus } from '../types/index.js';
 import { sendZodValidationError } from '../middlewares/validation.js';
 import { TaskCreateSchema } from '../lib/validations/schemas.js';
+import { AppError } from '../middlewares/errorHandler.js';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 
 export class TaskController {
   private taskService: TaskService;
@@ -69,6 +72,46 @@ export class TaskController {
     };
 
     res.status(200).json(response);
+  });
+
+  getTaskImage = asyncHandler(async (req: Request, res: Response) => {
+    const recordNumber = req.query.recordNumber ? Number(req.query.recordNumber) : undefined;
+    const imageUrl = await this.taskService.getTaskImageUrl(
+      req.params.id,
+      req.userId!,
+      req.user!.role,
+      recordNumber
+    );
+    let imageResponse: globalThis.Response;
+    try {
+      imageResponse = await fetch(imageUrl);
+    } catch {
+      throw new AppError('Could not retrieve dataset image', 502);
+    }
+
+    if (!imageResponse.ok) {
+      throw new AppError(
+        imageResponse.status === 404 ? 'Dataset image not found' : 'Could not retrieve dataset image',
+        imageResponse.status === 404 ? 404 : 502
+      );
+    }
+
+    const contentType = imageResponse.headers.get('content-type');
+    if (!contentType?.startsWith('image/') || !imageResponse.body) {
+      throw new AppError('Cloudinary returned an invalid image response', 502);
+    }
+
+    res.status(200).set({
+      'Cache-Control': 'private, no-store',
+      'Content-Type': contentType,
+      'X-Content-Type-Options': 'nosniff',
+    });
+
+    try {
+      await pipeline(Readable.fromWeb(imageResponse.body), res);
+    } catch (error) {
+      res.destroy(error instanceof Error ? error : new Error('Image response stream failed'));
+    }
   });
 
   /**
