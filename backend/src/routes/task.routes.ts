@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { body, param } from 'express-validator';
+import { body, param, query } from 'express-validator';
 import { TaskController } from '../controllers/task.controller.js';
 import { authenticate, authorize } from '../middlewares/auth.js';
 import { validate } from '../middlewares/validation.js';
@@ -100,6 +100,16 @@ router.post(
  *       200:
  *         description: Task details
  */
+router.get(
+  '/:id/image',
+  authenticate,
+  validate([
+    param('id').isUUID(),
+    query('recordNumber').optional().isInt({ min: 1 }),
+  ]),
+  taskController.getTaskImage
+);
+
 router.get(
   '/:id',
   authenticate,

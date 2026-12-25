@@ -35,6 +35,13 @@ function parseRawData(rawData: unknown): unknown {
 
 const IMAGE_EXTENSIONS = /\.(jpe?g|png|gif|webp|bmp|svg|tiff?|avif)$/i;
 
+function getCloudinaryPublicId(rawData: unknown): string | null {
+  const normalized = parseRawData(rawData);
+  if (!normalized || typeof normalized !== 'object' || Array.isArray(normalized)) return null;
+  const publicId = (normalized as Record<string, unknown>).cloudinaryPublicId;
+  return typeof publicId === 'string' && publicId ? publicId : null;
+}
+
 function getRecordImagePath(rawData: unknown): string | null {
   const normalized = parseRawData(rawData);
 
@@ -90,6 +97,8 @@ interface TaskRecord {
   rawData: unknown;
 }
 
+type CloudinaryImageState = { publicId: string; url: string | null; failed: boolean };
+
 function extractRecordText(rawData: unknown): string {
   const normalized = parseRawData(rawData);
   if (typeof normalized === 'string') return normalized;
@@ -138,6 +147,42 @@ export default function TaskDetailsPage() {
   const [isLeaving, setIsLeaving] = useState(false);
   const [isAssigning, setIsAssigning] = useState(false);
   const [moderatingId, setModeratingId] = useState<string | null>(null);
+  const [cloudinaryImage, setCloudinaryImage] = useState<CloudinaryImageState | null>(null);
+  const activeRecordForImage = task?.record ?? taskRecords[0];
+  const cloudinaryPublicId = getCloudinaryPublicId(activeRecordForImage?.rawData);
+
+  useEffect(() => {
+    if (!cloudinaryPublicId || !taskId) return;
+
+    const controller = new AbortController();
+    let objectUrl: string | null = null;
+    void getSession()
+      .then((session) => {
+        const token = session?.accessToken ?? accessToken;
+        if (!token) throw new Error('Missing session token.');
+        const recordNumber = activeRecordForImage?.recordNumber;
+        const query = recordNumber ? `?recordNumber=${recordNumber}` : '';
+        return fetch(`${API_BASE_URL}/tasks/${taskId}/image${query}`, {
+          headers: { Authorization: `Bearer ${token}` },
+          signal: controller.signal,
+        });
+      })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`Image could not be loaded (${response.status})`);
+        objectUrl = URL.createObjectURL(await response.blob());
+        setCloudinaryImage({ publicId: cloudinaryPublicId, url: objectUrl, failed: false });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setCloudinaryImage({ publicId: cloudinaryPublicId, url: null, failed: true });
+        }
+      });
+
+    return () => {
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [accessToken, activeRecordForImage?.recordNumber, cloudinaryPublicId, taskId]);
 
   const fetchTask = useCallback(async () => {
     if (!taskId) return;
@@ -260,8 +305,11 @@ export default function TaskDetailsPage() {
     ? task.dataset.labelOptions.filter((o): o is string => typeof o === 'string')
     : [];
   const activeRecordImagePath = getRecordImagePath(activeRecord?.rawData);
+  const cloudinaryImageUrl = cloudinaryImage?.publicId === cloudinaryPublicId ? cloudinaryImage.url : null;
   // Build the full URL — only prepend /uploads/ if the path doesn't already contain it
-  const activeRecordImageUrl = activeRecordImagePath
+  const activeRecordImageUrl = cloudinaryPublicId
+    ? cloudinaryImageUrl
+    : activeRecordImagePath
     ? activeRecordImagePath.startsWith('http') || activeRecordImagePath.startsWith('data:')
       ? activeRecordImagePath
       : activeRecordImagePath.includes('/uploads/')
@@ -453,6 +501,12 @@ export default function TaskDetailsPage() {
                         className="mx-auto max-h-[480px] w-full object-contain"
                         src={activeRecordImageUrl}
                       />
+                    </div>
+                  ) : cloudinaryPublicId ? (
+                    <div className="flex h-40 items-center justify-center text-sm text-muted">
+                      {cloudinaryImage?.publicId === cloudinaryPublicId && cloudinaryImage.failed
+                        ? 'Image could not be loaded. Please try again or contact an administrator.'
+                        : 'Loading image…'}
                     </div>
                   ) : (
                     <div className="rounded-2xl border border-black/8 bg-black/[0.03] p-5">

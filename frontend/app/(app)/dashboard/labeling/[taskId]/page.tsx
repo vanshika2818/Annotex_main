@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { FormEvent, useEffect, useState } from "react";
@@ -12,6 +11,7 @@ import { API_BASE_URL } from "@/lib/constants";
 const BACKEND_ORIGIN = API_BASE_URL.replace("/api/v1", "");
 
 type RawData = Record<string, unknown>;
+type CloudinaryImageState = { publicId: string; url: string | null; failed: boolean };
 
 type Task = {
   id: string;
@@ -48,8 +48,14 @@ function getImageUrl(rawData: RawData): string | null {
   // path is relative like "uploads/..." or an absolute path — normalise to a URL
   const clean = path.replace(/\\/g, "/");
   if (clean.startsWith("http")) return clean;
-  // strip leading slash so we can join cleanly
-  return `${BACKEND_ORIGIN}/${clean.replace(/^\//, "")}`;
+  const relativePath = clean.replace(/^\/+/, "");
+  const uploadPath = relativePath.startsWith("uploads/") ? relativePath : `uploads/${relativePath}`;
+  return `${BACKEND_ORIGIN}/${uploadPath}`;
+}
+
+function getCloudinaryPublicId(rawData: RawData | undefined): string | null {
+  const publicId = rawData?.cloudinaryPublicId;
+  return typeof publicId === "string" && publicId ? publicId : null;
 }
 
 function LabelInput({
@@ -133,6 +139,7 @@ export default function TaskLabelingPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [cloudinaryImage, setCloudinaryImage] = useState<CloudinaryImageState | null>(null);
 
   const loadTask = async () => {
     if (!taskId || !session?.accessToken) return;
@@ -161,6 +168,33 @@ export default function TaskLabelingPage() {
   };
 
   useEffect(() => { void loadTask(); }, [taskId, session?.accessToken]);
+
+  const cloudinaryPublicId = getCloudinaryPublicId(task?.record?.rawData);
+  useEffect(() => {
+    if (!cloudinaryPublicId || !taskId || !session?.accessToken) return;
+
+    const controller = new AbortController();
+    let objectUrl: string | null = null;
+    void fetch(`${API_BASE_URL}/tasks/${taskId}/image`, {
+      headers: { Authorization: `Bearer ${session.accessToken}` },
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`Image could not be loaded (${response.status})`);
+        objectUrl = URL.createObjectURL(await response.blob());
+        setCloudinaryImage({ publicId: cloudinaryPublicId, url: objectUrl, failed: false });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setCloudinaryImage({ publicId: cloudinaryPublicId, url: null, failed: true });
+        }
+      });
+
+    return () => {
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [cloudinaryPublicId, taskId, session?.accessToken]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -191,10 +225,23 @@ export default function TaskLabelingPage() {
   if (!taskId) return <p className="text-red-600">Task ID is missing.</p>;
 
   const isOpen = task?.status === "pending" || task?.status === "in_progress";
-  const imageUrl = task?.record?.rawData ? getImageUrl(task.record.rawData) : null;
+  const cloudinaryImageUrl = cloudinaryImage?.publicId === cloudinaryPublicId ? cloudinaryImage.url : null;
+  const imageUrl = cloudinaryPublicId
+    ? cloudinaryImageUrl
+    : task?.record?.rawData
+      ? getImageUrl(task.record.rawData)
+      : null;
   const rawText = task?.record?.rawData
     ? Object.entries(task.record.rawData)
-        .filter(([k]) => k !== "imagePath" && k !== "image_path" && k !== "filePath" && k !== "fileName" && k !== "record_id")
+        .filter(([k]) => ![
+          "imagePath",
+          "image_path",
+          "filePath",
+          "fileName",
+          "record_id",
+          "cloudinaryPublicId",
+          "imageUrl",
+        ].includes(k))
         .map(([k, v]) => `${k}: ${String(v)}`)
         .join("\n")
     : null;
@@ -264,8 +311,14 @@ export default function TaskLabelingPage() {
                   <div
                     className="hidden h-40 items-center justify-center text-sm text-muted"
                   >
-                    Image could not be loaded — check the backend /uploads route.
+                    Image could not be loaded. Please try again or contact an administrator.
                   </div>
+                </div>
+              ) : cloudinaryPublicId ? (
+                <div className="flex h-40 items-center justify-center text-sm text-muted">
+                  {cloudinaryImage?.publicId === cloudinaryPublicId && cloudinaryImage.failed
+                    ? "Image could not be loaded. Please try again or contact an administrator."
+                    : "Loading image…"}
                 </div>
               ) : rawText ? (
                 <pre className="whitespace-pre-wrap rounded-2xl border border-black/10 bg-black/3 p-5 text-sm leading-7">

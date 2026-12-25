@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { body, param } from 'express-validator';
 import { DatasetController } from '../controllers/dataset.controller.js';
 import { authenticate, authorize } from '../middlewares/auth.js';
-import { upload } from '../middlewares/upload.js';
+import { cleanupUploadedFile, upload } from '../middlewares/upload.js';
 import { validate } from '../middlewares/validation.js';
 import { UserRole } from '../types/index.js';
 
@@ -57,6 +57,7 @@ router.post(
   authenticate,
   authorize(UserRole.ADMIN, UserRole.VALIDATOR),
   upload.single('file'),
+  cleanupUploadedFile,
   validate([
     body('name').trim().notEmpty().isLength({ max: 255 }),
     body('description').optional().trim(),

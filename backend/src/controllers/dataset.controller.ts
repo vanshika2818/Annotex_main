@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { AppError, asyncHandler } from '../middlewares/errorHandler.js';
 import { DatasetService } from '../services/dataset.service.js';
-import { ApiResponse } from '../types/index.js';
+import { ApiResponse, DatasetFormat } from '../types/index.js';
 import { sendZodValidationError } from '../middlewares/validation.js';
 import {
   DatasetPublishSchema,
@@ -77,6 +77,7 @@ export class DatasetController {
         deadline: deadline ?? null,
       }
     );
+    res.locals.keepUploadedFile = dataset.format !== DatasetFormat.IMAGE;
 
     const response: ApiResponse = {
       success: true,

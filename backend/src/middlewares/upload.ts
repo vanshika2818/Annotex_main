@@ -1,7 +1,9 @@
 import fs from 'fs';
+import { NextFunction, Request, Response } from 'express';
 import multer from 'multer';
 import path from 'path';
 import { config } from '../config/index.js';
+import { logger } from '../config/logger.js';
 import { AppError } from './errorHandler.js';
 
 // Ensure upload directory exists
@@ -50,3 +52,22 @@ export const upload = multer({
     fileSize: config.upload.maxFileSize,
   },
 });
+
+export function cleanupUploadedFile(req: Request, res: Response, next: NextFunction): void {
+  const uploadedPath = req.file?.path;
+  if (uploadedPath) {
+    const cleanup = () => {
+      if (res.locals.keepUploadedFile === true) return;
+      void fs.promises.rm(uploadedPath, { force: true }).catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== 'ENOENT') {
+          logger.error('Failed to remove temporary dataset upload', error);
+        }
+      });
+    };
+
+    res.once('finish', cleanup);
+    res.once('close', cleanup);
+  }
+
+  next();
+}
