@@ -1,141 +1,117 @@
-# Annotex: A Transparent and Incentive-Driven Data Labeling Platform
+# Annotex: A Transparent, Incentive-Driven Data Labeling Platform
 
-**Annotex** is a full-stack data labeling platform designed to address the opacity and compensation issues in traditional crowdsourcing. It integrates automated validation, real-time analytics, and blockchain-based incentives to create a trustworthy ecosystem for high-quality machine learning data.
+Annotex is a full-stack platform for creating datasets, collecting contributor annotations, reviewing submissions, and tracking rewards. It combines role-based workflows, quality controls, Cloudinary image storage, and Solana Devnet payout requests.
 
----
+## Overview
 
-##  Project Overview
+Administrators and authorized validators can create datasets. Contributors submit labels, and validators review those submissions. Annotex records dataset ownership and review history so the backend can enforce reward eligibility and conflicts of interest.
 
-High-quality labeled data is essential for modern machine learning systems. Existing platforms often suffer from opacity in quality assessment, delayed compensation, and limited performance visibility. 
+New datasets use a configurable reward allocation with a default split of **80% for contributors and 20% for validators**. Both pools come from the dataset's existing total budget. Rewards are calculated in integer lamports with deterministic rounding; unused fractions remain unspent. Existing datasets retain their legacy contributor-only reward policy and historical payout amounts.
 
-Annotex solves these challenges by allowing contributors to perform labeling tasks while transparently tracking completion rates, quality metrics, and earnings. Administrators can upload datasets, configure validation rules, monitor quality through dashboards, and manage crypto-based payouts.
+A calculated reward is a pending app payout record. It is not SOL already transferred to a wallet. An admin creates a payout request and QR code, and the backend settles the linked payout records only after verifying a confirmed Solana Devnet payment.
 
-##  Key Features
+## Features
 
-### For Contributors
-* **Task Discovery:** Browse available tasks with detailed descriptions and transparent reward information.
-* **Real-time Analytics:** Track personal performance metrics, including accuracy rates and productivity trends.
-* **Immediate Feedback:** Receive instant updates on label acceptance status.
-* **Secure Payouts:** Connect Solana wallets for secure, verifiable earnings.
+### Contributors
 
-### For Administrators
-* **Dataset Management:** Upload datasets in various formats (CSV, JSON, Images) and define labeling parameters.
-* **Automated Validation:** Implement majority voting with configurable acceptance thresholds and consensus rules.
-* **Quality Monitoring:** Visualize inter-annotator agreement and overall dataset reliability.
-* **Batch Payments:** Execute bulk payouts via blockchain transactions to ensure timely compensation.
+- Browse available labeling tasks and submit annotations.
+- Track annotation acceptance and reward history.
+- Save a Solana wallet address for payout requests.
+- View pending, processing, and completed rewards.
 
----
+### Validators
 
-##  Technology Stack
+- Review annotations with accepted or rejected decisions.
+- View completed review counts and validation reward history.
+- Save a Solana wallet address for payout requests.
+- Create datasets, subject to admin approval and budget authorization before publication.
+- Review their own datasets for quality control without earning validation rewards.
 
-The platform follows a modular three-tier architecture (Presentation, Application, Data).
+### Administrators
 
-| Component | Technology | Description |
-| :--- | :--- | :--- |
-| **Frontend** | Next.js 14+ | Server-side rendered React with App Router and Tailwind CSS. |
-| **Backend** | Express.js / Node.js | RESTful API with JWT authentication and Prisma ORM. |
-| **Database** | PostgreSQL | Relational storage ensuring ACID compliance and data integrity. |
-| **Blockchain** | Solana Pay / @solana/web3.js | Wallet integration and transaction verification on Solana devnet. |
-| **DevOps** | Docker | Containerized deployment via Docker Compose. |
-| **Auth** | JWT / Bcrypt | Secure session management and password hashing. |
+- Upload datasets in supported formats, including CSV, JSON, and images.
+- Configure dataset labeling, validation, and reward allocation settings.
+- Approve or reject validator-created datasets and authorize reward budgets.
+- Calculate eligible annotation and validation rewards.
+- Generate separate contributor and validator payout requests and QR codes.
+- Review payout and transaction status.
 
----
+## Reward Eligibility and Payment Safety
 
-##  Core Workflow
+- The contributor pool is divided among eligible accepted annotations for each record.
+- The validator pool is divided among eligible finalized reviews. Accepted and rejected decisions can both qualify.
+- Dataset owners cannot earn annotation or validation rewards on their own datasets.
+- Users cannot validate their own annotations.
+- Dataset owners may review their own datasets for quality control, but those reviews are not reward eligible.
+- The backend finalizes eligibility before calculating payable amounts and prevents duplicate payout records.
+- Admin budget authorization permits publication with an approved budget; it does not mean SOL has been deposited or reserved.
+- A payout request is settled only after checking its recipient, amount, reference, configured network, and confirmed transaction.
 
-1.  **Task Creation:** Admins upload data and set validation rules/rewards.
-2.  **Label Submission:** Contributors complete assignments via task-specific interfaces.
-3.  **Validation Engine:** Submissions are processed using majority voting algorithms.
-4.  **Metric Updates:** Accepted labels automatically update quality scores.
-5.  **Payout Processing:** Rewards are calculated and transferred via blockchain.
+## Technology
 
----
+| Component | Technology | Purpose |
+| --- | --- | --- |
+| Frontend | Next.js, React, TypeScript, Tailwind CSS | Responsive dashboards and task workflows |
+| Backend | Node.js, Express, TypeScript | REST API, authorization, reward and payout logic |
+| Database | PostgreSQL with Prisma | Users, datasets, tasks, labels, reviews, and payouts |
+| Image storage | Cloudinary | Dataset image uploads with unique asset paths |
+| Blockchain | Solana Pay and Solana Web3 libraries | Devnet payout requests and transaction verification |
+| Local services | Docker Compose | Optional local database and service setup |
 
-##  Database Schema
+## Core Workflow
 
-The system uses a normalized PostgreSQL schema designed for integrity and efficient querying:
+1. An admin creates and publishes a dataset, or a validator creates one and waits for admin approval and budget authorization.
+2. A contributor completes a task and submits an annotation.
+3. A validator reviews the submission. Annotex records the reviewer, decision, and review time.
+4. Backend eligibility rules enforce ownership and self-validation restrictions.
+5. An admin calculates eligible payouts. New datasets use their configured allocation; legacy datasets keep their existing policy.
+6. An admin generates a role-specific Solana Devnet payout request and QR code.
+7. The backend settles the payout records linked to that request after verifying the confirmed transaction.
 
-* **Users:** Authentication credentials, roles, wallet addresses, and earnings.
-* **Tasks:** Dataset references, label types, validation configurations, and status.
-* **Labels:** Submission values, timestamps, and validation/acceptance flags.
-* **Payouts:** Transaction hashes, amounts, and completion status.
-* **Metrics:** Aggregated performance data for dashboards.
+## Database
 
----
+Annotex uses PostgreSQL through Prisma. The schema includes users, datasets, tasks, data records, labels, validation reviews, annotation payouts, validation payouts, payout requests, and blockchain transactions. Dataset ownership, approval status, reward policy, and budget authorization are stored with the dataset. Schema changes are delivered as additive Prisma migrations; apply a migration only to the intended database environment.
 
-##  Installation & Setup
+## Local Development
 
 ### Prerequisites
-* Docker & Docker Compose
-* Node.js 18+ (for local frontend/backend development)
 
-### Quick Start
+- Node.js and npm
+- PostgreSQL, or Docker Compose for the local database
+- Local environment variables based on the example files
 
-1.  **Clone the Repository**
-    ```bash
-    git clone https://github.com/Yashb404/Annotex.git
-    cd Annotex
-    ```
-
-2.  **Run the Stack**
-    ```bash
-    docker-compose up --build
-    ```
-    This starts the Frontend, Backend, and Database containers.
-
-3.  **Access the Application**
-    Open [http://localhost:3000](http://localhost:3000) in your browser.
-    - Default backend API: `http://localhost:5000`
-    - Database: PostgreSQL on port 5433
-
-### Local Development (without Docker)
-
-If you want to run services locally:
-
-1.  **Backend Setup**
-    ```bash
-    cd backend
-    npm install
-    cp .env.example .env
-    npm run dev
-    ```
-
-2.  **Frontend Setup**
-    ```bash
-    cd frontend
-    npm install
-    npm run dev
-    ```
-
-3.  **Database**
-    PostgreSQL must be running (see `.env` for connection details)
-
-## Deployment (Production)
-
-**Deploying to a server? See [DEPLOYMENT.md](DEPLOYMENT.md)** — a step-by-step guide from
-a blank AWS account to a live HTTPS site, plus [deploy/ec2-bootstrap.sh](deploy/ec2-bootstrap.sh),
-which does it in one command.
-
-To run the production stack locally against [docker-compose.prod.yml](docker-compose.prod.yml):
+Install dependencies with the committed lockfiles:
 
 ```bash
-cp .env.production.example .env.production
-# fill in real secrets, then:
-docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
-docker compose --env-file .env.production -f docker-compose.prod.yml ps
+cd backend
+npm ci
+npm run dev
 ```
 
-Notes:
-- Backend runs Prisma migrations at startup using `prisma migrate deploy`, which reads
-  `DIRECT_URL` (not `DATABASE_URL`). Both are set in the compose file.
-- Backend refuses to start in production when required env vars are missing or JWT secrets are left on insecure defaults.
-- `NEXT_API_BASE_URL` is compiled into the frontend bundle at **build** time, so
-  changing it requires a rebuild, not just a restart.
-- The first Admin must be promoted directly in the database — signup cannot grant the
-  admin role. See [DEPLOYMENT.md](DEPLOYMENT.md#part-4--make-yourself-an-admin).
-- Use reverse proxy/TLS (Nginx, Caddy, or a cloud load balancer) for public HTTPS.
+In another terminal:
 
----
+```bash
+cd frontend
+npm ci
+npm run dev -- --webpack
+```
 
-* **ML-Assisted Pre-labeling:** Integration of models to suggest labels and speed up workflow.
-* **Reputation System:** Advanced contributor scoring to identify high-value
+Open the frontend at [http://localhost:3000](http://localhost:3000). The backend API is available at [http://localhost:5000](http://localhost:5000), and its Swagger UI is at [http://localhost:5000/api-docs](http://localhost:5000/api-docs).
+
+Configure the backend and frontend using their environment example files. Keep real credentials in ignored local environment files and never commit them. Use an isolated local database for database tests; the backend test setup refuses to run destructive tests against hosted databases. Blockchain payout testing is restricted to **Solana Devnet**. Never use mainnet SOL for testing.
+
+## Docker Compose
+
+The repository includes Docker Compose configuration for local services. From the repository root, use:
+
+```bash
+docker compose up --build
+```
+
+Check the compose file and local environment requirements before starting the stack. Do not point test commands at a production database.
+
+## Deployment
+
+For production deployment, review the repository's deployment documentation and environment-specific configuration. Set secrets through the deployment platform's secret manager, use TLS, and apply reviewed Prisma migrations only to the intended database. Frontend API URLs are compiled into the frontend during its build, so changing them requires a rebuild.
+
+Production deployment, database migration, and mainnet payment operations are separate from local Devnet testing.
