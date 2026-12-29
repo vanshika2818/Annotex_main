@@ -9,6 +9,7 @@ import { prisma } from '../config/prisma.js';
 import { AppError } from '../middlewares/errorHandler.js';
 import { DatasetFormat } from '../types/index.js';
 import { deleteCloudinaryImages, uploadDatasetImage } from './cloudinary.service.js';
+import { lamportsToSol, solToLamports, splitRewardPools } from '../lib/rewards.js';
 
 /**
  * Reject archives that expand to more than `limit` bytes.
@@ -213,6 +214,7 @@ export class DatasetService {
         orderBy: { createdAt: 'desc' },
         include: {
           createdBy: true,
+          _count: { select: { tasks: true } },
         },
       }),
       prisma.dataset.count({ where }),
@@ -237,11 +239,14 @@ export class DatasetService {
     description: string,
     file: Express.Multer.File,
     createdById: string,
+    createdByRole: string,
     options?: {
       labelType?: string;
       labelOptions?: unknown;
       labelSchema?: unknown;
       totalRewardSOL?: number;
+      totalRewardLamports?: bigint;
+      contributorRewardBps?: number;
       maxLabelsPerRecord?: number;
       consensusThreshold?: number;
       deadline?: Date | null;
@@ -345,7 +350,11 @@ export class DatasetService {
       schema = Object.keys(records[0]);
       const totalRecords = records.length;
       const totalRewardSOL = options?.totalRewardSOL ?? 0;
-      const rewardPerRecord = totalRewardSOL / totalRecords;
+      const totalRewardLamports = options?.totalRewardLamports ?? solToLamports(totalRewardSOL);
+      const contributorRewardBps = options?.contributorRewardBps ?? 8_000;
+      const pools = splitRewardPools(totalRewardLamports, contributorRewardBps);
+      const rewardPerRecord = lamportsToSol(pools.contributorLamports / BigInt(totalRecords));
+      const isAdminCreated = createdByRole === 'admin';
 
       const dataset = await prisma.$transaction(async (tx) => {
         const createdDataset = await tx.dataset.create({
@@ -362,6 +371,17 @@ export class DatasetService {
             labelSchema: options?.labelSchema as any,
             totalRewardSOL,
             rewardPerRecord,
+            rewardPolicyVersion: 'split_80_20_v1',
+            contributorRewardBps,
+            totalRewardLamports,
+            contributorPoolLamports: pools.contributorLamports,
+            validatorPoolLamports: pools.validatorLamports,
+            approvalStatus: isAdminCreated ? 'approved' : 'pending',
+            budgetAuthorizedLamports: isAdminCreated ? totalRewardLamports : null,
+            budgetAuthorizedContributorLamports: isAdminCreated ? pools.contributorLamports : null,
+            budgetAuthorizedValidatorLamports: isAdminCreated ? pools.validatorLamports : null,
+            budgetAuthorizedById: isAdminCreated ? createdById : null,
+            budgetAuthorizedAt: isAdminCreated ? new Date() : null,
             maxLabelsPerRecord: options?.maxLabelsPerRecord ?? 3,
             consensusThreshold: options?.consensusThreshold ?? 0.67,
             deadline: options?.deadline ?? null,
@@ -499,6 +519,21 @@ export class DatasetService {
       throw new AppError('Dataset not found', 404);
     }
 
+    if (dataset.approvalStatus !== 'approved') {
+      throw new AppError('Dataset must be approved and its budget authorized before publishing', 403);
+    }
+
+    if (dataset.rewardPolicyVersion === 'split_80_20_v1' && (
+      dataset.totalRewardLamports === null ||
+      dataset.contributorPoolLamports === null ||
+      dataset.validatorPoolLamports === null ||
+      dataset.budgetAuthorizedLamports !== dataset.totalRewardLamports ||
+      dataset.budgetAuthorizedContributorLamports !== dataset.contributorPoolLamports ||
+      dataset.budgetAuthorizedValidatorLamports !== dataset.validatorPoolLamports
+    )) {
+      throw new AppError('Dataset budget changed after approval. Request fresh admin approval before publishing', 409);
+    }
+
     if (dataset.records.length === 0) {
       throw new AppError('Dataset has no records to publish', 400);
     }
@@ -530,5 +565,63 @@ export class DatasetService {
       rewardPerRecord: dataset.rewardPerRecord,
       totalRewardSOL: dataset.totalRewardSOL,
     };
+  }
+
+  async reviewDatasetBudget(params: {
+    datasetId: string;
+    adminId: string;
+    action: 'approve' | 'reject';
+    totalRewardSOL?: number;
+    totalRewardLamports?: bigint;
+    contributorRewardBps?: number;
+  }) {
+    const dataset = await prisma.dataset.findUnique({
+      where: { id: params.datasetId },
+      include: { _count: { select: { tasks: true } } },
+    });
+    if (!dataset) throw new AppError('Dataset not found', 404);
+    if (dataset._count.tasks > 0) throw new AppError('Published datasets cannot have their budget approval changed', 409);
+    if (dataset.createdById === params.adminId) {
+      throw new AppError('Dataset owners cannot approve their own dataset budget', 403);
+    }
+
+    if (params.action === 'reject') {
+      return prisma.dataset.update({
+        where: { id: dataset.id },
+        data: {
+          approvalStatus: 'rejected',
+          budgetAuthorizedLamports: null,
+          budgetAuthorizedContributorLamports: null,
+          budgetAuthorizedValidatorLamports: null,
+          budgetAuthorizedById: params.adminId,
+          budgetAuthorizedAt: new Date(),
+        },
+      });
+    }
+
+    const totalRewardLamports = params.totalRewardLamports ?? dataset.totalRewardLamports ?? solToLamports(params.totalRewardSOL ?? dataset.totalRewardSOL);
+    const contributorRewardBps = params.contributorRewardBps ?? dataset.contributorRewardBps;
+    const pools = splitRewardPools(totalRewardLamports, contributorRewardBps);
+    const contributorPoolSOLPerRecord = lamportsToSol(pools.contributorLamports / BigInt(Math.max(1, dataset.totalRecords)));
+    const totalRewardSOL = params.totalRewardSOL ?? lamportsToSol(totalRewardLamports);
+
+    return prisma.dataset.update({
+      where: { id: dataset.id },
+      data: {
+        totalRewardSOL,
+        totalRewardLamports,
+        contributorRewardBps,
+        contributorPoolLamports: pools.contributorLamports,
+        validatorPoolLamports: pools.validatorLamports,
+        rewardPolicyVersion: 'split_80_20_v1',
+        rewardPerRecord: contributorPoolSOLPerRecord,
+        approvalStatus: 'approved',
+        budgetAuthorizedLamports: totalRewardLamports,
+        budgetAuthorizedContributorLamports: pools.contributorLamports,
+        budgetAuthorizedValidatorLamports: pools.validatorLamports,
+        budgetAuthorizedById: params.adminId,
+        budgetAuthorizedAt: new Date(),
+      },
+    });
   }
 }

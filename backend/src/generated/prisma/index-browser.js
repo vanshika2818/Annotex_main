@@ -149,6 +149,17 @@ exports.Prisma.DatasetScalarFieldEnum = {
   labelSchema: 'labelSchema',
   totalRewardSOL: 'totalRewardSOL',
   rewardPerRecord: 'rewardPerRecord',
+  rewardPolicyVersion: 'rewardPolicyVersion',
+  contributorRewardBps: 'contributorRewardBps',
+  totalRewardLamports: 'totalRewardLamports',
+  contributorPoolLamports: 'contributorPoolLamports',
+  validatorPoolLamports: 'validatorPoolLamports',
+  approvalStatus: 'approvalStatus',
+  budgetAuthorizedLamports: 'budgetAuthorizedLamports',
+  budgetAuthorizedContributorLamports: 'budgetAuthorizedContributorLamports',
+  budgetAuthorizedValidatorLamports: 'budgetAuthorizedValidatorLamports',
+  budgetAuthorizedById: 'budgetAuthorizedById',
+  budgetAuthorizedAt: 'budgetAuthorizedAt',
   maxLabelsPerRecord: 'maxLabelsPerRecord',
   consensusThreshold: 'consensusThreshold',
   deadline: 'deadline',
@@ -185,7 +196,9 @@ exports.Prisma.TaskScalarFieldEnum = {
   updatedAt: 'updatedAt',
   datasetId: 'datasetId',
   recordId: 'recordId',
-  assignedToId: 'assignedToId'
+  assignedToId: 'assignedToId',
+  reviewsFinalizedAt: 'reviewsFinalizedAt',
+  rewardsFinalizedAt: 'rewardsFinalizedAt'
 };
 
 exports.Prisma.LabelScalarFieldEnum = {
@@ -206,6 +219,8 @@ exports.Prisma.LabelScalarFieldEnum = {
 exports.Prisma.PayoutScalarFieldEnum = {
   id: 'id',
   amountSOL: 'amountSOL',
+  amountLamports: 'amountLamports',
+  kind: 'kind',
   status: 'status',
   txHash: 'txHash',
   createdAt: 'createdAt',
@@ -213,12 +228,57 @@ exports.Prisma.PayoutScalarFieldEnum = {
   processedAt: 'processedAt',
   contributorId: 'contributorId',
   datasetId: 'datasetId',
-  labelId: 'labelId'
+  labelId: 'labelId',
+  payoutRequestId: 'payoutRequestId'
+};
+
+exports.Prisma.ValidationReviewScalarFieldEnum = {
+  id: 'id',
+  labelId: 'labelId',
+  reviewerId: 'reviewerId',
+  datasetId: 'datasetId',
+  decision: 'decision',
+  reviewedAt: 'reviewedAt',
+  rewardEligible: 'rewardEligible',
+  rewardFinalizedAt: 'rewardFinalizedAt'
+};
+
+exports.Prisma.ValidationPayoutScalarFieldEnum = {
+  id: 'id',
+  amountSOL: 'amountSOL',
+  amountLamports: 'amountLamports',
+  status: 'status',
+  txHash: 'txHash',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  processedAt: 'processedAt',
+  validatorId: 'validatorId',
+  datasetId: 'datasetId',
+  reviewId: 'reviewId',
+  payoutRequestId: 'payoutRequestId'
+};
+
+exports.Prisma.PayoutRequestScalarFieldEnum = {
+  id: 'id',
+  transactionId: 'transactionId',
+  recipientId: 'recipientId',
+  createdById: 'createdById',
+  walletAddress: 'walletAddress',
+  amountLamports: 'amountLamports',
+  payoutKind: 'payoutKind',
+  reference: 'reference',
+  network: 'network',
+  idempotencyKey: 'idempotencyKey',
+  status: 'status',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  settledAt: 'settledAt'
 };
 
 exports.Prisma.TransactionScalarFieldEnum = {
   id: 'id',
   amount: 'amount',
+  amountLamports: 'amountLamports',
   status: 'status',
   transactionHash: 'transactionHash',
   toAddress: 'toAddress',
@@ -269,6 +329,9 @@ exports.Prisma.ModelName = {
   Task: 'Task',
   Label: 'Label',
   Payout: 'Payout',
+  ValidationReview: 'ValidationReview',
+  ValidationPayout: 'ValidationPayout',
+  PayoutRequest: 'PayoutRequest',
   Transaction: 'Transaction'
 };
 

@@ -13,6 +13,9 @@ type UploadResponse = {
   totalRecords: number;
   rewardPerRecord: number;
   totalRewardSOL: number;
+  approvalStatus: string;
+  contributorPoolLamports: string;
+  validatorPoolLamports: string;
 };
 
 type PublishResponse = {
@@ -30,6 +33,7 @@ export default function UploadDatasetPage() {
   const [labelType, setLabelType] = useState("category");
   const [labelOptions, setLabelOptions] = useState("positive,negative,neutral");
   const [totalRewardSOL, setTotalRewardSOL] = useState("50");
+  const [contributorRewardPercent, setContributorRewardPercent] = useState("80");
   const [maxLabelsPerRecord, setMaxLabelsPerRecord] = useState("3");
   const [consensusThreshold, setConsensusThreshold] = useState("0.67");
   const [deadline, setDeadline] = useState("");
@@ -81,6 +85,7 @@ export default function UploadDatasetPage() {
       formData.append("labelOptions", JSON.stringify(optionsAsArray));
       formData.append("labelSchema", JSON.stringify({ type: labelType, options: optionsAsArray }));
       formData.append("totalRewardSOL", totalRewardSOL);
+      formData.append("contributorRewardBps", String(Math.round(Number(contributorRewardPercent) * 100)));
       formData.append("maxLabelsPerRecord", maxLabelsPerRecord);
       formData.append("consensusThreshold", consensusThreshold);
       if (deadline) {
@@ -110,7 +115,7 @@ export default function UploadDatasetPage() {
       }
 
       let publishMessage = "";
-      if (autoPublish) {
+      if (autoPublish && role === "admin") {
         const publishResponse = await fetch(`${API_BASE_URL}/datasets/${payload.data.id}/publish`, {
           method: "POST",
           headers: {
@@ -134,7 +139,7 @@ export default function UploadDatasetPage() {
       }
 
       setUploaded(payload.data);
-      setFeedback(`Dataset uploaded successfully.${autoPublish ? publishMessage : " Publish it to generate tasks."}`);
+      setFeedback(`Dataset uploaded successfully.${role === "validator" ? " It is awaiting admin budget approval before publishing." : autoPublish ? publishMessage : " Publish it to generate tasks."}`);
       setFile(null);
       setName("");
       setDescription("");
@@ -222,6 +227,29 @@ export default function UploadDatasetPage() {
               />
             </div>
 
+            <div className="rounded-2xl border border-black/10 bg-white/60 p-4">
+              <label className="block text-sm font-semibold" htmlFor="contributor-reward-percent">Reward allocation</label>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <label className="text-xs text-muted">
+                  Contributor pool (%)
+                  <input
+                    id="contributor-reward-percent"
+                    className="field mt-1"
+                    max="100"
+                    min="0"
+                    onChange={(event) => setContributorRewardPercent(event.target.value)}
+                    step="1"
+                    type="number"
+                    value={contributorRewardPercent}
+                  />
+                </label>
+                <div className="rounded-xl bg-black/[0.035] p-3 text-sm">
+                  <p>Validator pool: <strong>{100 - (Number(contributorRewardPercent) || 0)}%</strong></p>
+                  <p className="mt-1 text-xs text-muted">Both pools share the total dataset budget. Allocations authorize spending only; SOL is not deposited or reserved by this action.</p>
+                </div>
+              </div>
+            </div>
+
             {/* Deadline */}
             <div className="space-y-1">
               <label className="text-sm font-medium text-foreground">
@@ -276,6 +304,9 @@ export default function UploadDatasetPage() {
               <p>
                 <span className="font-semibold">Reward/Record:</span> {uploaded.rewardPerRecord} SOL
               </p>
+              <p><span className="font-semibold">Approval:</span> {uploaded.approvalStatus}</p>
+              <p><span className="font-semibold">Contributor allocation:</span> {(Number(BigInt(uploaded.contributorPoolLamports)) / 1_000_000_000).toFixed(9)} SOL</p>
+              <p><span className="font-semibold">Validator allocation:</span> {(Number(BigInt(uploaded.validatorPoolLamports)) / 1_000_000_000).toFixed(9)} SOL</p>
             </div>
           ) : null}
         </article>

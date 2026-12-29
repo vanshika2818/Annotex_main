@@ -14,6 +14,7 @@ type PaymentRequest = {
   recipient: string;
   amountSOL: number;
   payoutCount?: number;
+  payoutKind?: "annotation" | "validation";
   network: string;
 };
 
@@ -27,6 +28,7 @@ type Transaction = {
 export default function PayoutsPage() {
   const { user, accessToken } = useAuth();
   const [userId, setUserId] = useState("");
+  const [payoutKind, setPayoutKind] = useState<"annotation" | "validation">("annotation");
   const [datasetId, setDatasetId] = useState("");
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [requestData, setRequestData] = useState<PaymentRequest | null>(null);
@@ -98,7 +100,7 @@ export default function PayoutsPage() {
     event.preventDefault();
 
     if (!userId.trim()) {
-      setFeedback("Contributor user id is required.");
+      setFeedback("Recipient user id is required.");
       return;
     }
 
@@ -109,11 +111,12 @@ export default function PayoutsPage() {
         method: "POST",
         body: JSON.stringify({
           userId: userId.trim(),
+          payoutKind,
           ...(datasetId.trim() ? { datasetId: datasetId.trim() } : {}),
         }),
       });
       setRequestData(payload);
-      setFeedback("Payout request generated. Complete with admin wallet on devnet.");
+      setFeedback(`${payoutKind === "validation" ? "Validator" : "Contributor"} payout request generated for Solana Devnet.`);
     } catch (error) {
       setFeedback(error instanceof Error ? error.message : "Failed to trigger payout");
     } finally {
@@ -146,12 +149,16 @@ export default function PayoutsPage() {
         <article className="card rounded-[1.75rem] p-6">
           <h2 className="font-semibold">Trigger payout request</h2>
           <form className="mt-3 space-y-3" onSubmit={triggerPayout}>
-            <input className="field" onChange={(e) => setUserId(e.target.value)} placeholder="Contributor user ID" value={userId} />
+            <select className="field" onChange={(event) => setPayoutKind(event.target.value as "annotation" | "validation")} value={payoutKind}>
+              <option value="annotation">Contributor annotation rewards</option>
+              <option value="validation">Validator review rewards</option>
+            </select>
+            <input className="field" onChange={(e) => setUserId(e.target.value)} placeholder="Recipient user ID" value={userId} />
             <button className="btn-primary" disabled={loading} type="submit">Generate payout QR</button>
           </form>
           {requestData ? (
             <div className="mt-4 rounded-xl border border-black/10 bg-white/70 p-4 text-sm">
-              <p className="font-semibold">Payment request ({requestData.network})</p>
+              <p className="font-semibold">{requestData.payoutKind === "validation" ? "Validator review" : "Contributor annotation"} payout request ({requestData.network})</p>
               <p className="mt-1 text-muted">Amount: {Number(requestData.amountSOL).toFixed(4)} SOL</p>
               <a className="mt-2 block break-all text-xs underline" href={requestData.paymentUrl}>{requestData.paymentUrl}</a>
               <img alt="Payout QR" className="mt-3 h-44 w-44 rounded-lg border border-black/10" src={requestData.qrCode} />

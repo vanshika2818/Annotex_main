@@ -1,7 +1,8 @@
 import { logger } from '../config/logger.js';
 import { prisma } from '../config/prisma.js';
 import { AppError } from '../middlewares/errorHandler.js';
-import { TaskStatus } from '../types/index.js';
+import { TaskStatus, UserRole } from '../types/index.js';
+import { isValidationRewardEligible } from '../lib/reward-eligibility.js';
 
 export class LabelService {
   /**
@@ -183,23 +184,29 @@ export class LabelService {
     return labels;
   }
 
-  async approveLabel(labelId: string) {
-    return this.updateLabelStatus(labelId, true);
+  async approveLabel(labelId: string, reviewerId: string, reviewerRole: UserRole) {
+    return this.updateLabelStatus(labelId, true, undefined, reviewerId, reviewerRole);
   }
 
-  async rejectLabel(labelId: string, reason?: string) {
-    return this.updateLabelStatus(labelId, false, reason ?? 'Rejected by reviewer');
+  async rejectLabel(labelId: string, reason: string | undefined, reviewerId: string, reviewerRole: UserRole) {
+    return this.updateLabelStatus(labelId, false, reason ?? 'Rejected by reviewer', reviewerId, reviewerRole);
   }
 
   /**
    * Update label acceptance status
    */
-  async updateLabelStatus(labelId: string, isAccepted: boolean, rejectionReason?: string) {
+  async updateLabelStatus(
+    labelId: string,
+    isAccepted: boolean,
+    rejectionReason: string | undefined,
+    reviewerId: string,
+    reviewerRole: UserRole
+  ) {
     const label = await prisma.label.findUnique({
       where: { id: labelId },
       include: {
         contributor: true,
-        task: true,
+        task: { include: { dataset: { select: { id: true, createdById: true } } } },
       },
     });
 
@@ -211,18 +218,40 @@ export class LabelService {
       throw new AppError('Label has already been reviewed', 400);
     }
 
+    if (label.contributorId.toLowerCase() === reviewerId.toLowerCase()) {
+      throw new AppError('You cannot validate your own annotation', 403);
+    }
+
+    const rewardEligible = isValidationRewardEligible({
+      reviewerRole,
+      datasetOwnerId: label.task.dataset.createdById,
+      annotationAuthorId: label.contributorId,
+      reviewerId,
+    });
+
     const updatedLabel = await prisma.$transaction(async (tx) => {
-      // Always target the individual label. Other labels for the same task
-      // must remain untouched until they are explicitly reviewed.
-      const reviewedLabel = await tx.label.update({
-        where: { id: labelId },
+      const claimed = await tx.label.updateMany({
+        where: { id: labelId, isAccepted: false, isRejected: false },
         data: {
           isAccepted,
           isRejected: !isAccepted,
           rejectionReason: isAccepted ? null : rejectionReason ?? 'Rejected by reviewer',
         },
-        include: {
-          contributor: true,
+      });
+      if (claimed.count !== 1) throw new AppError('Label has already been reviewed', 409);
+
+      const reviewedLabel = await tx.label.findUniqueOrThrow({
+        where: { id: labelId },
+        include: { contributor: true },
+      });
+
+      await tx.validationReview.create({
+        data: {
+          labelId,
+          reviewerId,
+          datasetId: label.task.datasetId,
+          decision: isAccepted ? 'accepted' : 'rejected',
+          rewardEligible,
         },
       });
 
@@ -246,6 +275,7 @@ export class LabelService {
           data: {
             status: allLabelsAccepted ? TaskStatus.VALIDATED : TaskStatus.REJECTED,
             completedAt: new Date(),
+            reviewsFinalizedAt: new Date(),
           },
         });
       } else {

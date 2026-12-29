@@ -110,6 +110,7 @@ export const DatasetUploadSchema = z
     labelOptions: jsonField(z.array(z.string()).optional()),
     labelSchema: jsonField(z.record(z.unknown()).optional()),
     totalRewardSOL: z.coerce.number().finite().min(0).optional(),
+    contributorRewardBps: z.coerce.number().int().min(0).max(10_000).default(8_000),
     maxLabelsPerRecord: z.coerce.number().int().min(1).max(10).optional(),
     consensusThreshold: z.coerce.number().finite().min(0.5).max(1).optional(),
     deadline: z.coerce.date().optional().nullable(),
@@ -119,6 +120,14 @@ export const DatasetUploadSchema = z
 export const DatasetPublishSchema = z
   .object({
     batchSize: z.coerce.number().int().min(1).optional(),
+  })
+  .strict();
+
+export const DatasetBudgetApprovalSchema = z
+  .object({
+    action: z.enum(['approve', 'reject']),
+    totalRewardSOL: z.coerce.number().finite().min(0).optional(),
+    contributorRewardBps: z.coerce.number().int().min(0).max(10_000).optional(),
   })
   .strict();
 
@@ -161,6 +170,7 @@ export const TriggerPayoutSchema = z
   .object({
     userId: uuid,
     datasetId: uuid.optional(),
+    payoutKind: z.enum(['annotation', 'validation']).default('annotation'),
   })
   .strict();
 
@@ -185,6 +195,7 @@ export type LabelApprovalInput = z.infer<typeof LabelApprovalSchema>;
 export type LabelValidationInput = z.infer<typeof LabelValidationSchema>;
 export type DatasetUploadInput = z.infer<typeof DatasetUploadSchema>;
 export type DatasetPublishInput = z.infer<typeof DatasetPublishSchema>;
+export type DatasetBudgetApprovalInput = z.infer<typeof DatasetBudgetApprovalSchema>;
 export type ConnectWalletInput = z.infer<typeof ConnectWalletSchema>;
 export type ProcessPayoutInput = z.infer<typeof ProcessPayoutSchema>;
 export type ProjectFundingInput = z.infer<typeof ProjectFundingSchema>;

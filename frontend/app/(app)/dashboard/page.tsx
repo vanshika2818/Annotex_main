@@ -79,6 +79,8 @@ type DatasetSummary = {
   name: string;
   format: string;
   totalRecords: number;
+  totalRewardSOL?: number;
+  approvalStatus?: string;
   createdAt: string;
   createdBy?: {
     firstName?: string;
@@ -95,6 +97,7 @@ type PaymentRequest = {
   amountSOL: number;
   payoutCount?: number;
   network: string;
+  payoutKind?: "annotation" | "validation";
 };
 
 type ApiEnvelope<T> = {
@@ -120,6 +123,7 @@ export default function DashboardPage() {
   const [fundingDatasetId, setFundingDatasetId] = useState<string>("");
   const [fundingAmount, setFundingAmount] = useState<string>("0.1");
   const [payoutUserId, setPayoutUserId] = useState<string>("");
+  const [payoutKind, setPayoutKind] = useState<"annotation" | "validation">("annotation");
   const [latestPaymentRequest, setLatestPaymentRequest] = useState<PaymentRequest | null>(null);
   const [pendingPayoutSummary, setPendingPayoutSummary] = useState<PendingPayoutSummary | null>(null);
   const [datasets, setDatasets] = useState<DatasetSummary[]>([]);
@@ -331,6 +335,7 @@ export default function DashboardPage() {
     if (permissions.isValidator()) {
       void fetchPlatformStats();
       void fetchUserPerformance();
+      void fetchDatasets();
     }
     if (permissions.isAdmin()) {
       void fetchDatasets();
@@ -465,18 +470,18 @@ export default function DashboardPage() {
     event.preventDefault();
 
     if (!payoutUserId.trim()) {
-      setFeedback("Enter a contributor user id for payout.");
+      setFeedback("Enter a payout recipient user id.");
       return;
     }
 
     await withFeedback(async () => {
       const data = await request<PaymentRequest>("/payouts/trigger", {
         method: "POST",
-        body: JSON.stringify({ userId: payoutUserId.trim() }),
+        body: JSON.stringify({ userId: payoutUserId.trim(), payoutKind }),
       });
 
       setLatestPaymentRequest(data);
-    }, "Payout request generated. Use admin wallet on devnet to complete payment.");
+    }, `Payout request generated. Use a Devnet wallet to complete the ${payoutKind} payment.`);
   };
 
   return (
@@ -592,7 +597,7 @@ export default function DashboardPage() {
           {/* Payout Management */}
           <article className="card rounded-[1.75rem] p-6">
             <h2 className="font-mono text-2xl font-semibold tracking-[-0.04em]">Payout management</h2>
-            <p className="mt-2 text-sm text-muted">Create Solana Pay requests on devnet for project funding and contributor payouts.</p>
+            <p className="mt-2 text-sm text-muted">Create Solana Pay requests on devnet for project funding, annotation rewards and validation rewards.</p>
 
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
               <form className="space-y-3 rounded-xl border border-black/10 bg-white/60 p-4" onSubmit={createProjectFundingRequest}>
@@ -618,11 +623,15 @@ export default function DashboardPage() {
               </form>
 
               <form className="space-y-3 rounded-xl border border-black/10 bg-white/60 p-4" onSubmit={triggerPayout}>
-                <h3 className="font-semibold">2. Pay contributor earnings</h3>
+                <h3 className="font-semibold">2. Pay contributor or validator rewards</h3>
+                <select className="field" onChange={(event) => setPayoutKind(event.target.value as "annotation" | "validation")} value={payoutKind}>
+                  <option value="annotation">Contributor annotation rewards</option>
+                  <option value="validation">Validator review rewards</option>
+                </select>
                 <input
                   className="field"
                   onChange={(event) => setPayoutUserId(event.target.value)}
-                  placeholder="Contributor user ID"
+                  placeholder="Recipient user ID"
                   value={payoutUserId}
                 />
                 <button className="btn-primary w-full" disabled={!canCallApi || isBusy} type="submit">
@@ -724,6 +733,44 @@ export default function DashboardPage() {
           </div>
 
           {feedback ? <div className="rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-sm">{feedback}</div> : null}
+
+          <div className="grid gap-5 lg:grid-cols-2">
+            <article className="card rounded-[1.75rem] p-6">
+              <h2 className="font-mono text-xl font-semibold">Validator payout wallet</h2>
+              <p className="mt-1 text-sm text-muted">Save the Devnet address that should receive eligible review rewards.</p>
+              <form className="mt-4 flex flex-col gap-3 sm:flex-row" onSubmit={connectWallet}>
+                <input
+                  className="field min-w-0 flex-1 font-mono text-sm"
+                  onChange={(event) => setWalletAddress(event.target.value)}
+                  placeholder="Solana wallet address (base58)"
+                  type={showWallet ? "text" : "password"}
+                  value={walletAddress}
+                />
+                <button className="btn-primary" disabled={!canCallApi || isBusy} type="submit">Save wallet</button>
+              </form>
+              <button className="mt-2 text-xs text-muted underline" onClick={() => setShowWallet(!showWallet)} type="button">
+                {showWallet ? "Hide address" : "Show address"}
+              </button>
+            </article>
+            <article className="card rounded-[1.75rem] p-6">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-mono text-xl font-semibold">My datasets</h2>
+                  <p className="mt-1 text-sm text-muted">Validator-created datasets need admin budget approval before publishing.</p>
+                </div>
+                <button className="btn-secondary shrink-0" disabled={!canCallApi || isBusy} onClick={fetchDatasets} type="button">Refresh</button>
+              </div>
+              <div className="mt-4 space-y-2">
+                {datasets.slice(0, 5).map((dataset) => (
+                  <div className="flex items-center justify-between gap-3 rounded-xl border border-black/8 bg-white/60 px-3 py-2 text-sm" key={dataset.id}>
+                    <span className="truncate font-medium">{dataset.name}</span>
+                    <span className="shrink-0 rounded-full bg-black/5 px-2 py-1 text-xs capitalize">{dataset.approvalStatus ?? "legacy"}</span>
+                  </div>
+                ))}
+                {!datasets.length ? <p className="text-sm text-muted">No datasets created yet.</p> : null}
+              </div>
+            </article>
+          </div>
 
           {/* Label Review Queue */}
           <article className="card rounded-[1.75rem] p-6">

@@ -2,11 +2,13 @@ import { encodeURL, findReference, validateTransfer } from '@solana/pay';
 import BigNumber from 'bignumber.js';
 import QRCode from 'qrcode';
 import { Connection, Keypair, PublicKey } from '@solana/web3.js';
+import { createHash, randomUUID } from 'node:crypto';
 import { config } from '../config/index.js';
 import { logger } from '../config/logger.js';
 import { prisma } from '../config/prisma.js';
 import { AppError } from '../middlewares/errorHandler.js';
 import { TransactionStatus } from '../types/index.js';
+import { LAMPORTS_PER_SOL, lamportsToSol, solToLamports } from '../lib/rewards.js';
 
 export class BlockchainService {
   private connection: Connection;
@@ -32,6 +34,40 @@ export class BlockchainService {
         light: '#ffffff',
       },
     });
+  }
+
+  private assertDevnet(): void {
+    const rpc = config.blockchain.solanaRpcUrl.toLowerCase();
+    if (config.blockchain.network.toLowerCase() !== 'devnet') {
+      throw new AppError('Payout requests are restricted to Solana Devnet', 403);
+    }
+    if (process.env.NODE_ENV !== 'test' && !rpc.includes('devnet')) {
+      throw new AppError('Configured Solana RPC must target Devnet', 503);
+    }
+  }
+
+  private async payoutRequestResponse(request: {
+    id: string;
+    transactionId: string;
+    walletAddress: string;
+    amountLamports: bigint;
+    payoutKind: string;
+    reference: string;
+    transaction: { metadata: unknown };
+  }) {
+    const metadata = request.transaction.metadata as Record<string, unknown> | null;
+    const paymentUrl = metadata?.paymentUrl;
+    if (typeof paymentUrl !== 'string') throw new AppError('Payout request has no payment URL', 409);
+    return {
+      transactionId: request.transactionId,
+      paymentUrl,
+      qrCode: await this.buildQrCode(paymentUrl),
+      reference: request.reference,
+      recipient: request.walletAddress,
+      amountSOL: lamportsToSol(request.amountLamports),
+      payoutKind: request.payoutKind,
+      network: 'devnet',
+    };
   }
 
   private async getProjectRecipientAddress(datasetId: string) {
@@ -68,6 +104,7 @@ export class BlockchainService {
     message?: string;
     memo?: string;
   }) {
+    this.assertDevnet();
     const { dataset, projectWallet } = await this.getProjectRecipientAddress(params.datasetId);
     const recipient = this.toPublicKey(projectWallet, 'Project wallet');
     const reference = Keypair.generate().publicKey;
@@ -113,90 +150,168 @@ export class BlockchainService {
     };
   }
 
-  async createContributorPayoutRequest(params: {
+  async createPayoutRequest(params: {
     adminUserId: string;
-    contributorId: string;
+    recipientId: string;
+    payoutKind: 'annotation' | 'validation';
     datasetId?: string;
     label?: string;
     message?: string;
   }) {
-    const contributor = await prisma.user.findUnique({ where: { id: params.contributorId } });
+    this.assertDevnet();
+    await this.expireStalePayoutRequests();
+    const recipientUser = await prisma.user.findUnique({ where: { id: params.recipientId } });
 
-    if (!contributor) {
-      throw new AppError('Contributor not found', 404);
+    if (!recipientUser) {
+      throw new AppError('Payout recipient not found', 404);
+    }
+    if (params.payoutKind === 'validation' && recipientUser.role !== 'validator') {
+      throw new AppError('Validation payouts can only be sent to validator accounts', 400);
+    }
+    const recipientWalletAddress = recipientUser.walletAddress;
+    if (!recipientWalletAddress) throw new AppError('Payout recipient has not connected a Solana wallet', 400);
+
+    const activeRequest = await prisma.payoutRequest.findFirst({
+      where: {
+        recipientId: params.recipientId,
+        payoutKind: params.payoutKind,
+        status: 'processing',
+        expiresAt: { gt: new Date() },
+      },
+      include: { transaction: true },
+      orderBy: { createdAt: 'desc' },
+    });
+    if (activeRequest) return this.payoutRequestResponse(activeRequest);
+
+    const annotationPayouts = params.payoutKind === 'annotation'
+      ? await prisma.payout.findMany({
+          where: {
+            contributorId: params.recipientId,
+            status: 'pending',
+            payoutRequestId: null,
+            ...(params.datasetId ? { datasetId: params.datasetId } : {}),
+          },
+          orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+        })
+      : [];
+    const validationPayouts = params.payoutKind === 'validation'
+      ? await prisma.validationPayout.findMany({
+          where: {
+            validatorId: params.recipientId,
+            status: 'pending',
+            payoutRequestId: null,
+            ...(params.datasetId ? { datasetId: params.datasetId } : {}),
+          },
+          orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+        })
+      : [];
+    const payoutIds = [...annotationPayouts, ...validationPayouts].map((payout) => payout.id);
+    if (payoutIds.length === 0) {
+      throw new AppError(`No pending ${params.payoutKind} earnings found`, 400);
     }
 
-    const contributorWalletAddress = contributor.walletAddress;
-
-    if (!contributorWalletAddress) {
-      throw new AppError('Contributor has not connected a Solana wallet', 400);
-    }
-
-    const where = params.datasetId
-      ? {
-          contributorId: params.contributorId,
-          datasetId: params.datasetId,
-          status: 'pending',
-        }
-      : {
-          contributorId: params.contributorId,
-          status: 'pending',
-        };
-
-    const pendingPayouts = await prisma.payout.findMany({ where });
-
-    if (pendingPayouts.length === 0) {
-      throw new AppError('No pending contributor earnings found', 400);
-    }
-
-    const totalAmountSOL = pendingPayouts.reduce((sum: number, payout) => sum + payout.amountSOL, 0);
-    const recipient = this.toPublicKey(contributorWalletAddress, 'Contributor wallet');
+    const totalAmountLamports = [...annotationPayouts, ...validationPayouts].reduce(
+      (sum, payout) => sum + ('amountLamports' in payout && payout.amountLamports !== null
+        ? payout.amountLamports
+        : solToLamports(payout.amountSOL.toFixed(9))),
+      0n
+    );
+    const totalAmountSOL = lamportsToSol(totalAmountLamports);
+    const recipient = this.toPublicKey(recipientWalletAddress, 'Recipient wallet');
     const reference = Keypair.generate().publicKey;
-    const payoutIds = pendingPayouts.map((payout) => payout.id);
+    const idempotencySeed = `${params.recipientId}:${params.payoutKind}:${payoutIds.sort().join(',')}`;
+    const priorRequests = await prisma.payoutRequest.count({
+      where: { recipientId: params.recipientId, payoutKind: params.payoutKind },
+    });
+    const idempotencyKey = createHash('sha256').update(`${idempotencySeed}:${priorRequests}`).digest('hex');
+
+    const existingRequest = await prisma.payoutRequest.findUnique({
+      where: { idempotencyKey },
+      include: { transaction: true },
+    });
+    if (existingRequest && existingRequest.status === 'processing') {
+      return this.payoutRequestResponse(existingRequest);
+    }
 
     const url = encodeURL({
       recipient,
-      amount: new BigNumber(totalAmountSOL) as any,
+      amount: new BigNumber(totalAmountLamports.toString()).dividedBy(new BigNumber(LAMPORTS_PER_SOL.toString())) as any,
       reference,
-      label: params.label ?? 'Annotex Contributor Payout',
-      message: params.message ?? `Payout for ${contributor.firstName} ${contributor.lastName}`,
-      memo: `payout:${contributor.id}`,
+      label: params.label ?? `Annotex ${params.payoutKind === 'validation' ? 'Validator' : 'Contributor'} Payout`,
+      message: params.message ?? `Payout for ${recipientUser.firstName} ${recipientUser.lastName}`,
+      memo: `payout:${params.payoutKind}:${recipientUser.id}`,
     });
 
     const paymentUrl = url.toString();
     const qrCode = await this.buildQrCode(paymentUrl);
 
+    const requestId = randomUUID();
     const transaction = await prisma.$transaction(async (tx) => {
-      await tx.payout.updateMany({
-        where: {
-          id: { in: payoutIds },
-          status: 'pending',
-        },
-        data: {
-          status: 'processing',
-        },
-      });
+      const userPayoutsClaimed = params.payoutKind === 'annotation'
+        ? await tx.payout.updateMany({
+            where: { id: { in: payoutIds }, status: 'pending', payoutRequestId: null },
+            data: { status: 'processing' },
+          })
+        : await tx.validationPayout.updateMany({
+            where: { id: { in: payoutIds }, status: 'pending', payoutRequestId: null },
+            data: { status: 'processing' },
+          });
+      if (userPayoutsClaimed.count !== payoutIds.length) {
+        throw new AppError('Some payout rows were claimed by another request; retry after refreshing', 409);
+      }
 
-      return tx.transaction.create({
+      const payment = await tx.transaction.create({
         data: {
-          userId: params.contributorId,
+          userId: params.recipientId,
           amount: totalAmountSOL,
+          amountLamports: totalAmountLamports,
           status: TransactionStatus.PENDING,
-          toAddress: contributorWalletAddress,
+          toAddress: recipientWalletAddress,
           fromAddress: config.blockchain.projectTreasuryWallet || undefined,
-          description: `Contributor payout request (${pendingPayouts.length} labels)`,
+          description: `${params.payoutKind} payout request (${payoutIds.length} rewards)`,
           metadata: {
-            type: 'contributor_payout',
+            type: 'reward_payout_request',
+            payoutKind: params.payoutKind,
             payoutIds,
-            contributorId: params.contributorId,
-            datasetId: params.datasetId ?? null,
+            payoutRequestId: requestId,
+            recipientId: params.recipientId,
             reference: reference.toBase58(),
             paymentUrl,
-            network: 'solana-devnet',
+            network: 'devnet',
             createdBy: params.adminUserId,
           },
         },
       });
+
+      await tx.payoutRequest.create({
+        data: {
+          id: requestId,
+          transactionId: payment.id,
+          recipientId: params.recipientId,
+          createdById: params.adminUserId,
+          walletAddress: recipientWalletAddress,
+          amountLamports: totalAmountLamports,
+          payoutKind: params.payoutKind,
+          reference: reference.toBase58(),
+          network: 'devnet',
+          idempotencyKey,
+          expiresAt: new Date(Date.now() + 15 * 60 * 1000),
+        },
+      });
+
+      const linkedPayouts = params.payoutKind === 'annotation'
+        ? await tx.payout.updateMany({
+            where: { id: { in: payoutIds }, status: 'processing', payoutRequestId: null },
+            data: { payoutRequestId: requestId },
+          })
+        : await tx.validationPayout.updateMany({
+            where: { id: { in: payoutIds }, status: 'processing', payoutRequestId: null },
+            data: { payoutRequestId: requestId },
+          });
+      if (linkedPayouts.count !== payoutIds.length) {
+        throw new AppError('Payout rows could not be linked to their payment request', 409);
+      }
+      return payment;
     });
 
     return {
@@ -204,83 +319,180 @@ export class BlockchainService {
       paymentUrl,
       qrCode,
       reference: reference.toBase58(),
-      recipient: contributorWalletAddress,
+      recipient: recipientWalletAddress,
       amountSOL: totalAmountSOL,
-      payoutCount: pendingPayouts.length,
+      payoutCount: payoutIds.length,
+      payoutKind: params.payoutKind,
       network: 'devnet',
     };
   }
 
+  async createContributorPayoutRequest(params: {
+    adminUserId: string;
+    contributorId: string;
+    datasetId?: string;
+    label?: string;
+    message?: string;
+  }) {
+    return this.createPayoutRequest({
+      adminUserId: params.adminUserId,
+      recipientId: params.contributorId,
+      payoutKind: 'annotation',
+      datasetId: params.datasetId,
+      label: params.label,
+      message: params.message,
+    });
+  }
+
+  private async verifyTransfer(transaction: {
+    toAddress: string;
+    amount: number;
+    amountLamports?: bigint | null;
+  }, referenceText: string) {
+    this.assertDevnet();
+    const recipient = this.toPublicKey(transaction.toAddress, 'Recipient wallet');
+    const reference = this.toPublicKey(referenceText, 'Reference');
+    const signatureInfo = await findReference(this.connection, reference, { finality: 'confirmed' });
+    await validateTransfer(
+      this.connection,
+      signatureInfo.signature,
+      {
+        recipient,
+        amount: new BigNumber((transaction.amountLamports ?? solToLamports(transaction.amount.toFixed(9))).toString())
+          .dividedBy(new BigNumber(LAMPORTS_PER_SOL.toString())) as any,
+        reference,
+      },
+      { commitment: 'confirmed' }
+    );
+    return signatureInfo.signature;
+  }
+
+  private async settlePayoutRequest(requestId: string, signature: string) {
+    return prisma.$transaction(async (tx) => {
+      const request = await tx.payoutRequest.findUnique({ where: { id: requestId } });
+      if (!request) throw new AppError('Payout request not found', 404);
+      if (request.status === 'completed') {
+        return tx.transaction.findUniqueOrThrow({ where: { id: request.transactionId } });
+      }
+      if (request.status !== 'processing') throw new AppError('Payout request is not processing', 409);
+
+      const updated = await tx.payoutRequest.updateMany({
+        where: { id: request.id, status: 'processing' },
+        data: { status: 'completed', settledAt: new Date() },
+      });
+      if (updated.count !== 1) throw new AppError('Payout request was settled concurrently', 409);
+      await tx.transaction.update({
+        where: { id: request.transactionId },
+        data: { status: TransactionStatus.COMPLETED, transactionHash: signature, completedAt: new Date() },
+      });
+      await tx.payout.updateMany({
+        where: { payoutRequestId: request.id, status: 'processing' },
+        data: { status: 'completed', txHash: signature, processedAt: new Date() },
+      });
+      await tx.validationPayout.updateMany({
+        where: { payoutRequestId: request.id, status: 'processing' },
+        data: { status: 'completed', txHash: signature, processedAt: new Date() },
+      });
+      return tx.transaction.findUniqueOrThrow({ where: { id: request.transactionId } });
+    }, { isolationLevel: 'Serializable' });
+  }
+
+  async expireStalePayoutRequests() {
+    const expired = await prisma.payoutRequest.findMany({
+      where: { status: 'processing', expiresAt: { lte: new Date() } },
+    });
+    for (const request of expired) {
+      try {
+        const reference = this.toPublicKey(request.reference, 'Reference');
+        const signatures = await this.connection.getSignaturesForAddress(reference, { limit: 10 }, 'confirmed');
+        if (signatures.length > 0) {
+          const transaction = await prisma.transaction.findUnique({ where: { id: request.transactionId } });
+          if (!transaction || request.network !== 'devnet' || request.amountLamports !== (transaction.amountLamports ?? solToLamports(transaction.amount.toFixed(9)))) {
+            await prisma.payoutRequest.updateMany({
+              where: { id: request.id, status: 'processing' },
+              data: { status: 'review_required' },
+            });
+            continue;
+          }
+          const signature = await this.verifyTransfer(transaction, request.reference);
+          await this.settlePayoutRequest(request.id, signature);
+          continue;
+        }
+
+        await prisma.$transaction(async (tx) => {
+          const released = await tx.payoutRequest.updateMany({
+            where: { id: request.id, status: 'processing' },
+            data: { status: 'expired' },
+          });
+          if (released.count !== 1) return;
+          await tx.payout.updateMany({
+            where: { payoutRequestId: request.id, status: 'processing' },
+            data: { status: 'pending', payoutRequestId: null },
+          });
+          await tx.validationPayout.updateMany({
+            where: { payoutRequestId: request.id, status: 'processing' },
+            data: { status: 'pending', payoutRequestId: null },
+          });
+          await tx.transaction.update({
+            where: { id: request.transactionId },
+            data: { status: TransactionStatus.FAILED, errorMessage: 'Expired with no on-chain payment found' },
+          });
+        }, { isolationLevel: 'Serializable' });
+      } catch (error) {
+        // RPC failures and found-but-invalid payments keep claims locked for review.
+        logger.warn(`Could not safely expire payout request ${request.id}`, error);
+      }
+    }
+  }
+
   async confirmTransferRequest(transactionId: string) {
     const transaction = await prisma.transaction.findUnique({ where: { id: transactionId } });
+    if (!transaction) throw new AppError('Transaction not found', 404);
 
-    if (!transaction) {
-      throw new AppError('Transaction not found', 404);
-    }
-
-    const metadata =
-      transaction.metadata && typeof transaction.metadata === 'object' && !Array.isArray(transaction.metadata)
-        ? (transaction.metadata as Record<string, unknown>)
-        : null;
-
+    const metadata = transaction.metadata && typeof transaction.metadata === 'object' && !Array.isArray(transaction.metadata)
+      ? transaction.metadata as Record<string, unknown>
+      : null;
     if (!metadata || typeof metadata.reference !== 'string') {
       throw new AppError('Transaction does not include a Solana Pay reference', 400);
     }
 
     try {
-      const recipient = this.toPublicKey(transaction.toAddress, 'Recipient wallet');
-      const reference = this.toPublicKey(metadata.reference, 'Reference');
-      const signatureInfo = await findReference(this.connection, reference, { finality: 'confirmed' });
-
-      await validateTransfer(
-        this.connection,
-        signatureInfo.signature,
-        {
-          recipient,
-          amount: new BigNumber(transaction.amount) as any,
-          reference,
-        },
-        {
-          commitment: 'confirmed',
+      if (metadata.type === 'reward_payout_request') {
+        const request = await prisma.payoutRequest.findUnique({ where: { transactionId } });
+        if (!request || request.network !== 'devnet' || config.blockchain.network.toLowerCase() !== request.network) {
+          throw new AppError('Payout request network does not match the configured Devnet', 409);
         }
-      );
+        if (
+          request.reference !== metadata.reference ||
+          request.walletAddress !== transaction.toAddress ||
+          request.amountLamports !== (transaction.amountLamports ?? solToLamports(transaction.amount.toFixed(9)))
+        ) throw new AppError('Payout request does not match its recorded transfer', 409);
+        const signature = await this.verifyTransfer(transaction, request.reference);
+        const completed = await this.settlePayoutRequest(request.id, signature);
+        return { status: 'confirmed', transaction: completed, signature };
+      }
 
+      const signature = await this.verifyTransfer(transaction, metadata.reference);
       const completed = await prisma.transaction.update({
         where: { id: transaction.id },
         data: {
           status: TransactionStatus.COMPLETED,
-          transactionHash: signatureInfo.signature,
+          transactionHash: signature,
           completedAt: new Date(),
           errorMessage: null,
         },
       });
-
       if (metadata.type === 'contributor_payout' && Array.isArray(metadata.payoutIds)) {
         const payoutIds = metadata.payoutIds.filter((item): item is string => typeof item === 'string');
-        if (payoutIds.length > 0) {
-          await prisma.payout.updateMany({
-            where: { id: { in: payoutIds } },
-            data: {
-              status: 'completed',
-              txHash: signatureInfo.signature,
-              processedAt: new Date(),
-            },
-          });
-        }
+        await prisma.payout.updateMany({
+          where: { id: { in: payoutIds }, status: { in: ['pending', 'processing'] } },
+          data: { status: 'completed', txHash: signature, processedAt: new Date() },
+        });
       }
-
-      return {
-        status: 'confirmed',
-        transaction: completed,
-        signature: signatureInfo.signature,
-      };
+      return { status: 'confirmed', transaction: completed, signature };
     } catch (error) {
       logger.info(`Transfer not confirmed yet for transaction ${transactionId}`);
-
-      return {
-        status: 'pending',
-        transaction,
-      };
+      return { status: 'pending', transaction };
     }
   }
 
@@ -322,6 +534,7 @@ export class BlockchainService {
    * Internally creates a Solana Pay payout request transaction.
    */
   async processPayout(userId: string, amount: number) {
+    this.assertDevnet();
     const contributor = await prisma.user.findUnique({ where: { id: userId } });
     if (!contributor || !contributor.walletAddress) {
       throw new AppError('Contributor wallet not connected', 400);
