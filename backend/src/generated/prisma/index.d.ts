@@ -44,6 +44,21 @@ export type Label = $Result.DefaultSelection<Prisma.$LabelPayload>
  */
 export type Payout = $Result.DefaultSelection<Prisma.$PayoutPayload>
 /**
+ * Model ValidationReview
+ * 
+ */
+export type ValidationReview = $Result.DefaultSelection<Prisma.$ValidationReviewPayload>
+/**
+ * Model ValidationPayout
+ * 
+ */
+export type ValidationPayout = $Result.DefaultSelection<Prisma.$ValidationPayoutPayload>
+/**
+ * Model PayoutRequest
+ * 
+ */
+export type PayoutRequest = $Result.DefaultSelection<Prisma.$PayoutRequestPayload>
+/**
  * Model Transaction
  * 
  */
@@ -229,6 +244,36 @@ export class PrismaClient<
     * ```
     */
   get payout(): Prisma.PayoutDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.validationReview`: Exposes CRUD operations for the **ValidationReview** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ValidationReviews
+    * const validationReviews = await prisma.validationReview.findMany()
+    * ```
+    */
+  get validationReview(): Prisma.ValidationReviewDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.validationPayout`: Exposes CRUD operations for the **ValidationPayout** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ValidationPayouts
+    * const validationPayouts = await prisma.validationPayout.findMany()
+    * ```
+    */
+  get validationPayout(): Prisma.ValidationPayoutDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.payoutRequest`: Exposes CRUD operations for the **PayoutRequest** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PayoutRequests
+    * const payoutRequests = await prisma.payoutRequest.findMany()
+    * ```
+    */
+  get payoutRequest(): Prisma.PayoutRequestDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.transaction`: Exposes CRUD operations for the **Transaction** model.
@@ -692,6 +737,9 @@ export namespace Prisma {
     Task: 'Task',
     Label: 'Label',
     Payout: 'Payout',
+    ValidationReview: 'ValidationReview',
+    ValidationPayout: 'ValidationPayout',
+    PayoutRequest: 'PayoutRequest',
     Transaction: 'Transaction'
   };
 
@@ -708,7 +756,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "dataset" | "dataRecord" | "task" | "label" | "payout" | "transaction"
+      modelProps: "user" | "dataset" | "dataRecord" | "task" | "label" | "payout" | "validationReview" | "validationPayout" | "payoutRequest" | "transaction"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1156,6 +1204,228 @@ export namespace Prisma {
           }
         }
       }
+      ValidationReview: {
+        payload: Prisma.$ValidationReviewPayload<ExtArgs>
+        fields: Prisma.ValidationReviewFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ValidationReviewFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationReviewPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ValidationReviewFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationReviewPayload>
+          }
+          findFirst: {
+            args: Prisma.ValidationReviewFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationReviewPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ValidationReviewFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationReviewPayload>
+          }
+          findMany: {
+            args: Prisma.ValidationReviewFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationReviewPayload>[]
+          }
+          create: {
+            args: Prisma.ValidationReviewCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationReviewPayload>
+          }
+          createMany: {
+            args: Prisma.ValidationReviewCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ValidationReviewCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationReviewPayload>[]
+          }
+          delete: {
+            args: Prisma.ValidationReviewDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationReviewPayload>
+          }
+          update: {
+            args: Prisma.ValidationReviewUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationReviewPayload>
+          }
+          deleteMany: {
+            args: Prisma.ValidationReviewDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ValidationReviewUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ValidationReviewUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationReviewPayload>[]
+          }
+          upsert: {
+            args: Prisma.ValidationReviewUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationReviewPayload>
+          }
+          aggregate: {
+            args: Prisma.ValidationReviewAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateValidationReview>
+          }
+          groupBy: {
+            args: Prisma.ValidationReviewGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ValidationReviewGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ValidationReviewCountArgs<ExtArgs>
+            result: $Utils.Optional<ValidationReviewCountAggregateOutputType> | number
+          }
+        }
+      }
+      ValidationPayout: {
+        payload: Prisma.$ValidationPayoutPayload<ExtArgs>
+        fields: Prisma.ValidationPayoutFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ValidationPayoutFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationPayoutPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ValidationPayoutFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationPayoutPayload>
+          }
+          findFirst: {
+            args: Prisma.ValidationPayoutFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationPayoutPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ValidationPayoutFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationPayoutPayload>
+          }
+          findMany: {
+            args: Prisma.ValidationPayoutFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationPayoutPayload>[]
+          }
+          create: {
+            args: Prisma.ValidationPayoutCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationPayoutPayload>
+          }
+          createMany: {
+            args: Prisma.ValidationPayoutCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ValidationPayoutCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationPayoutPayload>[]
+          }
+          delete: {
+            args: Prisma.ValidationPayoutDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationPayoutPayload>
+          }
+          update: {
+            args: Prisma.ValidationPayoutUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationPayoutPayload>
+          }
+          deleteMany: {
+            args: Prisma.ValidationPayoutDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ValidationPayoutUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ValidationPayoutUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationPayoutPayload>[]
+          }
+          upsert: {
+            args: Prisma.ValidationPayoutUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ValidationPayoutPayload>
+          }
+          aggregate: {
+            args: Prisma.ValidationPayoutAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateValidationPayout>
+          }
+          groupBy: {
+            args: Prisma.ValidationPayoutGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ValidationPayoutGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ValidationPayoutCountArgs<ExtArgs>
+            result: $Utils.Optional<ValidationPayoutCountAggregateOutputType> | number
+          }
+        }
+      }
+      PayoutRequest: {
+        payload: Prisma.$PayoutRequestPayload<ExtArgs>
+        fields: Prisma.PayoutRequestFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PayoutRequestFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PayoutRequestPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PayoutRequestFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PayoutRequestPayload>
+          }
+          findFirst: {
+            args: Prisma.PayoutRequestFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PayoutRequestPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PayoutRequestFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PayoutRequestPayload>
+          }
+          findMany: {
+            args: Prisma.PayoutRequestFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PayoutRequestPayload>[]
+          }
+          create: {
+            args: Prisma.PayoutRequestCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PayoutRequestPayload>
+          }
+          createMany: {
+            args: Prisma.PayoutRequestCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PayoutRequestCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PayoutRequestPayload>[]
+          }
+          delete: {
+            args: Prisma.PayoutRequestDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PayoutRequestPayload>
+          }
+          update: {
+            args: Prisma.PayoutRequestUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PayoutRequestPayload>
+          }
+          deleteMany: {
+            args: Prisma.PayoutRequestDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PayoutRequestUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PayoutRequestUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PayoutRequestPayload>[]
+          }
+          upsert: {
+            args: Prisma.PayoutRequestUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PayoutRequestPayload>
+          }
+          aggregate: {
+            args: Prisma.PayoutRequestAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePayoutRequest>
+          }
+          groupBy: {
+            args: Prisma.PayoutRequestGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PayoutRequestGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PayoutRequestCountArgs<ExtArgs>
+            result: $Utils.Optional<PayoutRequestCountAggregateOutputType> | number
+          }
+        }
+      }
       Transaction: {
         payload: Prisma.$TransactionPayload<ExtArgs>
         fields: Prisma.TransactionFieldRefs
@@ -1359,6 +1629,9 @@ export namespace Prisma {
     task?: TaskOmit
     label?: LabelOmit
     payout?: PayoutOmit
+    validationReview?: ValidationReviewOmit
+    validationPayout?: ValidationPayoutOmit
+    payoutRequest?: PayoutRequestOmit
     transaction?: TransactionOmit
   }
 
@@ -1442,16 +1715,26 @@ export namespace Prisma {
   export type UserCountOutputType = {
     tasks: number
     datasets: number
+    approvedDatasets: number
     labels: number
     payouts: number
+    validationReviews: number
+    validationPayouts: number
+    payoutRequestsCreated: number
+    payoutRequestsReceived: number
     transactions: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tasks?: boolean | UserCountOutputTypeCountTasksArgs
     datasets?: boolean | UserCountOutputTypeCountDatasetsArgs
+    approvedDatasets?: boolean | UserCountOutputTypeCountApprovedDatasetsArgs
     labels?: boolean | UserCountOutputTypeCountLabelsArgs
     payouts?: boolean | UserCountOutputTypeCountPayoutsArgs
+    validationReviews?: boolean | UserCountOutputTypeCountValidationReviewsArgs
+    validationPayouts?: boolean | UserCountOutputTypeCountValidationPayoutsArgs
+    payoutRequestsCreated?: boolean | UserCountOutputTypeCountPayoutRequestsCreatedArgs
+    payoutRequestsReceived?: boolean | UserCountOutputTypeCountPayoutRequestsReceivedArgs
     transactions?: boolean | UserCountOutputTypeCountTransactionsArgs
   }
 
@@ -1483,6 +1766,13 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
+  export type UserCountOutputTypeCountApprovedDatasetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DatasetWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
   export type UserCountOutputTypeCountLabelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LabelWhereInput
   }
@@ -1492,6 +1782,34 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PayoutWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountValidationReviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ValidationReviewWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountValidationPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ValidationPayoutWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountPayoutRequestsCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PayoutRequestWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountPayoutRequestsReceivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PayoutRequestWhereInput
   }
 
   /**
@@ -1510,12 +1828,16 @@ export namespace Prisma {
     tasks: number
     records: number
     payouts: number
+    validationReviews: number
+    validationPayouts: number
   }
 
   export type DatasetCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tasks?: boolean | DatasetCountOutputTypeCountTasksArgs
     records?: boolean | DatasetCountOutputTypeCountRecordsArgs
     payouts?: boolean | DatasetCountOutputTypeCountPayoutsArgs
+    validationReviews?: boolean | DatasetCountOutputTypeCountValidationReviewsArgs
+    validationPayouts?: boolean | DatasetCountOutputTypeCountValidationPayoutsArgs
   }
 
   // Custom InputTypes
@@ -1548,6 +1870,20 @@ export namespace Prisma {
    */
   export type DatasetCountOutputTypeCountPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PayoutWhereInput
+  }
+
+  /**
+   * DatasetCountOutputType without action
+   */
+  export type DatasetCountOutputTypeCountValidationReviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ValidationReviewWhereInput
+  }
+
+  /**
+   * DatasetCountOutputType without action
+   */
+  export type DatasetCountOutputTypeCountValidationPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ValidationPayoutWhereInput
   }
 
 
@@ -1619,6 +1955,46 @@ export namespace Prisma {
    */
   export type TaskCountOutputTypeCountLabelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LabelWhereInput
+  }
+
+
+  /**
+   * Count Type PayoutRequestCountOutputType
+   */
+
+  export type PayoutRequestCountOutputType = {
+    annotationPayouts: number
+    validationPayouts: number
+  }
+
+  export type PayoutRequestCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    annotationPayouts?: boolean | PayoutRequestCountOutputTypeCountAnnotationPayoutsArgs
+    validationPayouts?: boolean | PayoutRequestCountOutputTypeCountValidationPayoutsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PayoutRequestCountOutputType without action
+   */
+  export type PayoutRequestCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequestCountOutputType
+     */
+    select?: PayoutRequestCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PayoutRequestCountOutputType without action
+   */
+  export type PayoutRequestCountOutputTypeCountAnnotationPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PayoutWhereInput
+  }
+
+  /**
+   * PayoutRequestCountOutputType without action
+   */
+  export type PayoutRequestCountOutputTypeCountValidationPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ValidationPayoutWhereInput
   }
 
 
@@ -1898,8 +2274,13 @@ export namespace Prisma {
     updatedAt?: boolean
     tasks?: boolean | User$tasksArgs<ExtArgs>
     datasets?: boolean | User$datasetsArgs<ExtArgs>
+    approvedDatasets?: boolean | User$approvedDatasetsArgs<ExtArgs>
     labels?: boolean | User$labelsArgs<ExtArgs>
     payouts?: boolean | User$payoutsArgs<ExtArgs>
+    validationReviews?: boolean | User$validationReviewsArgs<ExtArgs>
+    validationPayouts?: boolean | User$validationPayoutsArgs<ExtArgs>
+    payoutRequestsCreated?: boolean | User$payoutRequestsCreatedArgs<ExtArgs>
+    payoutRequestsReceived?: boolean | User$payoutRequestsReceivedArgs<ExtArgs>
     transactions?: boolean | User$transactionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
@@ -1956,8 +2337,13 @@ export namespace Prisma {
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tasks?: boolean | User$tasksArgs<ExtArgs>
     datasets?: boolean | User$datasetsArgs<ExtArgs>
+    approvedDatasets?: boolean | User$approvedDatasetsArgs<ExtArgs>
     labels?: boolean | User$labelsArgs<ExtArgs>
     payouts?: boolean | User$payoutsArgs<ExtArgs>
+    validationReviews?: boolean | User$validationReviewsArgs<ExtArgs>
+    validationPayouts?: boolean | User$validationPayoutsArgs<ExtArgs>
+    payoutRequestsCreated?: boolean | User$payoutRequestsCreatedArgs<ExtArgs>
+    payoutRequestsReceived?: boolean | User$payoutRequestsReceivedArgs<ExtArgs>
     transactions?: boolean | User$transactionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -1969,8 +2355,13 @@ export namespace Prisma {
     objects: {
       tasks: Prisma.$TaskPayload<ExtArgs>[]
       datasets: Prisma.$DatasetPayload<ExtArgs>[]
+      approvedDatasets: Prisma.$DatasetPayload<ExtArgs>[]
       labels: Prisma.$LabelPayload<ExtArgs>[]
       payouts: Prisma.$PayoutPayload<ExtArgs>[]
+      validationReviews: Prisma.$ValidationReviewPayload<ExtArgs>[]
+      validationPayouts: Prisma.$ValidationPayoutPayload<ExtArgs>[]
+      payoutRequestsCreated: Prisma.$PayoutRequestPayload<ExtArgs>[]
+      payoutRequestsReceived: Prisma.$PayoutRequestPayload<ExtArgs>[]
       transactions: Prisma.$TransactionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -2383,8 +2774,13 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     tasks<T extends User$tasksArgs<ExtArgs> = {}>(args?: Subset<T, User$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     datasets<T extends User$datasetsArgs<ExtArgs> = {}>(args?: Subset<T, User$datasetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DatasetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    approvedDatasets<T extends User$approvedDatasetsArgs<ExtArgs> = {}>(args?: Subset<T, User$approvedDatasetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DatasetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     labels<T extends User$labelsArgs<ExtArgs> = {}>(args?: Subset<T, User$labelsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     payouts<T extends User$payoutsArgs<ExtArgs> = {}>(args?: Subset<T, User$payoutsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PayoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    validationReviews<T extends User$validationReviewsArgs<ExtArgs> = {}>(args?: Subset<T, User$validationReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    validationPayouts<T extends User$validationPayoutsArgs<ExtArgs> = {}>(args?: Subset<T, User$validationPayoutsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    payoutRequestsCreated<T extends User$payoutRequestsCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$payoutRequestsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    payoutRequestsReceived<T extends User$payoutRequestsReceivedArgs<ExtArgs> = {}>(args?: Subset<T, User$payoutRequestsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     transactions<T extends User$transactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2869,6 +3265,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.approvedDatasets
+   */
+  export type User$approvedDatasetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Dataset
+     */
+    select?: DatasetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Dataset
+     */
+    omit?: DatasetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DatasetInclude<ExtArgs> | null
+    where?: DatasetWhereInput
+    orderBy?: DatasetOrderByWithRelationInput | DatasetOrderByWithRelationInput[]
+    cursor?: DatasetWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DatasetScalarFieldEnum | DatasetScalarFieldEnum[]
+  }
+
+  /**
    * User.labels
    */
   export type User$labelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2914,6 +3334,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PayoutScalarFieldEnum | PayoutScalarFieldEnum[]
+  }
+
+  /**
+   * User.validationReviews
+   */
+  export type User$validationReviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+    where?: ValidationReviewWhereInput
+    orderBy?: ValidationReviewOrderByWithRelationInput | ValidationReviewOrderByWithRelationInput[]
+    cursor?: ValidationReviewWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ValidationReviewScalarFieldEnum | ValidationReviewScalarFieldEnum[]
+  }
+
+  /**
+   * User.validationPayouts
+   */
+  export type User$validationPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    where?: ValidationPayoutWhereInput
+    orderBy?: ValidationPayoutOrderByWithRelationInput | ValidationPayoutOrderByWithRelationInput[]
+    cursor?: ValidationPayoutWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ValidationPayoutScalarFieldEnum | ValidationPayoutScalarFieldEnum[]
+  }
+
+  /**
+   * User.payoutRequestsCreated
+   */
+  export type User$payoutRequestsCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    where?: PayoutRequestWhereInput
+    orderBy?: PayoutRequestOrderByWithRelationInput | PayoutRequestOrderByWithRelationInput[]
+    cursor?: PayoutRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PayoutRequestScalarFieldEnum | PayoutRequestScalarFieldEnum[]
+  }
+
+  /**
+   * User.payoutRequestsReceived
+   */
+  export type User$payoutRequestsReceivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    where?: PayoutRequestWhereInput
+    orderBy?: PayoutRequestOrderByWithRelationInput | PayoutRequestOrderByWithRelationInput[]
+    cursor?: PayoutRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PayoutRequestScalarFieldEnum | PayoutRequestScalarFieldEnum[]
   }
 
   /**
@@ -2976,6 +3492,13 @@ export namespace Prisma {
     labeledRecords: number | null
     totalRewardSOL: number | null
     rewardPerRecord: number | null
+    contributorRewardBps: number | null
+    totalRewardLamports: number | null
+    contributorPoolLamports: number | null
+    validatorPoolLamports: number | null
+    budgetAuthorizedLamports: number | null
+    budgetAuthorizedContributorLamports: number | null
+    budgetAuthorizedValidatorLamports: number | null
     maxLabelsPerRecord: number | null
     consensusThreshold: number | null
   }
@@ -2985,6 +3508,13 @@ export namespace Prisma {
     labeledRecords: number | null
     totalRewardSOL: number | null
     rewardPerRecord: number | null
+    contributorRewardBps: number | null
+    totalRewardLamports: bigint | null
+    contributorPoolLamports: bigint | null
+    validatorPoolLamports: bigint | null
+    budgetAuthorizedLamports: bigint | null
+    budgetAuthorizedContributorLamports: bigint | null
+    budgetAuthorizedValidatorLamports: bigint | null
     maxLabelsPerRecord: number | null
     consensusThreshold: number | null
   }
@@ -3000,6 +3530,17 @@ export namespace Prisma {
     labelType: string | null
     totalRewardSOL: number | null
     rewardPerRecord: number | null
+    rewardPolicyVersion: string | null
+    contributorRewardBps: number | null
+    totalRewardLamports: bigint | null
+    contributorPoolLamports: bigint | null
+    validatorPoolLamports: bigint | null
+    approvalStatus: string | null
+    budgetAuthorizedLamports: bigint | null
+    budgetAuthorizedContributorLamports: bigint | null
+    budgetAuthorizedValidatorLamports: bigint | null
+    budgetAuthorizedById: string | null
+    budgetAuthorizedAt: Date | null
     maxLabelsPerRecord: number | null
     consensusThreshold: number | null
     deadline: Date | null
@@ -3020,6 +3561,17 @@ export namespace Prisma {
     labelType: string | null
     totalRewardSOL: number | null
     rewardPerRecord: number | null
+    rewardPolicyVersion: string | null
+    contributorRewardBps: number | null
+    totalRewardLamports: bigint | null
+    contributorPoolLamports: bigint | null
+    validatorPoolLamports: bigint | null
+    approvalStatus: string | null
+    budgetAuthorizedLamports: bigint | null
+    budgetAuthorizedContributorLamports: bigint | null
+    budgetAuthorizedValidatorLamports: bigint | null
+    budgetAuthorizedById: string | null
+    budgetAuthorizedAt: Date | null
     maxLabelsPerRecord: number | null
     consensusThreshold: number | null
     deadline: Date | null
@@ -3042,6 +3594,17 @@ export namespace Prisma {
     labelSchema: number
     totalRewardSOL: number
     rewardPerRecord: number
+    rewardPolicyVersion: number
+    contributorRewardBps: number
+    totalRewardLamports: number
+    contributorPoolLamports: number
+    validatorPoolLamports: number
+    approvalStatus: number
+    budgetAuthorizedLamports: number
+    budgetAuthorizedContributorLamports: number
+    budgetAuthorizedValidatorLamports: number
+    budgetAuthorizedById: number
+    budgetAuthorizedAt: number
     maxLabelsPerRecord: number
     consensusThreshold: number
     deadline: number
@@ -3060,6 +3623,13 @@ export namespace Prisma {
     labeledRecords?: true
     totalRewardSOL?: true
     rewardPerRecord?: true
+    contributorRewardBps?: true
+    totalRewardLamports?: true
+    contributorPoolLamports?: true
+    validatorPoolLamports?: true
+    budgetAuthorizedLamports?: true
+    budgetAuthorizedContributorLamports?: true
+    budgetAuthorizedValidatorLamports?: true
     maxLabelsPerRecord?: true
     consensusThreshold?: true
   }
@@ -3069,6 +3639,13 @@ export namespace Prisma {
     labeledRecords?: true
     totalRewardSOL?: true
     rewardPerRecord?: true
+    contributorRewardBps?: true
+    totalRewardLamports?: true
+    contributorPoolLamports?: true
+    validatorPoolLamports?: true
+    budgetAuthorizedLamports?: true
+    budgetAuthorizedContributorLamports?: true
+    budgetAuthorizedValidatorLamports?: true
     maxLabelsPerRecord?: true
     consensusThreshold?: true
   }
@@ -3084,6 +3661,17 @@ export namespace Prisma {
     labelType?: true
     totalRewardSOL?: true
     rewardPerRecord?: true
+    rewardPolicyVersion?: true
+    contributorRewardBps?: true
+    totalRewardLamports?: true
+    contributorPoolLamports?: true
+    validatorPoolLamports?: true
+    approvalStatus?: true
+    budgetAuthorizedLamports?: true
+    budgetAuthorizedContributorLamports?: true
+    budgetAuthorizedValidatorLamports?: true
+    budgetAuthorizedById?: true
+    budgetAuthorizedAt?: true
     maxLabelsPerRecord?: true
     consensusThreshold?: true
     deadline?: true
@@ -3104,6 +3692,17 @@ export namespace Prisma {
     labelType?: true
     totalRewardSOL?: true
     rewardPerRecord?: true
+    rewardPolicyVersion?: true
+    contributorRewardBps?: true
+    totalRewardLamports?: true
+    contributorPoolLamports?: true
+    validatorPoolLamports?: true
+    approvalStatus?: true
+    budgetAuthorizedLamports?: true
+    budgetAuthorizedContributorLamports?: true
+    budgetAuthorizedValidatorLamports?: true
+    budgetAuthorizedById?: true
+    budgetAuthorizedAt?: true
     maxLabelsPerRecord?: true
     consensusThreshold?: true
     deadline?: true
@@ -3126,6 +3725,17 @@ export namespace Prisma {
     labelSchema?: true
     totalRewardSOL?: true
     rewardPerRecord?: true
+    rewardPolicyVersion?: true
+    contributorRewardBps?: true
+    totalRewardLamports?: true
+    contributorPoolLamports?: true
+    validatorPoolLamports?: true
+    approvalStatus?: true
+    budgetAuthorizedLamports?: true
+    budgetAuthorizedContributorLamports?: true
+    budgetAuthorizedValidatorLamports?: true
+    budgetAuthorizedById?: true
+    budgetAuthorizedAt?: true
     maxLabelsPerRecord?: true
     consensusThreshold?: true
     deadline?: true
@@ -3237,6 +3847,17 @@ export namespace Prisma {
     labelSchema: JsonValue | null
     totalRewardSOL: number
     rewardPerRecord: number
+    rewardPolicyVersion: string
+    contributorRewardBps: number
+    totalRewardLamports: bigint | null
+    contributorPoolLamports: bigint | null
+    validatorPoolLamports: bigint | null
+    approvalStatus: string
+    budgetAuthorizedLamports: bigint | null
+    budgetAuthorizedContributorLamports: bigint | null
+    budgetAuthorizedValidatorLamports: bigint | null
+    budgetAuthorizedById: string | null
+    budgetAuthorizedAt: Date | null
     maxLabelsPerRecord: number
     consensusThreshold: number
     deadline: Date | null
@@ -3280,6 +3901,17 @@ export namespace Prisma {
     labelSchema?: boolean
     totalRewardSOL?: boolean
     rewardPerRecord?: boolean
+    rewardPolicyVersion?: boolean
+    contributorRewardBps?: boolean
+    totalRewardLamports?: boolean
+    contributorPoolLamports?: boolean
+    validatorPoolLamports?: boolean
+    approvalStatus?: boolean
+    budgetAuthorizedLamports?: boolean
+    budgetAuthorizedContributorLamports?: boolean
+    budgetAuthorizedValidatorLamports?: boolean
+    budgetAuthorizedById?: boolean
+    budgetAuthorizedAt?: boolean
     maxLabelsPerRecord?: boolean
     consensusThreshold?: boolean
     deadline?: boolean
@@ -3290,9 +3922,12 @@ export namespace Prisma {
     updatedAt?: boolean
     createdById?: boolean
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    budgetAuthorizedBy?: boolean | Dataset$budgetAuthorizedByArgs<ExtArgs>
     tasks?: boolean | Dataset$tasksArgs<ExtArgs>
     records?: boolean | Dataset$recordsArgs<ExtArgs>
     payouts?: boolean | Dataset$payoutsArgs<ExtArgs>
+    validationReviews?: boolean | Dataset$validationReviewsArgs<ExtArgs>
+    validationPayouts?: boolean | Dataset$validationPayoutsArgs<ExtArgs>
     _count?: boolean | DatasetCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["dataset"]>
 
@@ -3309,6 +3944,17 @@ export namespace Prisma {
     labelSchema?: boolean
     totalRewardSOL?: boolean
     rewardPerRecord?: boolean
+    rewardPolicyVersion?: boolean
+    contributorRewardBps?: boolean
+    totalRewardLamports?: boolean
+    contributorPoolLamports?: boolean
+    validatorPoolLamports?: boolean
+    approvalStatus?: boolean
+    budgetAuthorizedLamports?: boolean
+    budgetAuthorizedContributorLamports?: boolean
+    budgetAuthorizedValidatorLamports?: boolean
+    budgetAuthorizedById?: boolean
+    budgetAuthorizedAt?: boolean
     maxLabelsPerRecord?: boolean
     consensusThreshold?: boolean
     deadline?: boolean
@@ -3319,6 +3965,7 @@ export namespace Prisma {
     updatedAt?: boolean
     createdById?: boolean
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    budgetAuthorizedBy?: boolean | Dataset$budgetAuthorizedByArgs<ExtArgs>
   }, ExtArgs["result"]["dataset"]>
 
   export type DatasetSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -3334,6 +3981,17 @@ export namespace Prisma {
     labelSchema?: boolean
     totalRewardSOL?: boolean
     rewardPerRecord?: boolean
+    rewardPolicyVersion?: boolean
+    contributorRewardBps?: boolean
+    totalRewardLamports?: boolean
+    contributorPoolLamports?: boolean
+    validatorPoolLamports?: boolean
+    approvalStatus?: boolean
+    budgetAuthorizedLamports?: boolean
+    budgetAuthorizedContributorLamports?: boolean
+    budgetAuthorizedValidatorLamports?: boolean
+    budgetAuthorizedById?: boolean
+    budgetAuthorizedAt?: boolean
     maxLabelsPerRecord?: boolean
     consensusThreshold?: boolean
     deadline?: boolean
@@ -3344,6 +4002,7 @@ export namespace Prisma {
     updatedAt?: boolean
     createdById?: boolean
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    budgetAuthorizedBy?: boolean | Dataset$budgetAuthorizedByArgs<ExtArgs>
   }, ExtArgs["result"]["dataset"]>
 
   export type DatasetSelectScalar = {
@@ -3359,6 +4018,17 @@ export namespace Prisma {
     labelSchema?: boolean
     totalRewardSOL?: boolean
     rewardPerRecord?: boolean
+    rewardPolicyVersion?: boolean
+    contributorRewardBps?: boolean
+    totalRewardLamports?: boolean
+    contributorPoolLamports?: boolean
+    validatorPoolLamports?: boolean
+    approvalStatus?: boolean
+    budgetAuthorizedLamports?: boolean
+    budgetAuthorizedContributorLamports?: boolean
+    budgetAuthorizedValidatorLamports?: boolean
+    budgetAuthorizedById?: boolean
+    budgetAuthorizedAt?: boolean
     maxLabelsPerRecord?: boolean
     consensusThreshold?: boolean
     deadline?: boolean
@@ -3370,28 +4040,36 @@ export namespace Prisma {
     createdById?: boolean
   }
 
-  export type DatasetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "format" | "filePath" | "totalRecords" | "labeledRecords" | "labelType" | "labelOptions" | "labelSchema" | "totalRewardSOL" | "rewardPerRecord" | "maxLabelsPerRecord" | "consensusThreshold" | "deadline" | "schema" | "validationRules" | "isActive" | "createdAt" | "updatedAt" | "createdById", ExtArgs["result"]["dataset"]>
+  export type DatasetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "format" | "filePath" | "totalRecords" | "labeledRecords" | "labelType" | "labelOptions" | "labelSchema" | "totalRewardSOL" | "rewardPerRecord" | "rewardPolicyVersion" | "contributorRewardBps" | "totalRewardLamports" | "contributorPoolLamports" | "validatorPoolLamports" | "approvalStatus" | "budgetAuthorizedLamports" | "budgetAuthorizedContributorLamports" | "budgetAuthorizedValidatorLamports" | "budgetAuthorizedById" | "budgetAuthorizedAt" | "maxLabelsPerRecord" | "consensusThreshold" | "deadline" | "schema" | "validationRules" | "isActive" | "createdAt" | "updatedAt" | "createdById", ExtArgs["result"]["dataset"]>
   export type DatasetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    budgetAuthorizedBy?: boolean | Dataset$budgetAuthorizedByArgs<ExtArgs>
     tasks?: boolean | Dataset$tasksArgs<ExtArgs>
     records?: boolean | Dataset$recordsArgs<ExtArgs>
     payouts?: boolean | Dataset$payoutsArgs<ExtArgs>
+    validationReviews?: boolean | Dataset$validationReviewsArgs<ExtArgs>
+    validationPayouts?: boolean | Dataset$validationPayoutsArgs<ExtArgs>
     _count?: boolean | DatasetCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type DatasetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    budgetAuthorizedBy?: boolean | Dataset$budgetAuthorizedByArgs<ExtArgs>
   }
   export type DatasetIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    budgetAuthorizedBy?: boolean | Dataset$budgetAuthorizedByArgs<ExtArgs>
   }
 
   export type $DatasetPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Dataset"
     objects: {
       createdBy: Prisma.$UserPayload<ExtArgs>
+      budgetAuthorizedBy: Prisma.$UserPayload<ExtArgs> | null
       tasks: Prisma.$TaskPayload<ExtArgs>[]
       records: Prisma.$DataRecordPayload<ExtArgs>[]
       payouts: Prisma.$PayoutPayload<ExtArgs>[]
+      validationReviews: Prisma.$ValidationReviewPayload<ExtArgs>[]
+      validationPayouts: Prisma.$ValidationPayoutPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3406,6 +4084,17 @@ export namespace Prisma {
       labelSchema: Prisma.JsonValue | null
       totalRewardSOL: number
       rewardPerRecord: number
+      rewardPolicyVersion: string
+      contributorRewardBps: number
+      totalRewardLamports: bigint | null
+      contributorPoolLamports: bigint | null
+      validatorPoolLamports: bigint | null
+      approvalStatus: string
+      budgetAuthorizedLamports: bigint | null
+      budgetAuthorizedContributorLamports: bigint | null
+      budgetAuthorizedValidatorLamports: bigint | null
+      budgetAuthorizedById: string | null
+      budgetAuthorizedAt: Date | null
       maxLabelsPerRecord: number
       consensusThreshold: number
       deadline: Date | null
@@ -3810,9 +4499,12 @@ export namespace Prisma {
   export interface Prisma__DatasetClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    budgetAuthorizedBy<T extends Dataset$budgetAuthorizedByArgs<ExtArgs> = {}>(args?: Subset<T, Dataset$budgetAuthorizedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     tasks<T extends Dataset$tasksArgs<ExtArgs> = {}>(args?: Subset<T, Dataset$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     records<T extends Dataset$recordsArgs<ExtArgs> = {}>(args?: Subset<T, Dataset$recordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DataRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     payouts<T extends Dataset$payoutsArgs<ExtArgs> = {}>(args?: Subset<T, Dataset$payoutsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PayoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    validationReviews<T extends Dataset$validationReviewsArgs<ExtArgs> = {}>(args?: Subset<T, Dataset$validationReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    validationPayouts<T extends Dataset$validationPayoutsArgs<ExtArgs> = {}>(args?: Subset<T, Dataset$validationPayoutsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3854,6 +4546,17 @@ export namespace Prisma {
     readonly labelSchema: FieldRef<"Dataset", 'Json'>
     readonly totalRewardSOL: FieldRef<"Dataset", 'Float'>
     readonly rewardPerRecord: FieldRef<"Dataset", 'Float'>
+    readonly rewardPolicyVersion: FieldRef<"Dataset", 'String'>
+    readonly contributorRewardBps: FieldRef<"Dataset", 'Int'>
+    readonly totalRewardLamports: FieldRef<"Dataset", 'BigInt'>
+    readonly contributorPoolLamports: FieldRef<"Dataset", 'BigInt'>
+    readonly validatorPoolLamports: FieldRef<"Dataset", 'BigInt'>
+    readonly approvalStatus: FieldRef<"Dataset", 'String'>
+    readonly budgetAuthorizedLamports: FieldRef<"Dataset", 'BigInt'>
+    readonly budgetAuthorizedContributorLamports: FieldRef<"Dataset", 'BigInt'>
+    readonly budgetAuthorizedValidatorLamports: FieldRef<"Dataset", 'BigInt'>
+    readonly budgetAuthorizedById: FieldRef<"Dataset", 'String'>
+    readonly budgetAuthorizedAt: FieldRef<"Dataset", 'DateTime'>
     readonly maxLabelsPerRecord: FieldRef<"Dataset", 'Int'>
     readonly consensusThreshold: FieldRef<"Dataset", 'Float'>
     readonly deadline: FieldRef<"Dataset", 'DateTime'>
@@ -4264,6 +4967,25 @@ export namespace Prisma {
   }
 
   /**
+   * Dataset.budgetAuthorizedBy
+   */
+  export type Dataset$budgetAuthorizedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
    * Dataset.tasks
    */
   export type Dataset$tasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4333,6 +5055,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PayoutScalarFieldEnum | PayoutScalarFieldEnum[]
+  }
+
+  /**
+   * Dataset.validationReviews
+   */
+  export type Dataset$validationReviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+    where?: ValidationReviewWhereInput
+    orderBy?: ValidationReviewOrderByWithRelationInput | ValidationReviewOrderByWithRelationInput[]
+    cursor?: ValidationReviewWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ValidationReviewScalarFieldEnum | ValidationReviewScalarFieldEnum[]
+  }
+
+  /**
+   * Dataset.validationPayouts
+   */
+  export type Dataset$validationPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    where?: ValidationPayoutWhereInput
+    orderBy?: ValidationPayoutOrderByWithRelationInput | ValidationPayoutOrderByWithRelationInput[]
+    cursor?: ValidationPayoutWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ValidationPayoutScalarFieldEnum | ValidationPayoutScalarFieldEnum[]
   }
 
   /**
@@ -5572,6 +6342,8 @@ export namespace Prisma {
     datasetId: string | null
     recordId: string | null
     assignedToId: string | null
+    reviewsFinalizedAt: Date | null
+    rewardsFinalizedAt: Date | null
   }
 
   export type TaskMaxAggregateOutputType = {
@@ -5589,6 +6361,8 @@ export namespace Prisma {
     datasetId: string | null
     recordId: string | null
     assignedToId: string | null
+    reviewsFinalizedAt: Date | null
+    rewardsFinalizedAt: Date | null
   }
 
   export type TaskCountAggregateOutputType = {
@@ -5607,6 +6381,8 @@ export namespace Prisma {
     datasetId: number
     recordId: number
     assignedToId: number
+    reviewsFinalizedAt: number
+    rewardsFinalizedAt: number
     _all: number
   }
 
@@ -5640,6 +6416,8 @@ export namespace Prisma {
     datasetId?: true
     recordId?: true
     assignedToId?: true
+    reviewsFinalizedAt?: true
+    rewardsFinalizedAt?: true
   }
 
   export type TaskMaxAggregateInputType = {
@@ -5657,6 +6435,8 @@ export namespace Prisma {
     datasetId?: true
     recordId?: true
     assignedToId?: true
+    reviewsFinalizedAt?: true
+    rewardsFinalizedAt?: true
   }
 
   export type TaskCountAggregateInputType = {
@@ -5675,6 +6455,8 @@ export namespace Prisma {
     datasetId?: true
     recordId?: true
     assignedToId?: true
+    reviewsFinalizedAt?: true
+    rewardsFinalizedAt?: true
     _all?: true
   }
 
@@ -5780,6 +6562,8 @@ export namespace Prisma {
     datasetId: string
     recordId: string | null
     assignedToId: string | null
+    reviewsFinalizedAt: Date | null
+    rewardsFinalizedAt: Date | null
     _count: TaskCountAggregateOutputType | null
     _avg: TaskAvgAggregateOutputType | null
     _sum: TaskSumAggregateOutputType | null
@@ -5817,6 +6601,8 @@ export namespace Prisma {
     datasetId?: boolean
     recordId?: boolean
     assignedToId?: boolean
+    reviewsFinalizedAt?: boolean
+    rewardsFinalizedAt?: boolean
     dataset?: boolean | DatasetDefaultArgs<ExtArgs>
     record?: boolean | Task$recordArgs<ExtArgs>
     assignedTo?: boolean | Task$assignedToArgs<ExtArgs>
@@ -5840,6 +6626,8 @@ export namespace Prisma {
     datasetId?: boolean
     recordId?: boolean
     assignedToId?: boolean
+    reviewsFinalizedAt?: boolean
+    rewardsFinalizedAt?: boolean
     dataset?: boolean | DatasetDefaultArgs<ExtArgs>
     record?: boolean | Task$recordArgs<ExtArgs>
     assignedTo?: boolean | Task$assignedToArgs<ExtArgs>
@@ -5861,6 +6649,8 @@ export namespace Prisma {
     datasetId?: boolean
     recordId?: boolean
     assignedToId?: boolean
+    reviewsFinalizedAt?: boolean
+    rewardsFinalizedAt?: boolean
     dataset?: boolean | DatasetDefaultArgs<ExtArgs>
     record?: boolean | Task$recordArgs<ExtArgs>
     assignedTo?: boolean | Task$assignedToArgs<ExtArgs>
@@ -5882,9 +6672,11 @@ export namespace Prisma {
     datasetId?: boolean
     recordId?: boolean
     assignedToId?: boolean
+    reviewsFinalizedAt?: boolean
+    rewardsFinalizedAt?: boolean
   }
 
-  export type TaskOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "status" | "reward" | "requiredLabels" | "submittedLabels" | "consensusThreshold" | "metadata" | "completedAt" | "createdAt" | "updatedAt" | "datasetId" | "recordId" | "assignedToId", ExtArgs["result"]["task"]>
+  export type TaskOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "status" | "reward" | "requiredLabels" | "submittedLabels" | "consensusThreshold" | "metadata" | "completedAt" | "createdAt" | "updatedAt" | "datasetId" | "recordId" | "assignedToId" | "reviewsFinalizedAt" | "rewardsFinalizedAt", ExtArgs["result"]["task"]>
   export type TaskInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     dataset?: boolean | DatasetDefaultArgs<ExtArgs>
     record?: boolean | Task$recordArgs<ExtArgs>
@@ -5927,6 +6719,8 @@ export namespace Prisma {
       datasetId: string
       recordId: string | null
       assignedToId: string | null
+      reviewsFinalizedAt: Date | null
+      rewardsFinalizedAt: Date | null
     }, ExtArgs["result"]["task"]>
     composites: {}
   }
@@ -6369,6 +7163,8 @@ export namespace Prisma {
     readonly datasetId: FieldRef<"Task", 'String'>
     readonly recordId: FieldRef<"Task", 'String'>
     readonly assignedToId: FieldRef<"Task", 'String'>
+    readonly reviewsFinalizedAt: FieldRef<"Task", 'DateTime'>
+    readonly rewardsFinalizedAt: FieldRef<"Task", 'DateTime'>
   }
     
 
@@ -7108,6 +7904,7 @@ export namespace Prisma {
     record?: boolean | Label$recordArgs<ExtArgs>
     contributor?: boolean | UserDefaultArgs<ExtArgs>
     payout?: boolean | Label$payoutArgs<ExtArgs>
+    validationReview?: boolean | Label$validationReviewArgs<ExtArgs>
   }, ExtArgs["result"]["label"]>
 
   export type LabelSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -7167,6 +7964,7 @@ export namespace Prisma {
     record?: boolean | Label$recordArgs<ExtArgs>
     contributor?: boolean | UserDefaultArgs<ExtArgs>
     payout?: boolean | Label$payoutArgs<ExtArgs>
+    validationReview?: boolean | Label$validationReviewArgs<ExtArgs>
   }
   export type LabelIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     task?: boolean | TaskDefaultArgs<ExtArgs>
@@ -7186,6 +7984,7 @@ export namespace Prisma {
       record: Prisma.$DataRecordPayload<ExtArgs> | null
       contributor: Prisma.$UserPayload<ExtArgs>
       payout: Prisma.$PayoutPayload<ExtArgs> | null
+      validationReview: Prisma.$ValidationReviewPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7598,6 +8397,7 @@ export namespace Prisma {
     record<T extends Label$recordArgs<ExtArgs> = {}>(args?: Subset<T, Label$recordArgs<ExtArgs>>): Prisma__DataRecordClient<$Result.GetResult<Prisma.$DataRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     contributor<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     payout<T extends Label$payoutArgs<ExtArgs> = {}>(args?: Subset<T, Label$payoutArgs<ExtArgs>>): Prisma__PayoutClient<$Result.GetResult<Prisma.$PayoutPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    validationReview<T extends Label$validationReviewArgs<ExtArgs> = {}>(args?: Subset<T, Label$validationReviewArgs<ExtArgs>>): Prisma__ValidationReviewClient<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8078,6 +8878,25 @@ export namespace Prisma {
   }
 
   /**
+   * Label.validationReview
+   */
+  export type Label$validationReviewArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+    where?: ValidationReviewWhereInput
+  }
+
+  /**
    * Label without action
    */
   export type LabelDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8110,15 +8929,19 @@ export namespace Prisma {
 
   export type PayoutAvgAggregateOutputType = {
     amountSOL: number | null
+    amountLamports: number | null
   }
 
   export type PayoutSumAggregateOutputType = {
     amountSOL: number | null
+    amountLamports: bigint | null
   }
 
   export type PayoutMinAggregateOutputType = {
     id: string | null
     amountSOL: number | null
+    amountLamports: bigint | null
+    kind: string | null
     status: string | null
     txHash: string | null
     createdAt: Date | null
@@ -8127,11 +8950,14 @@ export namespace Prisma {
     contributorId: string | null
     datasetId: string | null
     labelId: string | null
+    payoutRequestId: string | null
   }
 
   export type PayoutMaxAggregateOutputType = {
     id: string | null
     amountSOL: number | null
+    amountLamports: bigint | null
+    kind: string | null
     status: string | null
     txHash: string | null
     createdAt: Date | null
@@ -8140,11 +8966,14 @@ export namespace Prisma {
     contributorId: string | null
     datasetId: string | null
     labelId: string | null
+    payoutRequestId: string | null
   }
 
   export type PayoutCountAggregateOutputType = {
     id: number
     amountSOL: number
+    amountLamports: number
+    kind: number
     status: number
     txHash: number
     createdAt: number
@@ -8153,21 +8982,26 @@ export namespace Prisma {
     contributorId: number
     datasetId: number
     labelId: number
+    payoutRequestId: number
     _all: number
   }
 
 
   export type PayoutAvgAggregateInputType = {
     amountSOL?: true
+    amountLamports?: true
   }
 
   export type PayoutSumAggregateInputType = {
     amountSOL?: true
+    amountLamports?: true
   }
 
   export type PayoutMinAggregateInputType = {
     id?: true
     amountSOL?: true
+    amountLamports?: true
+    kind?: true
     status?: true
     txHash?: true
     createdAt?: true
@@ -8176,11 +9010,14 @@ export namespace Prisma {
     contributorId?: true
     datasetId?: true
     labelId?: true
+    payoutRequestId?: true
   }
 
   export type PayoutMaxAggregateInputType = {
     id?: true
     amountSOL?: true
+    amountLamports?: true
+    kind?: true
     status?: true
     txHash?: true
     createdAt?: true
@@ -8189,11 +9026,14 @@ export namespace Prisma {
     contributorId?: true
     datasetId?: true
     labelId?: true
+    payoutRequestId?: true
   }
 
   export type PayoutCountAggregateInputType = {
     id?: true
     amountSOL?: true
+    amountLamports?: true
+    kind?: true
     status?: true
     txHash?: true
     createdAt?: true
@@ -8202,6 +9042,7 @@ export namespace Prisma {
     contributorId?: true
     datasetId?: true
     labelId?: true
+    payoutRequestId?: true
     _all?: true
   }
 
@@ -8294,6 +9135,8 @@ export namespace Prisma {
   export type PayoutGroupByOutputType = {
     id: string
     amountSOL: number
+    amountLamports: bigint | null
+    kind: string
     status: string
     txHash: string | null
     createdAt: Date
@@ -8302,6 +9145,7 @@ export namespace Prisma {
     contributorId: string
     datasetId: string
     labelId: string | null
+    payoutRequestId: string | null
     _count: PayoutCountAggregateOutputType | null
     _avg: PayoutAvgAggregateOutputType | null
     _sum: PayoutSumAggregateOutputType | null
@@ -8326,6 +9170,8 @@ export namespace Prisma {
   export type PayoutSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     amountSOL?: boolean
+    amountLamports?: boolean
+    kind?: boolean
     status?: boolean
     txHash?: boolean
     createdAt?: boolean
@@ -8334,14 +9180,18 @@ export namespace Prisma {
     contributorId?: boolean
     datasetId?: boolean
     labelId?: boolean
+    payoutRequestId?: boolean
     contributor?: boolean | UserDefaultArgs<ExtArgs>
     dataset?: boolean | DatasetDefaultArgs<ExtArgs>
     label?: boolean | Payout$labelArgs<ExtArgs>
+    payoutRequest?: boolean | Payout$payoutRequestArgs<ExtArgs>
   }, ExtArgs["result"]["payout"]>
 
   export type PayoutSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     amountSOL?: boolean
+    amountLamports?: boolean
+    kind?: boolean
     status?: boolean
     txHash?: boolean
     createdAt?: boolean
@@ -8350,14 +9200,18 @@ export namespace Prisma {
     contributorId?: boolean
     datasetId?: boolean
     labelId?: boolean
+    payoutRequestId?: boolean
     contributor?: boolean | UserDefaultArgs<ExtArgs>
     dataset?: boolean | DatasetDefaultArgs<ExtArgs>
     label?: boolean | Payout$labelArgs<ExtArgs>
+    payoutRequest?: boolean | Payout$payoutRequestArgs<ExtArgs>
   }, ExtArgs["result"]["payout"]>
 
   export type PayoutSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     amountSOL?: boolean
+    amountLamports?: boolean
+    kind?: boolean
     status?: boolean
     txHash?: boolean
     createdAt?: boolean
@@ -8366,14 +9220,18 @@ export namespace Prisma {
     contributorId?: boolean
     datasetId?: boolean
     labelId?: boolean
+    payoutRequestId?: boolean
     contributor?: boolean | UserDefaultArgs<ExtArgs>
     dataset?: boolean | DatasetDefaultArgs<ExtArgs>
     label?: boolean | Payout$labelArgs<ExtArgs>
+    payoutRequest?: boolean | Payout$payoutRequestArgs<ExtArgs>
   }, ExtArgs["result"]["payout"]>
 
   export type PayoutSelectScalar = {
     id?: boolean
     amountSOL?: boolean
+    amountLamports?: boolean
+    kind?: boolean
     status?: boolean
     txHash?: boolean
     createdAt?: boolean
@@ -8382,23 +9240,27 @@ export namespace Prisma {
     contributorId?: boolean
     datasetId?: boolean
     labelId?: boolean
+    payoutRequestId?: boolean
   }
 
-  export type PayoutOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amountSOL" | "status" | "txHash" | "createdAt" | "updatedAt" | "processedAt" | "contributorId" | "datasetId" | "labelId", ExtArgs["result"]["payout"]>
+  export type PayoutOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amountSOL" | "amountLamports" | "kind" | "status" | "txHash" | "createdAt" | "updatedAt" | "processedAt" | "contributorId" | "datasetId" | "labelId" | "payoutRequestId", ExtArgs["result"]["payout"]>
   export type PayoutInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     contributor?: boolean | UserDefaultArgs<ExtArgs>
     dataset?: boolean | DatasetDefaultArgs<ExtArgs>
     label?: boolean | Payout$labelArgs<ExtArgs>
+    payoutRequest?: boolean | Payout$payoutRequestArgs<ExtArgs>
   }
   export type PayoutIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     contributor?: boolean | UserDefaultArgs<ExtArgs>
     dataset?: boolean | DatasetDefaultArgs<ExtArgs>
     label?: boolean | Payout$labelArgs<ExtArgs>
+    payoutRequest?: boolean | Payout$payoutRequestArgs<ExtArgs>
   }
   export type PayoutIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     contributor?: boolean | UserDefaultArgs<ExtArgs>
     dataset?: boolean | DatasetDefaultArgs<ExtArgs>
     label?: boolean | Payout$labelArgs<ExtArgs>
+    payoutRequest?: boolean | Payout$payoutRequestArgs<ExtArgs>
   }
 
   export type $PayoutPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8407,10 +9269,13 @@ export namespace Prisma {
       contributor: Prisma.$UserPayload<ExtArgs>
       dataset: Prisma.$DatasetPayload<ExtArgs>
       label: Prisma.$LabelPayload<ExtArgs> | null
+      payoutRequest: Prisma.$PayoutRequestPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       amountSOL: number
+      amountLamports: bigint | null
+      kind: string
       status: string
       txHash: string | null
       createdAt: Date
@@ -8419,6 +9284,7 @@ export namespace Prisma {
       contributorId: string
       datasetId: string
       labelId: string | null
+      payoutRequestId: string | null
     }, ExtArgs["result"]["payout"]>
     composites: {}
   }
@@ -8816,6 +9682,7 @@ export namespace Prisma {
     contributor<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     dataset<T extends DatasetDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DatasetDefaultArgs<ExtArgs>>): Prisma__DatasetClient<$Result.GetResult<Prisma.$DatasetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     label<T extends Payout$labelArgs<ExtArgs> = {}>(args?: Subset<T, Payout$labelArgs<ExtArgs>>): Prisma__LabelClient<$Result.GetResult<Prisma.$LabelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    payoutRequest<T extends Payout$payoutRequestArgs<ExtArgs> = {}>(args?: Subset<T, Payout$payoutRequestArgs<ExtArgs>>): Prisma__PayoutRequestClient<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8847,6 +9714,8 @@ export namespace Prisma {
   interface PayoutFieldRefs {
     readonly id: FieldRef<"Payout", 'String'>
     readonly amountSOL: FieldRef<"Payout", 'Float'>
+    readonly amountLamports: FieldRef<"Payout", 'BigInt'>
+    readonly kind: FieldRef<"Payout", 'String'>
     readonly status: FieldRef<"Payout", 'String'>
     readonly txHash: FieldRef<"Payout", 'String'>
     readonly createdAt: FieldRef<"Payout", 'DateTime'>
@@ -8855,6 +9724,7 @@ export namespace Prisma {
     readonly contributorId: FieldRef<"Payout", 'String'>
     readonly datasetId: FieldRef<"Payout", 'String'>
     readonly labelId: FieldRef<"Payout", 'String'>
+    readonly payoutRequestId: FieldRef<"Payout", 'String'>
   }
     
 
@@ -9275,6 +10145,25 @@ export namespace Prisma {
   }
 
   /**
+   * Payout.payoutRequest
+   */
+  export type Payout$payoutRequestArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    where?: PayoutRequestWhereInput
+  }
+
+  /**
    * Payout without action
    */
   export type PayoutDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9294,6 +10183,3670 @@ export namespace Prisma {
 
 
   /**
+   * Model ValidationReview
+   */
+
+  export type AggregateValidationReview = {
+    _count: ValidationReviewCountAggregateOutputType | null
+    _min: ValidationReviewMinAggregateOutputType | null
+    _max: ValidationReviewMaxAggregateOutputType | null
+  }
+
+  export type ValidationReviewMinAggregateOutputType = {
+    id: string | null
+    labelId: string | null
+    reviewerId: string | null
+    datasetId: string | null
+    decision: string | null
+    reviewedAt: Date | null
+    rewardEligible: boolean | null
+    rewardFinalizedAt: Date | null
+  }
+
+  export type ValidationReviewMaxAggregateOutputType = {
+    id: string | null
+    labelId: string | null
+    reviewerId: string | null
+    datasetId: string | null
+    decision: string | null
+    reviewedAt: Date | null
+    rewardEligible: boolean | null
+    rewardFinalizedAt: Date | null
+  }
+
+  export type ValidationReviewCountAggregateOutputType = {
+    id: number
+    labelId: number
+    reviewerId: number
+    datasetId: number
+    decision: number
+    reviewedAt: number
+    rewardEligible: number
+    rewardFinalizedAt: number
+    _all: number
+  }
+
+
+  export type ValidationReviewMinAggregateInputType = {
+    id?: true
+    labelId?: true
+    reviewerId?: true
+    datasetId?: true
+    decision?: true
+    reviewedAt?: true
+    rewardEligible?: true
+    rewardFinalizedAt?: true
+  }
+
+  export type ValidationReviewMaxAggregateInputType = {
+    id?: true
+    labelId?: true
+    reviewerId?: true
+    datasetId?: true
+    decision?: true
+    reviewedAt?: true
+    rewardEligible?: true
+    rewardFinalizedAt?: true
+  }
+
+  export type ValidationReviewCountAggregateInputType = {
+    id?: true
+    labelId?: true
+    reviewerId?: true
+    datasetId?: true
+    decision?: true
+    reviewedAt?: true
+    rewardEligible?: true
+    rewardFinalizedAt?: true
+    _all?: true
+  }
+
+  export type ValidationReviewAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ValidationReview to aggregate.
+     */
+    where?: ValidationReviewWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ValidationReviews to fetch.
+     */
+    orderBy?: ValidationReviewOrderByWithRelationInput | ValidationReviewOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ValidationReviewWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ValidationReviews from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ValidationReviews.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ValidationReviews
+    **/
+    _count?: true | ValidationReviewCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ValidationReviewMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ValidationReviewMaxAggregateInputType
+  }
+
+  export type GetValidationReviewAggregateType<T extends ValidationReviewAggregateArgs> = {
+        [P in keyof T & keyof AggregateValidationReview]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateValidationReview[P]>
+      : GetScalarType<T[P], AggregateValidationReview[P]>
+  }
+
+
+
+
+  export type ValidationReviewGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ValidationReviewWhereInput
+    orderBy?: ValidationReviewOrderByWithAggregationInput | ValidationReviewOrderByWithAggregationInput[]
+    by: ValidationReviewScalarFieldEnum[] | ValidationReviewScalarFieldEnum
+    having?: ValidationReviewScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ValidationReviewCountAggregateInputType | true
+    _min?: ValidationReviewMinAggregateInputType
+    _max?: ValidationReviewMaxAggregateInputType
+  }
+
+  export type ValidationReviewGroupByOutputType = {
+    id: string
+    labelId: string
+    reviewerId: string
+    datasetId: string
+    decision: string
+    reviewedAt: Date
+    rewardEligible: boolean
+    rewardFinalizedAt: Date | null
+    _count: ValidationReviewCountAggregateOutputType | null
+    _min: ValidationReviewMinAggregateOutputType | null
+    _max: ValidationReviewMaxAggregateOutputType | null
+  }
+
+  type GetValidationReviewGroupByPayload<T extends ValidationReviewGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ValidationReviewGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ValidationReviewGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ValidationReviewGroupByOutputType[P]>
+            : GetScalarType<T[P], ValidationReviewGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ValidationReviewSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    labelId?: boolean
+    reviewerId?: boolean
+    datasetId?: boolean
+    decision?: boolean
+    reviewedAt?: boolean
+    rewardEligible?: boolean
+    rewardFinalizedAt?: boolean
+    label?: boolean | LabelDefaultArgs<ExtArgs>
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+    dataset?: boolean | DatasetDefaultArgs<ExtArgs>
+    payout?: boolean | ValidationReview$payoutArgs<ExtArgs>
+  }, ExtArgs["result"]["validationReview"]>
+
+  export type ValidationReviewSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    labelId?: boolean
+    reviewerId?: boolean
+    datasetId?: boolean
+    decision?: boolean
+    reviewedAt?: boolean
+    rewardEligible?: boolean
+    rewardFinalizedAt?: boolean
+    label?: boolean | LabelDefaultArgs<ExtArgs>
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+    dataset?: boolean | DatasetDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["validationReview"]>
+
+  export type ValidationReviewSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    labelId?: boolean
+    reviewerId?: boolean
+    datasetId?: boolean
+    decision?: boolean
+    reviewedAt?: boolean
+    rewardEligible?: boolean
+    rewardFinalizedAt?: boolean
+    label?: boolean | LabelDefaultArgs<ExtArgs>
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+    dataset?: boolean | DatasetDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["validationReview"]>
+
+  export type ValidationReviewSelectScalar = {
+    id?: boolean
+    labelId?: boolean
+    reviewerId?: boolean
+    datasetId?: boolean
+    decision?: boolean
+    reviewedAt?: boolean
+    rewardEligible?: boolean
+    rewardFinalizedAt?: boolean
+  }
+
+  export type ValidationReviewOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "labelId" | "reviewerId" | "datasetId" | "decision" | "reviewedAt" | "rewardEligible" | "rewardFinalizedAt", ExtArgs["result"]["validationReview"]>
+  export type ValidationReviewInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    label?: boolean | LabelDefaultArgs<ExtArgs>
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+    dataset?: boolean | DatasetDefaultArgs<ExtArgs>
+    payout?: boolean | ValidationReview$payoutArgs<ExtArgs>
+  }
+  export type ValidationReviewIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    label?: boolean | LabelDefaultArgs<ExtArgs>
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+    dataset?: boolean | DatasetDefaultArgs<ExtArgs>
+  }
+  export type ValidationReviewIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    label?: boolean | LabelDefaultArgs<ExtArgs>
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+    dataset?: boolean | DatasetDefaultArgs<ExtArgs>
+  }
+
+  export type $ValidationReviewPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ValidationReview"
+    objects: {
+      label: Prisma.$LabelPayload<ExtArgs>
+      reviewer: Prisma.$UserPayload<ExtArgs>
+      dataset: Prisma.$DatasetPayload<ExtArgs>
+      payout: Prisma.$ValidationPayoutPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      labelId: string
+      reviewerId: string
+      datasetId: string
+      decision: string
+      reviewedAt: Date
+      rewardEligible: boolean
+      rewardFinalizedAt: Date | null
+    }, ExtArgs["result"]["validationReview"]>
+    composites: {}
+  }
+
+  type ValidationReviewGetPayload<S extends boolean | null | undefined | ValidationReviewDefaultArgs> = $Result.GetResult<Prisma.$ValidationReviewPayload, S>
+
+  type ValidationReviewCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ValidationReviewFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ValidationReviewCountAggregateInputType | true
+    }
+
+  export interface ValidationReviewDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ValidationReview'], meta: { name: 'ValidationReview' } }
+    /**
+     * Find zero or one ValidationReview that matches the filter.
+     * @param {ValidationReviewFindUniqueArgs} args - Arguments to find a ValidationReview
+     * @example
+     * // Get one ValidationReview
+     * const validationReview = await prisma.validationReview.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ValidationReviewFindUniqueArgs>(args: SelectSubset<T, ValidationReviewFindUniqueArgs<ExtArgs>>): Prisma__ValidationReviewClient<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ValidationReview that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ValidationReviewFindUniqueOrThrowArgs} args - Arguments to find a ValidationReview
+     * @example
+     * // Get one ValidationReview
+     * const validationReview = await prisma.validationReview.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ValidationReviewFindUniqueOrThrowArgs>(args: SelectSubset<T, ValidationReviewFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ValidationReviewClient<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ValidationReview that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationReviewFindFirstArgs} args - Arguments to find a ValidationReview
+     * @example
+     * // Get one ValidationReview
+     * const validationReview = await prisma.validationReview.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ValidationReviewFindFirstArgs>(args?: SelectSubset<T, ValidationReviewFindFirstArgs<ExtArgs>>): Prisma__ValidationReviewClient<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ValidationReview that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationReviewFindFirstOrThrowArgs} args - Arguments to find a ValidationReview
+     * @example
+     * // Get one ValidationReview
+     * const validationReview = await prisma.validationReview.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ValidationReviewFindFirstOrThrowArgs>(args?: SelectSubset<T, ValidationReviewFindFirstOrThrowArgs<ExtArgs>>): Prisma__ValidationReviewClient<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ValidationReviews that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationReviewFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ValidationReviews
+     * const validationReviews = await prisma.validationReview.findMany()
+     * 
+     * // Get first 10 ValidationReviews
+     * const validationReviews = await prisma.validationReview.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const validationReviewWithIdOnly = await prisma.validationReview.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ValidationReviewFindManyArgs>(args?: SelectSubset<T, ValidationReviewFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ValidationReview.
+     * @param {ValidationReviewCreateArgs} args - Arguments to create a ValidationReview.
+     * @example
+     * // Create one ValidationReview
+     * const ValidationReview = await prisma.validationReview.create({
+     *   data: {
+     *     // ... data to create a ValidationReview
+     *   }
+     * })
+     * 
+     */
+    create<T extends ValidationReviewCreateArgs>(args: SelectSubset<T, ValidationReviewCreateArgs<ExtArgs>>): Prisma__ValidationReviewClient<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ValidationReviews.
+     * @param {ValidationReviewCreateManyArgs} args - Arguments to create many ValidationReviews.
+     * @example
+     * // Create many ValidationReviews
+     * const validationReview = await prisma.validationReview.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ValidationReviewCreateManyArgs>(args?: SelectSubset<T, ValidationReviewCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ValidationReviews and returns the data saved in the database.
+     * @param {ValidationReviewCreateManyAndReturnArgs} args - Arguments to create many ValidationReviews.
+     * @example
+     * // Create many ValidationReviews
+     * const validationReview = await prisma.validationReview.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ValidationReviews and only return the `id`
+     * const validationReviewWithIdOnly = await prisma.validationReview.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ValidationReviewCreateManyAndReturnArgs>(args?: SelectSubset<T, ValidationReviewCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ValidationReview.
+     * @param {ValidationReviewDeleteArgs} args - Arguments to delete one ValidationReview.
+     * @example
+     * // Delete one ValidationReview
+     * const ValidationReview = await prisma.validationReview.delete({
+     *   where: {
+     *     // ... filter to delete one ValidationReview
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ValidationReviewDeleteArgs>(args: SelectSubset<T, ValidationReviewDeleteArgs<ExtArgs>>): Prisma__ValidationReviewClient<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ValidationReview.
+     * @param {ValidationReviewUpdateArgs} args - Arguments to update one ValidationReview.
+     * @example
+     * // Update one ValidationReview
+     * const validationReview = await prisma.validationReview.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ValidationReviewUpdateArgs>(args: SelectSubset<T, ValidationReviewUpdateArgs<ExtArgs>>): Prisma__ValidationReviewClient<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ValidationReviews.
+     * @param {ValidationReviewDeleteManyArgs} args - Arguments to filter ValidationReviews to delete.
+     * @example
+     * // Delete a few ValidationReviews
+     * const { count } = await prisma.validationReview.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ValidationReviewDeleteManyArgs>(args?: SelectSubset<T, ValidationReviewDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ValidationReviews.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationReviewUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ValidationReviews
+     * const validationReview = await prisma.validationReview.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ValidationReviewUpdateManyArgs>(args: SelectSubset<T, ValidationReviewUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ValidationReviews and returns the data updated in the database.
+     * @param {ValidationReviewUpdateManyAndReturnArgs} args - Arguments to update many ValidationReviews.
+     * @example
+     * // Update many ValidationReviews
+     * const validationReview = await prisma.validationReview.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ValidationReviews and only return the `id`
+     * const validationReviewWithIdOnly = await prisma.validationReview.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ValidationReviewUpdateManyAndReturnArgs>(args: SelectSubset<T, ValidationReviewUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ValidationReview.
+     * @param {ValidationReviewUpsertArgs} args - Arguments to update or create a ValidationReview.
+     * @example
+     * // Update or create a ValidationReview
+     * const validationReview = await prisma.validationReview.upsert({
+     *   create: {
+     *     // ... data to create a ValidationReview
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ValidationReview we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ValidationReviewUpsertArgs>(args: SelectSubset<T, ValidationReviewUpsertArgs<ExtArgs>>): Prisma__ValidationReviewClient<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ValidationReviews.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationReviewCountArgs} args - Arguments to filter ValidationReviews to count.
+     * @example
+     * // Count the number of ValidationReviews
+     * const count = await prisma.validationReview.count({
+     *   where: {
+     *     // ... the filter for the ValidationReviews we want to count
+     *   }
+     * })
+    **/
+    count<T extends ValidationReviewCountArgs>(
+      args?: Subset<T, ValidationReviewCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ValidationReviewCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ValidationReview.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationReviewAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ValidationReviewAggregateArgs>(args: Subset<T, ValidationReviewAggregateArgs>): Prisma.PrismaPromise<GetValidationReviewAggregateType<T>>
+
+    /**
+     * Group by ValidationReview.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationReviewGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ValidationReviewGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ValidationReviewGroupByArgs['orderBy'] }
+        : { orderBy?: ValidationReviewGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ValidationReviewGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetValidationReviewGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ValidationReview model
+   */
+  readonly fields: ValidationReviewFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ValidationReview.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ValidationReviewClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    label<T extends LabelDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LabelDefaultArgs<ExtArgs>>): Prisma__LabelClient<$Result.GetResult<Prisma.$LabelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reviewer<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    dataset<T extends DatasetDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DatasetDefaultArgs<ExtArgs>>): Prisma__DatasetClient<$Result.GetResult<Prisma.$DatasetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    payout<T extends ValidationReview$payoutArgs<ExtArgs> = {}>(args?: Subset<T, ValidationReview$payoutArgs<ExtArgs>>): Prisma__ValidationPayoutClient<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ValidationReview model
+   */
+  interface ValidationReviewFieldRefs {
+    readonly id: FieldRef<"ValidationReview", 'String'>
+    readonly labelId: FieldRef<"ValidationReview", 'String'>
+    readonly reviewerId: FieldRef<"ValidationReview", 'String'>
+    readonly datasetId: FieldRef<"ValidationReview", 'String'>
+    readonly decision: FieldRef<"ValidationReview", 'String'>
+    readonly reviewedAt: FieldRef<"ValidationReview", 'DateTime'>
+    readonly rewardEligible: FieldRef<"ValidationReview", 'Boolean'>
+    readonly rewardFinalizedAt: FieldRef<"ValidationReview", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ValidationReview findUnique
+   */
+  export type ValidationReviewFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+    /**
+     * Filter, which ValidationReview to fetch.
+     */
+    where: ValidationReviewWhereUniqueInput
+  }
+
+  /**
+   * ValidationReview findUniqueOrThrow
+   */
+  export type ValidationReviewFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+    /**
+     * Filter, which ValidationReview to fetch.
+     */
+    where: ValidationReviewWhereUniqueInput
+  }
+
+  /**
+   * ValidationReview findFirst
+   */
+  export type ValidationReviewFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+    /**
+     * Filter, which ValidationReview to fetch.
+     */
+    where?: ValidationReviewWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ValidationReviews to fetch.
+     */
+    orderBy?: ValidationReviewOrderByWithRelationInput | ValidationReviewOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ValidationReviews.
+     */
+    cursor?: ValidationReviewWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ValidationReviews from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ValidationReviews.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ValidationReviews.
+     */
+    distinct?: ValidationReviewScalarFieldEnum | ValidationReviewScalarFieldEnum[]
+  }
+
+  /**
+   * ValidationReview findFirstOrThrow
+   */
+  export type ValidationReviewFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+    /**
+     * Filter, which ValidationReview to fetch.
+     */
+    where?: ValidationReviewWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ValidationReviews to fetch.
+     */
+    orderBy?: ValidationReviewOrderByWithRelationInput | ValidationReviewOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ValidationReviews.
+     */
+    cursor?: ValidationReviewWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ValidationReviews from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ValidationReviews.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ValidationReviews.
+     */
+    distinct?: ValidationReviewScalarFieldEnum | ValidationReviewScalarFieldEnum[]
+  }
+
+  /**
+   * ValidationReview findMany
+   */
+  export type ValidationReviewFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+    /**
+     * Filter, which ValidationReviews to fetch.
+     */
+    where?: ValidationReviewWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ValidationReviews to fetch.
+     */
+    orderBy?: ValidationReviewOrderByWithRelationInput | ValidationReviewOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ValidationReviews.
+     */
+    cursor?: ValidationReviewWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ValidationReviews from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ValidationReviews.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ValidationReviews.
+     */
+    distinct?: ValidationReviewScalarFieldEnum | ValidationReviewScalarFieldEnum[]
+  }
+
+  /**
+   * ValidationReview create
+   */
+  export type ValidationReviewCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ValidationReview.
+     */
+    data: XOR<ValidationReviewCreateInput, ValidationReviewUncheckedCreateInput>
+  }
+
+  /**
+   * ValidationReview createMany
+   */
+  export type ValidationReviewCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ValidationReviews.
+     */
+    data: ValidationReviewCreateManyInput | ValidationReviewCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ValidationReview createManyAndReturn
+   */
+  export type ValidationReviewCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * The data used to create many ValidationReviews.
+     */
+    data: ValidationReviewCreateManyInput | ValidationReviewCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ValidationReview update
+   */
+  export type ValidationReviewUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ValidationReview.
+     */
+    data: XOR<ValidationReviewUpdateInput, ValidationReviewUncheckedUpdateInput>
+    /**
+     * Choose, which ValidationReview to update.
+     */
+    where: ValidationReviewWhereUniqueInput
+  }
+
+  /**
+   * ValidationReview updateMany
+   */
+  export type ValidationReviewUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ValidationReviews.
+     */
+    data: XOR<ValidationReviewUpdateManyMutationInput, ValidationReviewUncheckedUpdateManyInput>
+    /**
+     * Filter which ValidationReviews to update
+     */
+    where?: ValidationReviewWhereInput
+    /**
+     * Limit how many ValidationReviews to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ValidationReview updateManyAndReturn
+   */
+  export type ValidationReviewUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * The data used to update ValidationReviews.
+     */
+    data: XOR<ValidationReviewUpdateManyMutationInput, ValidationReviewUncheckedUpdateManyInput>
+    /**
+     * Filter which ValidationReviews to update
+     */
+    where?: ValidationReviewWhereInput
+    /**
+     * Limit how many ValidationReviews to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ValidationReview upsert
+   */
+  export type ValidationReviewUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ValidationReview to update in case it exists.
+     */
+    where: ValidationReviewWhereUniqueInput
+    /**
+     * In case the ValidationReview found by the `where` argument doesn't exist, create a new ValidationReview with this data.
+     */
+    create: XOR<ValidationReviewCreateInput, ValidationReviewUncheckedCreateInput>
+    /**
+     * In case the ValidationReview was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ValidationReviewUpdateInput, ValidationReviewUncheckedUpdateInput>
+  }
+
+  /**
+   * ValidationReview delete
+   */
+  export type ValidationReviewDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+    /**
+     * Filter which ValidationReview to delete.
+     */
+    where: ValidationReviewWhereUniqueInput
+  }
+
+  /**
+   * ValidationReview deleteMany
+   */
+  export type ValidationReviewDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ValidationReviews to delete
+     */
+    where?: ValidationReviewWhereInput
+    /**
+     * Limit how many ValidationReviews to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ValidationReview.payout
+   */
+  export type ValidationReview$payoutArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    where?: ValidationPayoutWhereInput
+  }
+
+  /**
+   * ValidationReview without action
+   */
+  export type ValidationReviewDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationReview
+     */
+    select?: ValidationReviewSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationReview
+     */
+    omit?: ValidationReviewOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationReviewInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ValidationPayout
+   */
+
+  export type AggregateValidationPayout = {
+    _count: ValidationPayoutCountAggregateOutputType | null
+    _avg: ValidationPayoutAvgAggregateOutputType | null
+    _sum: ValidationPayoutSumAggregateOutputType | null
+    _min: ValidationPayoutMinAggregateOutputType | null
+    _max: ValidationPayoutMaxAggregateOutputType | null
+  }
+
+  export type ValidationPayoutAvgAggregateOutputType = {
+    amountSOL: number | null
+    amountLamports: number | null
+  }
+
+  export type ValidationPayoutSumAggregateOutputType = {
+    amountSOL: number | null
+    amountLamports: bigint | null
+  }
+
+  export type ValidationPayoutMinAggregateOutputType = {
+    id: string | null
+    amountSOL: number | null
+    amountLamports: bigint | null
+    status: string | null
+    txHash: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    processedAt: Date | null
+    validatorId: string | null
+    datasetId: string | null
+    reviewId: string | null
+    payoutRequestId: string | null
+  }
+
+  export type ValidationPayoutMaxAggregateOutputType = {
+    id: string | null
+    amountSOL: number | null
+    amountLamports: bigint | null
+    status: string | null
+    txHash: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    processedAt: Date | null
+    validatorId: string | null
+    datasetId: string | null
+    reviewId: string | null
+    payoutRequestId: string | null
+  }
+
+  export type ValidationPayoutCountAggregateOutputType = {
+    id: number
+    amountSOL: number
+    amountLamports: number
+    status: number
+    txHash: number
+    createdAt: number
+    updatedAt: number
+    processedAt: number
+    validatorId: number
+    datasetId: number
+    reviewId: number
+    payoutRequestId: number
+    _all: number
+  }
+
+
+  export type ValidationPayoutAvgAggregateInputType = {
+    amountSOL?: true
+    amountLamports?: true
+  }
+
+  export type ValidationPayoutSumAggregateInputType = {
+    amountSOL?: true
+    amountLamports?: true
+  }
+
+  export type ValidationPayoutMinAggregateInputType = {
+    id?: true
+    amountSOL?: true
+    amountLamports?: true
+    status?: true
+    txHash?: true
+    createdAt?: true
+    updatedAt?: true
+    processedAt?: true
+    validatorId?: true
+    datasetId?: true
+    reviewId?: true
+    payoutRequestId?: true
+  }
+
+  export type ValidationPayoutMaxAggregateInputType = {
+    id?: true
+    amountSOL?: true
+    amountLamports?: true
+    status?: true
+    txHash?: true
+    createdAt?: true
+    updatedAt?: true
+    processedAt?: true
+    validatorId?: true
+    datasetId?: true
+    reviewId?: true
+    payoutRequestId?: true
+  }
+
+  export type ValidationPayoutCountAggregateInputType = {
+    id?: true
+    amountSOL?: true
+    amountLamports?: true
+    status?: true
+    txHash?: true
+    createdAt?: true
+    updatedAt?: true
+    processedAt?: true
+    validatorId?: true
+    datasetId?: true
+    reviewId?: true
+    payoutRequestId?: true
+    _all?: true
+  }
+
+  export type ValidationPayoutAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ValidationPayout to aggregate.
+     */
+    where?: ValidationPayoutWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ValidationPayouts to fetch.
+     */
+    orderBy?: ValidationPayoutOrderByWithRelationInput | ValidationPayoutOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ValidationPayoutWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ValidationPayouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ValidationPayouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ValidationPayouts
+    **/
+    _count?: true | ValidationPayoutCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ValidationPayoutAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ValidationPayoutSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ValidationPayoutMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ValidationPayoutMaxAggregateInputType
+  }
+
+  export type GetValidationPayoutAggregateType<T extends ValidationPayoutAggregateArgs> = {
+        [P in keyof T & keyof AggregateValidationPayout]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateValidationPayout[P]>
+      : GetScalarType<T[P], AggregateValidationPayout[P]>
+  }
+
+
+
+
+  export type ValidationPayoutGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ValidationPayoutWhereInput
+    orderBy?: ValidationPayoutOrderByWithAggregationInput | ValidationPayoutOrderByWithAggregationInput[]
+    by: ValidationPayoutScalarFieldEnum[] | ValidationPayoutScalarFieldEnum
+    having?: ValidationPayoutScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ValidationPayoutCountAggregateInputType | true
+    _avg?: ValidationPayoutAvgAggregateInputType
+    _sum?: ValidationPayoutSumAggregateInputType
+    _min?: ValidationPayoutMinAggregateInputType
+    _max?: ValidationPayoutMaxAggregateInputType
+  }
+
+  export type ValidationPayoutGroupByOutputType = {
+    id: string
+    amountSOL: number
+    amountLamports: bigint
+    status: string
+    txHash: string | null
+    createdAt: Date
+    updatedAt: Date
+    processedAt: Date | null
+    validatorId: string
+    datasetId: string
+    reviewId: string
+    payoutRequestId: string | null
+    _count: ValidationPayoutCountAggregateOutputType | null
+    _avg: ValidationPayoutAvgAggregateOutputType | null
+    _sum: ValidationPayoutSumAggregateOutputType | null
+    _min: ValidationPayoutMinAggregateOutputType | null
+    _max: ValidationPayoutMaxAggregateOutputType | null
+  }
+
+  type GetValidationPayoutGroupByPayload<T extends ValidationPayoutGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ValidationPayoutGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ValidationPayoutGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ValidationPayoutGroupByOutputType[P]>
+            : GetScalarType<T[P], ValidationPayoutGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ValidationPayoutSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    amountSOL?: boolean
+    amountLamports?: boolean
+    status?: boolean
+    txHash?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    processedAt?: boolean
+    validatorId?: boolean
+    datasetId?: boolean
+    reviewId?: boolean
+    payoutRequestId?: boolean
+    validator?: boolean | UserDefaultArgs<ExtArgs>
+    dataset?: boolean | DatasetDefaultArgs<ExtArgs>
+    review?: boolean | ValidationReviewDefaultArgs<ExtArgs>
+    payoutRequest?: boolean | ValidationPayout$payoutRequestArgs<ExtArgs>
+  }, ExtArgs["result"]["validationPayout"]>
+
+  export type ValidationPayoutSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    amountSOL?: boolean
+    amountLamports?: boolean
+    status?: boolean
+    txHash?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    processedAt?: boolean
+    validatorId?: boolean
+    datasetId?: boolean
+    reviewId?: boolean
+    payoutRequestId?: boolean
+    validator?: boolean | UserDefaultArgs<ExtArgs>
+    dataset?: boolean | DatasetDefaultArgs<ExtArgs>
+    review?: boolean | ValidationReviewDefaultArgs<ExtArgs>
+    payoutRequest?: boolean | ValidationPayout$payoutRequestArgs<ExtArgs>
+  }, ExtArgs["result"]["validationPayout"]>
+
+  export type ValidationPayoutSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    amountSOL?: boolean
+    amountLamports?: boolean
+    status?: boolean
+    txHash?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    processedAt?: boolean
+    validatorId?: boolean
+    datasetId?: boolean
+    reviewId?: boolean
+    payoutRequestId?: boolean
+    validator?: boolean | UserDefaultArgs<ExtArgs>
+    dataset?: boolean | DatasetDefaultArgs<ExtArgs>
+    review?: boolean | ValidationReviewDefaultArgs<ExtArgs>
+    payoutRequest?: boolean | ValidationPayout$payoutRequestArgs<ExtArgs>
+  }, ExtArgs["result"]["validationPayout"]>
+
+  export type ValidationPayoutSelectScalar = {
+    id?: boolean
+    amountSOL?: boolean
+    amountLamports?: boolean
+    status?: boolean
+    txHash?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    processedAt?: boolean
+    validatorId?: boolean
+    datasetId?: boolean
+    reviewId?: boolean
+    payoutRequestId?: boolean
+  }
+
+  export type ValidationPayoutOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amountSOL" | "amountLamports" | "status" | "txHash" | "createdAt" | "updatedAt" | "processedAt" | "validatorId" | "datasetId" | "reviewId" | "payoutRequestId", ExtArgs["result"]["validationPayout"]>
+  export type ValidationPayoutInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    validator?: boolean | UserDefaultArgs<ExtArgs>
+    dataset?: boolean | DatasetDefaultArgs<ExtArgs>
+    review?: boolean | ValidationReviewDefaultArgs<ExtArgs>
+    payoutRequest?: boolean | ValidationPayout$payoutRequestArgs<ExtArgs>
+  }
+  export type ValidationPayoutIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    validator?: boolean | UserDefaultArgs<ExtArgs>
+    dataset?: boolean | DatasetDefaultArgs<ExtArgs>
+    review?: boolean | ValidationReviewDefaultArgs<ExtArgs>
+    payoutRequest?: boolean | ValidationPayout$payoutRequestArgs<ExtArgs>
+  }
+  export type ValidationPayoutIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    validator?: boolean | UserDefaultArgs<ExtArgs>
+    dataset?: boolean | DatasetDefaultArgs<ExtArgs>
+    review?: boolean | ValidationReviewDefaultArgs<ExtArgs>
+    payoutRequest?: boolean | ValidationPayout$payoutRequestArgs<ExtArgs>
+  }
+
+  export type $ValidationPayoutPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ValidationPayout"
+    objects: {
+      validator: Prisma.$UserPayload<ExtArgs>
+      dataset: Prisma.$DatasetPayload<ExtArgs>
+      review: Prisma.$ValidationReviewPayload<ExtArgs>
+      payoutRequest: Prisma.$PayoutRequestPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      amountSOL: number
+      amountLamports: bigint
+      status: string
+      txHash: string | null
+      createdAt: Date
+      updatedAt: Date
+      processedAt: Date | null
+      validatorId: string
+      datasetId: string
+      reviewId: string
+      payoutRequestId: string | null
+    }, ExtArgs["result"]["validationPayout"]>
+    composites: {}
+  }
+
+  type ValidationPayoutGetPayload<S extends boolean | null | undefined | ValidationPayoutDefaultArgs> = $Result.GetResult<Prisma.$ValidationPayoutPayload, S>
+
+  type ValidationPayoutCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ValidationPayoutFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ValidationPayoutCountAggregateInputType | true
+    }
+
+  export interface ValidationPayoutDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ValidationPayout'], meta: { name: 'ValidationPayout' } }
+    /**
+     * Find zero or one ValidationPayout that matches the filter.
+     * @param {ValidationPayoutFindUniqueArgs} args - Arguments to find a ValidationPayout
+     * @example
+     * // Get one ValidationPayout
+     * const validationPayout = await prisma.validationPayout.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ValidationPayoutFindUniqueArgs>(args: SelectSubset<T, ValidationPayoutFindUniqueArgs<ExtArgs>>): Prisma__ValidationPayoutClient<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ValidationPayout that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ValidationPayoutFindUniqueOrThrowArgs} args - Arguments to find a ValidationPayout
+     * @example
+     * // Get one ValidationPayout
+     * const validationPayout = await prisma.validationPayout.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ValidationPayoutFindUniqueOrThrowArgs>(args: SelectSubset<T, ValidationPayoutFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ValidationPayoutClient<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ValidationPayout that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationPayoutFindFirstArgs} args - Arguments to find a ValidationPayout
+     * @example
+     * // Get one ValidationPayout
+     * const validationPayout = await prisma.validationPayout.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ValidationPayoutFindFirstArgs>(args?: SelectSubset<T, ValidationPayoutFindFirstArgs<ExtArgs>>): Prisma__ValidationPayoutClient<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ValidationPayout that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationPayoutFindFirstOrThrowArgs} args - Arguments to find a ValidationPayout
+     * @example
+     * // Get one ValidationPayout
+     * const validationPayout = await prisma.validationPayout.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ValidationPayoutFindFirstOrThrowArgs>(args?: SelectSubset<T, ValidationPayoutFindFirstOrThrowArgs<ExtArgs>>): Prisma__ValidationPayoutClient<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ValidationPayouts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationPayoutFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ValidationPayouts
+     * const validationPayouts = await prisma.validationPayout.findMany()
+     * 
+     * // Get first 10 ValidationPayouts
+     * const validationPayouts = await prisma.validationPayout.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const validationPayoutWithIdOnly = await prisma.validationPayout.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ValidationPayoutFindManyArgs>(args?: SelectSubset<T, ValidationPayoutFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ValidationPayout.
+     * @param {ValidationPayoutCreateArgs} args - Arguments to create a ValidationPayout.
+     * @example
+     * // Create one ValidationPayout
+     * const ValidationPayout = await prisma.validationPayout.create({
+     *   data: {
+     *     // ... data to create a ValidationPayout
+     *   }
+     * })
+     * 
+     */
+    create<T extends ValidationPayoutCreateArgs>(args: SelectSubset<T, ValidationPayoutCreateArgs<ExtArgs>>): Prisma__ValidationPayoutClient<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ValidationPayouts.
+     * @param {ValidationPayoutCreateManyArgs} args - Arguments to create many ValidationPayouts.
+     * @example
+     * // Create many ValidationPayouts
+     * const validationPayout = await prisma.validationPayout.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ValidationPayoutCreateManyArgs>(args?: SelectSubset<T, ValidationPayoutCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ValidationPayouts and returns the data saved in the database.
+     * @param {ValidationPayoutCreateManyAndReturnArgs} args - Arguments to create many ValidationPayouts.
+     * @example
+     * // Create many ValidationPayouts
+     * const validationPayout = await prisma.validationPayout.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ValidationPayouts and only return the `id`
+     * const validationPayoutWithIdOnly = await prisma.validationPayout.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ValidationPayoutCreateManyAndReturnArgs>(args?: SelectSubset<T, ValidationPayoutCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ValidationPayout.
+     * @param {ValidationPayoutDeleteArgs} args - Arguments to delete one ValidationPayout.
+     * @example
+     * // Delete one ValidationPayout
+     * const ValidationPayout = await prisma.validationPayout.delete({
+     *   where: {
+     *     // ... filter to delete one ValidationPayout
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ValidationPayoutDeleteArgs>(args: SelectSubset<T, ValidationPayoutDeleteArgs<ExtArgs>>): Prisma__ValidationPayoutClient<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ValidationPayout.
+     * @param {ValidationPayoutUpdateArgs} args - Arguments to update one ValidationPayout.
+     * @example
+     * // Update one ValidationPayout
+     * const validationPayout = await prisma.validationPayout.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ValidationPayoutUpdateArgs>(args: SelectSubset<T, ValidationPayoutUpdateArgs<ExtArgs>>): Prisma__ValidationPayoutClient<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ValidationPayouts.
+     * @param {ValidationPayoutDeleteManyArgs} args - Arguments to filter ValidationPayouts to delete.
+     * @example
+     * // Delete a few ValidationPayouts
+     * const { count } = await prisma.validationPayout.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ValidationPayoutDeleteManyArgs>(args?: SelectSubset<T, ValidationPayoutDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ValidationPayouts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationPayoutUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ValidationPayouts
+     * const validationPayout = await prisma.validationPayout.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ValidationPayoutUpdateManyArgs>(args: SelectSubset<T, ValidationPayoutUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ValidationPayouts and returns the data updated in the database.
+     * @param {ValidationPayoutUpdateManyAndReturnArgs} args - Arguments to update many ValidationPayouts.
+     * @example
+     * // Update many ValidationPayouts
+     * const validationPayout = await prisma.validationPayout.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ValidationPayouts and only return the `id`
+     * const validationPayoutWithIdOnly = await prisma.validationPayout.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ValidationPayoutUpdateManyAndReturnArgs>(args: SelectSubset<T, ValidationPayoutUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ValidationPayout.
+     * @param {ValidationPayoutUpsertArgs} args - Arguments to update or create a ValidationPayout.
+     * @example
+     * // Update or create a ValidationPayout
+     * const validationPayout = await prisma.validationPayout.upsert({
+     *   create: {
+     *     // ... data to create a ValidationPayout
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ValidationPayout we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ValidationPayoutUpsertArgs>(args: SelectSubset<T, ValidationPayoutUpsertArgs<ExtArgs>>): Prisma__ValidationPayoutClient<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ValidationPayouts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationPayoutCountArgs} args - Arguments to filter ValidationPayouts to count.
+     * @example
+     * // Count the number of ValidationPayouts
+     * const count = await prisma.validationPayout.count({
+     *   where: {
+     *     // ... the filter for the ValidationPayouts we want to count
+     *   }
+     * })
+    **/
+    count<T extends ValidationPayoutCountArgs>(
+      args?: Subset<T, ValidationPayoutCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ValidationPayoutCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ValidationPayout.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationPayoutAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ValidationPayoutAggregateArgs>(args: Subset<T, ValidationPayoutAggregateArgs>): Prisma.PrismaPromise<GetValidationPayoutAggregateType<T>>
+
+    /**
+     * Group by ValidationPayout.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ValidationPayoutGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ValidationPayoutGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ValidationPayoutGroupByArgs['orderBy'] }
+        : { orderBy?: ValidationPayoutGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ValidationPayoutGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetValidationPayoutGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ValidationPayout model
+   */
+  readonly fields: ValidationPayoutFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ValidationPayout.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ValidationPayoutClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    validator<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    dataset<T extends DatasetDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DatasetDefaultArgs<ExtArgs>>): Prisma__DatasetClient<$Result.GetResult<Prisma.$DatasetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    review<T extends ValidationReviewDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ValidationReviewDefaultArgs<ExtArgs>>): Prisma__ValidationReviewClient<$Result.GetResult<Prisma.$ValidationReviewPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    payoutRequest<T extends ValidationPayout$payoutRequestArgs<ExtArgs> = {}>(args?: Subset<T, ValidationPayout$payoutRequestArgs<ExtArgs>>): Prisma__PayoutRequestClient<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ValidationPayout model
+   */
+  interface ValidationPayoutFieldRefs {
+    readonly id: FieldRef<"ValidationPayout", 'String'>
+    readonly amountSOL: FieldRef<"ValidationPayout", 'Float'>
+    readonly amountLamports: FieldRef<"ValidationPayout", 'BigInt'>
+    readonly status: FieldRef<"ValidationPayout", 'String'>
+    readonly txHash: FieldRef<"ValidationPayout", 'String'>
+    readonly createdAt: FieldRef<"ValidationPayout", 'DateTime'>
+    readonly updatedAt: FieldRef<"ValidationPayout", 'DateTime'>
+    readonly processedAt: FieldRef<"ValidationPayout", 'DateTime'>
+    readonly validatorId: FieldRef<"ValidationPayout", 'String'>
+    readonly datasetId: FieldRef<"ValidationPayout", 'String'>
+    readonly reviewId: FieldRef<"ValidationPayout", 'String'>
+    readonly payoutRequestId: FieldRef<"ValidationPayout", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ValidationPayout findUnique
+   */
+  export type ValidationPayoutFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    /**
+     * Filter, which ValidationPayout to fetch.
+     */
+    where: ValidationPayoutWhereUniqueInput
+  }
+
+  /**
+   * ValidationPayout findUniqueOrThrow
+   */
+  export type ValidationPayoutFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    /**
+     * Filter, which ValidationPayout to fetch.
+     */
+    where: ValidationPayoutWhereUniqueInput
+  }
+
+  /**
+   * ValidationPayout findFirst
+   */
+  export type ValidationPayoutFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    /**
+     * Filter, which ValidationPayout to fetch.
+     */
+    where?: ValidationPayoutWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ValidationPayouts to fetch.
+     */
+    orderBy?: ValidationPayoutOrderByWithRelationInput | ValidationPayoutOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ValidationPayouts.
+     */
+    cursor?: ValidationPayoutWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ValidationPayouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ValidationPayouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ValidationPayouts.
+     */
+    distinct?: ValidationPayoutScalarFieldEnum | ValidationPayoutScalarFieldEnum[]
+  }
+
+  /**
+   * ValidationPayout findFirstOrThrow
+   */
+  export type ValidationPayoutFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    /**
+     * Filter, which ValidationPayout to fetch.
+     */
+    where?: ValidationPayoutWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ValidationPayouts to fetch.
+     */
+    orderBy?: ValidationPayoutOrderByWithRelationInput | ValidationPayoutOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ValidationPayouts.
+     */
+    cursor?: ValidationPayoutWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ValidationPayouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ValidationPayouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ValidationPayouts.
+     */
+    distinct?: ValidationPayoutScalarFieldEnum | ValidationPayoutScalarFieldEnum[]
+  }
+
+  /**
+   * ValidationPayout findMany
+   */
+  export type ValidationPayoutFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    /**
+     * Filter, which ValidationPayouts to fetch.
+     */
+    where?: ValidationPayoutWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ValidationPayouts to fetch.
+     */
+    orderBy?: ValidationPayoutOrderByWithRelationInput | ValidationPayoutOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ValidationPayouts.
+     */
+    cursor?: ValidationPayoutWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ValidationPayouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ValidationPayouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ValidationPayouts.
+     */
+    distinct?: ValidationPayoutScalarFieldEnum | ValidationPayoutScalarFieldEnum[]
+  }
+
+  /**
+   * ValidationPayout create
+   */
+  export type ValidationPayoutCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ValidationPayout.
+     */
+    data: XOR<ValidationPayoutCreateInput, ValidationPayoutUncheckedCreateInput>
+  }
+
+  /**
+   * ValidationPayout createMany
+   */
+  export type ValidationPayoutCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ValidationPayouts.
+     */
+    data: ValidationPayoutCreateManyInput | ValidationPayoutCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ValidationPayout createManyAndReturn
+   */
+  export type ValidationPayoutCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * The data used to create many ValidationPayouts.
+     */
+    data: ValidationPayoutCreateManyInput | ValidationPayoutCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ValidationPayout update
+   */
+  export type ValidationPayoutUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ValidationPayout.
+     */
+    data: XOR<ValidationPayoutUpdateInput, ValidationPayoutUncheckedUpdateInput>
+    /**
+     * Choose, which ValidationPayout to update.
+     */
+    where: ValidationPayoutWhereUniqueInput
+  }
+
+  /**
+   * ValidationPayout updateMany
+   */
+  export type ValidationPayoutUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ValidationPayouts.
+     */
+    data: XOR<ValidationPayoutUpdateManyMutationInput, ValidationPayoutUncheckedUpdateManyInput>
+    /**
+     * Filter which ValidationPayouts to update
+     */
+    where?: ValidationPayoutWhereInput
+    /**
+     * Limit how many ValidationPayouts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ValidationPayout updateManyAndReturn
+   */
+  export type ValidationPayoutUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * The data used to update ValidationPayouts.
+     */
+    data: XOR<ValidationPayoutUpdateManyMutationInput, ValidationPayoutUncheckedUpdateManyInput>
+    /**
+     * Filter which ValidationPayouts to update
+     */
+    where?: ValidationPayoutWhereInput
+    /**
+     * Limit how many ValidationPayouts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ValidationPayout upsert
+   */
+  export type ValidationPayoutUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ValidationPayout to update in case it exists.
+     */
+    where: ValidationPayoutWhereUniqueInput
+    /**
+     * In case the ValidationPayout found by the `where` argument doesn't exist, create a new ValidationPayout with this data.
+     */
+    create: XOR<ValidationPayoutCreateInput, ValidationPayoutUncheckedCreateInput>
+    /**
+     * In case the ValidationPayout was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ValidationPayoutUpdateInput, ValidationPayoutUncheckedUpdateInput>
+  }
+
+  /**
+   * ValidationPayout delete
+   */
+  export type ValidationPayoutDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    /**
+     * Filter which ValidationPayout to delete.
+     */
+    where: ValidationPayoutWhereUniqueInput
+  }
+
+  /**
+   * ValidationPayout deleteMany
+   */
+  export type ValidationPayoutDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ValidationPayouts to delete
+     */
+    where?: ValidationPayoutWhereInput
+    /**
+     * Limit how many ValidationPayouts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ValidationPayout.payoutRequest
+   */
+  export type ValidationPayout$payoutRequestArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    where?: PayoutRequestWhereInput
+  }
+
+  /**
+   * ValidationPayout without action
+   */
+  export type ValidationPayoutDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PayoutRequest
+   */
+
+  export type AggregatePayoutRequest = {
+    _count: PayoutRequestCountAggregateOutputType | null
+    _avg: PayoutRequestAvgAggregateOutputType | null
+    _sum: PayoutRequestSumAggregateOutputType | null
+    _min: PayoutRequestMinAggregateOutputType | null
+    _max: PayoutRequestMaxAggregateOutputType | null
+  }
+
+  export type PayoutRequestAvgAggregateOutputType = {
+    amountLamports: number | null
+  }
+
+  export type PayoutRequestSumAggregateOutputType = {
+    amountLamports: bigint | null
+  }
+
+  export type PayoutRequestMinAggregateOutputType = {
+    id: string | null
+    transactionId: string | null
+    recipientId: string | null
+    createdById: string | null
+    walletAddress: string | null
+    amountLamports: bigint | null
+    payoutKind: string | null
+    reference: string | null
+    network: string | null
+    idempotencyKey: string | null
+    status: string | null
+    createdAt: Date | null
+    expiresAt: Date | null
+    settledAt: Date | null
+  }
+
+  export type PayoutRequestMaxAggregateOutputType = {
+    id: string | null
+    transactionId: string | null
+    recipientId: string | null
+    createdById: string | null
+    walletAddress: string | null
+    amountLamports: bigint | null
+    payoutKind: string | null
+    reference: string | null
+    network: string | null
+    idempotencyKey: string | null
+    status: string | null
+    createdAt: Date | null
+    expiresAt: Date | null
+    settledAt: Date | null
+  }
+
+  export type PayoutRequestCountAggregateOutputType = {
+    id: number
+    transactionId: number
+    recipientId: number
+    createdById: number
+    walletAddress: number
+    amountLamports: number
+    payoutKind: number
+    reference: number
+    network: number
+    idempotencyKey: number
+    status: number
+    createdAt: number
+    expiresAt: number
+    settledAt: number
+    _all: number
+  }
+
+
+  export type PayoutRequestAvgAggregateInputType = {
+    amountLamports?: true
+  }
+
+  export type PayoutRequestSumAggregateInputType = {
+    amountLamports?: true
+  }
+
+  export type PayoutRequestMinAggregateInputType = {
+    id?: true
+    transactionId?: true
+    recipientId?: true
+    createdById?: true
+    walletAddress?: true
+    amountLamports?: true
+    payoutKind?: true
+    reference?: true
+    network?: true
+    idempotencyKey?: true
+    status?: true
+    createdAt?: true
+    expiresAt?: true
+    settledAt?: true
+  }
+
+  export type PayoutRequestMaxAggregateInputType = {
+    id?: true
+    transactionId?: true
+    recipientId?: true
+    createdById?: true
+    walletAddress?: true
+    amountLamports?: true
+    payoutKind?: true
+    reference?: true
+    network?: true
+    idempotencyKey?: true
+    status?: true
+    createdAt?: true
+    expiresAt?: true
+    settledAt?: true
+  }
+
+  export type PayoutRequestCountAggregateInputType = {
+    id?: true
+    transactionId?: true
+    recipientId?: true
+    createdById?: true
+    walletAddress?: true
+    amountLamports?: true
+    payoutKind?: true
+    reference?: true
+    network?: true
+    idempotencyKey?: true
+    status?: true
+    createdAt?: true
+    expiresAt?: true
+    settledAt?: true
+    _all?: true
+  }
+
+  export type PayoutRequestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PayoutRequest to aggregate.
+     */
+    where?: PayoutRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PayoutRequests to fetch.
+     */
+    orderBy?: PayoutRequestOrderByWithRelationInput | PayoutRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PayoutRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PayoutRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PayoutRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PayoutRequests
+    **/
+    _count?: true | PayoutRequestCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PayoutRequestAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PayoutRequestSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PayoutRequestMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PayoutRequestMaxAggregateInputType
+  }
+
+  export type GetPayoutRequestAggregateType<T extends PayoutRequestAggregateArgs> = {
+        [P in keyof T & keyof AggregatePayoutRequest]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePayoutRequest[P]>
+      : GetScalarType<T[P], AggregatePayoutRequest[P]>
+  }
+
+
+
+
+  export type PayoutRequestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PayoutRequestWhereInput
+    orderBy?: PayoutRequestOrderByWithAggregationInput | PayoutRequestOrderByWithAggregationInput[]
+    by: PayoutRequestScalarFieldEnum[] | PayoutRequestScalarFieldEnum
+    having?: PayoutRequestScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PayoutRequestCountAggregateInputType | true
+    _avg?: PayoutRequestAvgAggregateInputType
+    _sum?: PayoutRequestSumAggregateInputType
+    _min?: PayoutRequestMinAggregateInputType
+    _max?: PayoutRequestMaxAggregateInputType
+  }
+
+  export type PayoutRequestGroupByOutputType = {
+    id: string
+    transactionId: string
+    recipientId: string
+    createdById: string
+    walletAddress: string
+    amountLamports: bigint
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status: string
+    createdAt: Date
+    expiresAt: Date
+    settledAt: Date | null
+    _count: PayoutRequestCountAggregateOutputType | null
+    _avg: PayoutRequestAvgAggregateOutputType | null
+    _sum: PayoutRequestSumAggregateOutputType | null
+    _min: PayoutRequestMinAggregateOutputType | null
+    _max: PayoutRequestMaxAggregateOutputType | null
+  }
+
+  type GetPayoutRequestGroupByPayload<T extends PayoutRequestGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PayoutRequestGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PayoutRequestGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PayoutRequestGroupByOutputType[P]>
+            : GetScalarType<T[P], PayoutRequestGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PayoutRequestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    transactionId?: boolean
+    recipientId?: boolean
+    createdById?: boolean
+    walletAddress?: boolean
+    amountLamports?: boolean
+    payoutKind?: boolean
+    reference?: boolean
+    network?: boolean
+    idempotencyKey?: boolean
+    status?: boolean
+    createdAt?: boolean
+    expiresAt?: boolean
+    settledAt?: boolean
+    transaction?: boolean | TransactionDefaultArgs<ExtArgs>
+    recipient?: boolean | UserDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    annotationPayouts?: boolean | PayoutRequest$annotationPayoutsArgs<ExtArgs>
+    validationPayouts?: boolean | PayoutRequest$validationPayoutsArgs<ExtArgs>
+    _count?: boolean | PayoutRequestCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["payoutRequest"]>
+
+  export type PayoutRequestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    transactionId?: boolean
+    recipientId?: boolean
+    createdById?: boolean
+    walletAddress?: boolean
+    amountLamports?: boolean
+    payoutKind?: boolean
+    reference?: boolean
+    network?: boolean
+    idempotencyKey?: boolean
+    status?: boolean
+    createdAt?: boolean
+    expiresAt?: boolean
+    settledAt?: boolean
+    transaction?: boolean | TransactionDefaultArgs<ExtArgs>
+    recipient?: boolean | UserDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["payoutRequest"]>
+
+  export type PayoutRequestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    transactionId?: boolean
+    recipientId?: boolean
+    createdById?: boolean
+    walletAddress?: boolean
+    amountLamports?: boolean
+    payoutKind?: boolean
+    reference?: boolean
+    network?: boolean
+    idempotencyKey?: boolean
+    status?: boolean
+    createdAt?: boolean
+    expiresAt?: boolean
+    settledAt?: boolean
+    transaction?: boolean | TransactionDefaultArgs<ExtArgs>
+    recipient?: boolean | UserDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["payoutRequest"]>
+
+  export type PayoutRequestSelectScalar = {
+    id?: boolean
+    transactionId?: boolean
+    recipientId?: boolean
+    createdById?: boolean
+    walletAddress?: boolean
+    amountLamports?: boolean
+    payoutKind?: boolean
+    reference?: boolean
+    network?: boolean
+    idempotencyKey?: boolean
+    status?: boolean
+    createdAt?: boolean
+    expiresAt?: boolean
+    settledAt?: boolean
+  }
+
+  export type PayoutRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "transactionId" | "recipientId" | "createdById" | "walletAddress" | "amountLamports" | "payoutKind" | "reference" | "network" | "idempotencyKey" | "status" | "createdAt" | "expiresAt" | "settledAt", ExtArgs["result"]["payoutRequest"]>
+  export type PayoutRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transaction?: boolean | TransactionDefaultArgs<ExtArgs>
+    recipient?: boolean | UserDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    annotationPayouts?: boolean | PayoutRequest$annotationPayoutsArgs<ExtArgs>
+    validationPayouts?: boolean | PayoutRequest$validationPayoutsArgs<ExtArgs>
+    _count?: boolean | PayoutRequestCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PayoutRequestIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transaction?: boolean | TransactionDefaultArgs<ExtArgs>
+    recipient?: boolean | UserDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type PayoutRequestIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transaction?: boolean | TransactionDefaultArgs<ExtArgs>
+    recipient?: boolean | UserDefaultArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $PayoutRequestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PayoutRequest"
+    objects: {
+      transaction: Prisma.$TransactionPayload<ExtArgs>
+      recipient: Prisma.$UserPayload<ExtArgs>
+      createdBy: Prisma.$UserPayload<ExtArgs>
+      annotationPayouts: Prisma.$PayoutPayload<ExtArgs>[]
+      validationPayouts: Prisma.$ValidationPayoutPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      transactionId: string
+      recipientId: string
+      createdById: string
+      walletAddress: string
+      amountLamports: bigint
+      payoutKind: string
+      reference: string
+      network: string
+      idempotencyKey: string
+      status: string
+      createdAt: Date
+      expiresAt: Date
+      settledAt: Date | null
+    }, ExtArgs["result"]["payoutRequest"]>
+    composites: {}
+  }
+
+  type PayoutRequestGetPayload<S extends boolean | null | undefined | PayoutRequestDefaultArgs> = $Result.GetResult<Prisma.$PayoutRequestPayload, S>
+
+  type PayoutRequestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PayoutRequestFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PayoutRequestCountAggregateInputType | true
+    }
+
+  export interface PayoutRequestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PayoutRequest'], meta: { name: 'PayoutRequest' } }
+    /**
+     * Find zero or one PayoutRequest that matches the filter.
+     * @param {PayoutRequestFindUniqueArgs} args - Arguments to find a PayoutRequest
+     * @example
+     * // Get one PayoutRequest
+     * const payoutRequest = await prisma.payoutRequest.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PayoutRequestFindUniqueArgs>(args: SelectSubset<T, PayoutRequestFindUniqueArgs<ExtArgs>>): Prisma__PayoutRequestClient<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PayoutRequest that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PayoutRequestFindUniqueOrThrowArgs} args - Arguments to find a PayoutRequest
+     * @example
+     * // Get one PayoutRequest
+     * const payoutRequest = await prisma.payoutRequest.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PayoutRequestFindUniqueOrThrowArgs>(args: SelectSubset<T, PayoutRequestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PayoutRequestClient<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PayoutRequest that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PayoutRequestFindFirstArgs} args - Arguments to find a PayoutRequest
+     * @example
+     * // Get one PayoutRequest
+     * const payoutRequest = await prisma.payoutRequest.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PayoutRequestFindFirstArgs>(args?: SelectSubset<T, PayoutRequestFindFirstArgs<ExtArgs>>): Prisma__PayoutRequestClient<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PayoutRequest that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PayoutRequestFindFirstOrThrowArgs} args - Arguments to find a PayoutRequest
+     * @example
+     * // Get one PayoutRequest
+     * const payoutRequest = await prisma.payoutRequest.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PayoutRequestFindFirstOrThrowArgs>(args?: SelectSubset<T, PayoutRequestFindFirstOrThrowArgs<ExtArgs>>): Prisma__PayoutRequestClient<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PayoutRequests that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PayoutRequestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PayoutRequests
+     * const payoutRequests = await prisma.payoutRequest.findMany()
+     * 
+     * // Get first 10 PayoutRequests
+     * const payoutRequests = await prisma.payoutRequest.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const payoutRequestWithIdOnly = await prisma.payoutRequest.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PayoutRequestFindManyArgs>(args?: SelectSubset<T, PayoutRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PayoutRequest.
+     * @param {PayoutRequestCreateArgs} args - Arguments to create a PayoutRequest.
+     * @example
+     * // Create one PayoutRequest
+     * const PayoutRequest = await prisma.payoutRequest.create({
+     *   data: {
+     *     // ... data to create a PayoutRequest
+     *   }
+     * })
+     * 
+     */
+    create<T extends PayoutRequestCreateArgs>(args: SelectSubset<T, PayoutRequestCreateArgs<ExtArgs>>): Prisma__PayoutRequestClient<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PayoutRequests.
+     * @param {PayoutRequestCreateManyArgs} args - Arguments to create many PayoutRequests.
+     * @example
+     * // Create many PayoutRequests
+     * const payoutRequest = await prisma.payoutRequest.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PayoutRequestCreateManyArgs>(args?: SelectSubset<T, PayoutRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PayoutRequests and returns the data saved in the database.
+     * @param {PayoutRequestCreateManyAndReturnArgs} args - Arguments to create many PayoutRequests.
+     * @example
+     * // Create many PayoutRequests
+     * const payoutRequest = await prisma.payoutRequest.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PayoutRequests and only return the `id`
+     * const payoutRequestWithIdOnly = await prisma.payoutRequest.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PayoutRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, PayoutRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PayoutRequest.
+     * @param {PayoutRequestDeleteArgs} args - Arguments to delete one PayoutRequest.
+     * @example
+     * // Delete one PayoutRequest
+     * const PayoutRequest = await prisma.payoutRequest.delete({
+     *   where: {
+     *     // ... filter to delete one PayoutRequest
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PayoutRequestDeleteArgs>(args: SelectSubset<T, PayoutRequestDeleteArgs<ExtArgs>>): Prisma__PayoutRequestClient<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PayoutRequest.
+     * @param {PayoutRequestUpdateArgs} args - Arguments to update one PayoutRequest.
+     * @example
+     * // Update one PayoutRequest
+     * const payoutRequest = await prisma.payoutRequest.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PayoutRequestUpdateArgs>(args: SelectSubset<T, PayoutRequestUpdateArgs<ExtArgs>>): Prisma__PayoutRequestClient<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PayoutRequests.
+     * @param {PayoutRequestDeleteManyArgs} args - Arguments to filter PayoutRequests to delete.
+     * @example
+     * // Delete a few PayoutRequests
+     * const { count } = await prisma.payoutRequest.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PayoutRequestDeleteManyArgs>(args?: SelectSubset<T, PayoutRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PayoutRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PayoutRequestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PayoutRequests
+     * const payoutRequest = await prisma.payoutRequest.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PayoutRequestUpdateManyArgs>(args: SelectSubset<T, PayoutRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PayoutRequests and returns the data updated in the database.
+     * @param {PayoutRequestUpdateManyAndReturnArgs} args - Arguments to update many PayoutRequests.
+     * @example
+     * // Update many PayoutRequests
+     * const payoutRequest = await prisma.payoutRequest.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PayoutRequests and only return the `id`
+     * const payoutRequestWithIdOnly = await prisma.payoutRequest.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PayoutRequestUpdateManyAndReturnArgs>(args: SelectSubset<T, PayoutRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PayoutRequest.
+     * @param {PayoutRequestUpsertArgs} args - Arguments to update or create a PayoutRequest.
+     * @example
+     * // Update or create a PayoutRequest
+     * const payoutRequest = await prisma.payoutRequest.upsert({
+     *   create: {
+     *     // ... data to create a PayoutRequest
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PayoutRequest we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PayoutRequestUpsertArgs>(args: SelectSubset<T, PayoutRequestUpsertArgs<ExtArgs>>): Prisma__PayoutRequestClient<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PayoutRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PayoutRequestCountArgs} args - Arguments to filter PayoutRequests to count.
+     * @example
+     * // Count the number of PayoutRequests
+     * const count = await prisma.payoutRequest.count({
+     *   where: {
+     *     // ... the filter for the PayoutRequests we want to count
+     *   }
+     * })
+    **/
+    count<T extends PayoutRequestCountArgs>(
+      args?: Subset<T, PayoutRequestCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PayoutRequestCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PayoutRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PayoutRequestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PayoutRequestAggregateArgs>(args: Subset<T, PayoutRequestAggregateArgs>): Prisma.PrismaPromise<GetPayoutRequestAggregateType<T>>
+
+    /**
+     * Group by PayoutRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PayoutRequestGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PayoutRequestGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PayoutRequestGroupByArgs['orderBy'] }
+        : { orderBy?: PayoutRequestGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PayoutRequestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPayoutRequestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PayoutRequest model
+   */
+  readonly fields: PayoutRequestFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PayoutRequest.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PayoutRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    transaction<T extends TransactionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TransactionDefaultArgs<ExtArgs>>): Prisma__TransactionClient<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    recipient<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    annotationPayouts<T extends PayoutRequest$annotationPayoutsArgs<ExtArgs> = {}>(args?: Subset<T, PayoutRequest$annotationPayoutsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PayoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    validationPayouts<T extends PayoutRequest$validationPayoutsArgs<ExtArgs> = {}>(args?: Subset<T, PayoutRequest$validationPayoutsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ValidationPayoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PayoutRequest model
+   */
+  interface PayoutRequestFieldRefs {
+    readonly id: FieldRef<"PayoutRequest", 'String'>
+    readonly transactionId: FieldRef<"PayoutRequest", 'String'>
+    readonly recipientId: FieldRef<"PayoutRequest", 'String'>
+    readonly createdById: FieldRef<"PayoutRequest", 'String'>
+    readonly walletAddress: FieldRef<"PayoutRequest", 'String'>
+    readonly amountLamports: FieldRef<"PayoutRequest", 'BigInt'>
+    readonly payoutKind: FieldRef<"PayoutRequest", 'String'>
+    readonly reference: FieldRef<"PayoutRequest", 'String'>
+    readonly network: FieldRef<"PayoutRequest", 'String'>
+    readonly idempotencyKey: FieldRef<"PayoutRequest", 'String'>
+    readonly status: FieldRef<"PayoutRequest", 'String'>
+    readonly createdAt: FieldRef<"PayoutRequest", 'DateTime'>
+    readonly expiresAt: FieldRef<"PayoutRequest", 'DateTime'>
+    readonly settledAt: FieldRef<"PayoutRequest", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PayoutRequest findUnique
+   */
+  export type PayoutRequestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which PayoutRequest to fetch.
+     */
+    where: PayoutRequestWhereUniqueInput
+  }
+
+  /**
+   * PayoutRequest findUniqueOrThrow
+   */
+  export type PayoutRequestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which PayoutRequest to fetch.
+     */
+    where: PayoutRequestWhereUniqueInput
+  }
+
+  /**
+   * PayoutRequest findFirst
+   */
+  export type PayoutRequestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which PayoutRequest to fetch.
+     */
+    where?: PayoutRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PayoutRequests to fetch.
+     */
+    orderBy?: PayoutRequestOrderByWithRelationInput | PayoutRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PayoutRequests.
+     */
+    cursor?: PayoutRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PayoutRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PayoutRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PayoutRequests.
+     */
+    distinct?: PayoutRequestScalarFieldEnum | PayoutRequestScalarFieldEnum[]
+  }
+
+  /**
+   * PayoutRequest findFirstOrThrow
+   */
+  export type PayoutRequestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which PayoutRequest to fetch.
+     */
+    where?: PayoutRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PayoutRequests to fetch.
+     */
+    orderBy?: PayoutRequestOrderByWithRelationInput | PayoutRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PayoutRequests.
+     */
+    cursor?: PayoutRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PayoutRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PayoutRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PayoutRequests.
+     */
+    distinct?: PayoutRequestScalarFieldEnum | PayoutRequestScalarFieldEnum[]
+  }
+
+  /**
+   * PayoutRequest findMany
+   */
+  export type PayoutRequestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which PayoutRequests to fetch.
+     */
+    where?: PayoutRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PayoutRequests to fetch.
+     */
+    orderBy?: PayoutRequestOrderByWithRelationInput | PayoutRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PayoutRequests.
+     */
+    cursor?: PayoutRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PayoutRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PayoutRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PayoutRequests.
+     */
+    distinct?: PayoutRequestScalarFieldEnum | PayoutRequestScalarFieldEnum[]
+  }
+
+  /**
+   * PayoutRequest create
+   */
+  export type PayoutRequestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PayoutRequest.
+     */
+    data: XOR<PayoutRequestCreateInput, PayoutRequestUncheckedCreateInput>
+  }
+
+  /**
+   * PayoutRequest createMany
+   */
+  export type PayoutRequestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PayoutRequests.
+     */
+    data: PayoutRequestCreateManyInput | PayoutRequestCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PayoutRequest createManyAndReturn
+   */
+  export type PayoutRequestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * The data used to create many PayoutRequests.
+     */
+    data: PayoutRequestCreateManyInput | PayoutRequestCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PayoutRequest update
+   */
+  export type PayoutRequestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PayoutRequest.
+     */
+    data: XOR<PayoutRequestUpdateInput, PayoutRequestUncheckedUpdateInput>
+    /**
+     * Choose, which PayoutRequest to update.
+     */
+    where: PayoutRequestWhereUniqueInput
+  }
+
+  /**
+   * PayoutRequest updateMany
+   */
+  export type PayoutRequestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PayoutRequests.
+     */
+    data: XOR<PayoutRequestUpdateManyMutationInput, PayoutRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which PayoutRequests to update
+     */
+    where?: PayoutRequestWhereInput
+    /**
+     * Limit how many PayoutRequests to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PayoutRequest updateManyAndReturn
+   */
+  export type PayoutRequestUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * The data used to update PayoutRequests.
+     */
+    data: XOR<PayoutRequestUpdateManyMutationInput, PayoutRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which PayoutRequests to update
+     */
+    where?: PayoutRequestWhereInput
+    /**
+     * Limit how many PayoutRequests to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PayoutRequest upsert
+   */
+  export type PayoutRequestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PayoutRequest to update in case it exists.
+     */
+    where: PayoutRequestWhereUniqueInput
+    /**
+     * In case the PayoutRequest found by the `where` argument doesn't exist, create a new PayoutRequest with this data.
+     */
+    create: XOR<PayoutRequestCreateInput, PayoutRequestUncheckedCreateInput>
+    /**
+     * In case the PayoutRequest was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PayoutRequestUpdateInput, PayoutRequestUncheckedUpdateInput>
+  }
+
+  /**
+   * PayoutRequest delete
+   */
+  export type PayoutRequestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    /**
+     * Filter which PayoutRequest to delete.
+     */
+    where: PayoutRequestWhereUniqueInput
+  }
+
+  /**
+   * PayoutRequest deleteMany
+   */
+  export type PayoutRequestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PayoutRequests to delete
+     */
+    where?: PayoutRequestWhereInput
+    /**
+     * Limit how many PayoutRequests to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PayoutRequest.annotationPayouts
+   */
+  export type PayoutRequest$annotationPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payout
+     */
+    select?: PayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payout
+     */
+    omit?: PayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutInclude<ExtArgs> | null
+    where?: PayoutWhereInput
+    orderBy?: PayoutOrderByWithRelationInput | PayoutOrderByWithRelationInput[]
+    cursor?: PayoutWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PayoutScalarFieldEnum | PayoutScalarFieldEnum[]
+  }
+
+  /**
+   * PayoutRequest.validationPayouts
+   */
+  export type PayoutRequest$validationPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ValidationPayout
+     */
+    select?: ValidationPayoutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ValidationPayout
+     */
+    omit?: ValidationPayoutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ValidationPayoutInclude<ExtArgs> | null
+    where?: ValidationPayoutWhereInput
+    orderBy?: ValidationPayoutOrderByWithRelationInput | ValidationPayoutOrderByWithRelationInput[]
+    cursor?: ValidationPayoutWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ValidationPayoutScalarFieldEnum | ValidationPayoutScalarFieldEnum[]
+  }
+
+  /**
+   * PayoutRequest without action
+   */
+  export type PayoutRequestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model Transaction
    */
 
@@ -9307,15 +13860,18 @@ export namespace Prisma {
 
   export type TransactionAvgAggregateOutputType = {
     amount: number | null
+    amountLamports: number | null
   }
 
   export type TransactionSumAggregateOutputType = {
     amount: number | null
+    amountLamports: bigint | null
   }
 
   export type TransactionMinAggregateOutputType = {
     id: string | null
     amount: number | null
+    amountLamports: bigint | null
     status: string | null
     transactionHash: string | null
     toAddress: string | null
@@ -9330,6 +13886,7 @@ export namespace Prisma {
   export type TransactionMaxAggregateOutputType = {
     id: string | null
     amount: number | null
+    amountLamports: bigint | null
     status: string | null
     transactionHash: string | null
     toAddress: string | null
@@ -9344,6 +13901,7 @@ export namespace Prisma {
   export type TransactionCountAggregateOutputType = {
     id: number
     amount: number
+    amountLamports: number
     status: number
     transactionHash: number
     toAddress: number
@@ -9360,15 +13918,18 @@ export namespace Prisma {
 
   export type TransactionAvgAggregateInputType = {
     amount?: true
+    amountLamports?: true
   }
 
   export type TransactionSumAggregateInputType = {
     amount?: true
+    amountLamports?: true
   }
 
   export type TransactionMinAggregateInputType = {
     id?: true
     amount?: true
+    amountLamports?: true
     status?: true
     transactionHash?: true
     toAddress?: true
@@ -9383,6 +13944,7 @@ export namespace Prisma {
   export type TransactionMaxAggregateInputType = {
     id?: true
     amount?: true
+    amountLamports?: true
     status?: true
     transactionHash?: true
     toAddress?: true
@@ -9397,6 +13959,7 @@ export namespace Prisma {
   export type TransactionCountAggregateInputType = {
     id?: true
     amount?: true
+    amountLamports?: true
     status?: true
     transactionHash?: true
     toAddress?: true
@@ -9499,6 +14062,7 @@ export namespace Prisma {
   export type TransactionGroupByOutputType = {
     id: string
     amount: number
+    amountLamports: bigint | null
     status: string
     transactionHash: string | null
     toAddress: string
@@ -9533,6 +14097,7 @@ export namespace Prisma {
   export type TransactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     amount?: boolean
+    amountLamports?: boolean
     status?: boolean
     transactionHash?: boolean
     toAddress?: boolean
@@ -9544,11 +14109,13 @@ export namespace Prisma {
     completedAt?: boolean
     userId?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    payoutRequest?: boolean | Transaction$payoutRequestArgs<ExtArgs>
   }, ExtArgs["result"]["transaction"]>
 
   export type TransactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     amount?: boolean
+    amountLamports?: boolean
     status?: boolean
     transactionHash?: boolean
     toAddress?: boolean
@@ -9565,6 +14132,7 @@ export namespace Prisma {
   export type TransactionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     amount?: boolean
+    amountLamports?: boolean
     status?: boolean
     transactionHash?: boolean
     toAddress?: boolean
@@ -9581,6 +14149,7 @@ export namespace Prisma {
   export type TransactionSelectScalar = {
     id?: boolean
     amount?: boolean
+    amountLamports?: boolean
     status?: boolean
     transactionHash?: boolean
     toAddress?: boolean
@@ -9593,9 +14162,10 @@ export namespace Prisma {
     userId?: boolean
   }
 
-  export type TransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amount" | "status" | "transactionHash" | "toAddress" | "fromAddress" | "description" | "errorMessage" | "metadata" | "createdAt" | "completedAt" | "userId", ExtArgs["result"]["transaction"]>
+  export type TransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amount" | "amountLamports" | "status" | "transactionHash" | "toAddress" | "fromAddress" | "description" | "errorMessage" | "metadata" | "createdAt" | "completedAt" | "userId", ExtArgs["result"]["transaction"]>
   export type TransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    payoutRequest?: boolean | Transaction$payoutRequestArgs<ExtArgs>
   }
   export type TransactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -9608,10 +14178,12 @@ export namespace Prisma {
     name: "Transaction"
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
+      payoutRequest: Prisma.$PayoutRequestPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       amount: number
+      amountLamports: bigint | null
       status: string
       transactionHash: string | null
       toAddress: string
@@ -10017,6 +14589,7 @@ export namespace Prisma {
   export interface Prisma__TransactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    payoutRequest<T extends Transaction$payoutRequestArgs<ExtArgs> = {}>(args?: Subset<T, Transaction$payoutRequestArgs<ExtArgs>>): Prisma__PayoutRequestClient<$Result.GetResult<Prisma.$PayoutRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10048,6 +14621,7 @@ export namespace Prisma {
   interface TransactionFieldRefs {
     readonly id: FieldRef<"Transaction", 'String'>
     readonly amount: FieldRef<"Transaction", 'Float'>
+    readonly amountLamports: FieldRef<"Transaction", 'BigInt'>
     readonly status: FieldRef<"Transaction", 'String'>
     readonly transactionHash: FieldRef<"Transaction", 'String'>
     readonly toAddress: FieldRef<"Transaction", 'String'>
@@ -10459,6 +15033,25 @@ export namespace Prisma {
   }
 
   /**
+   * Transaction.payoutRequest
+   */
+  export type Transaction$payoutRequestArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PayoutRequest
+     */
+    select?: PayoutRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PayoutRequest
+     */
+    omit?: PayoutRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PayoutRequestInclude<ExtArgs> | null
+    where?: PayoutRequestWhereInput
+  }
+
+  /**
    * Transaction without action
    */
   export type TransactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10523,6 +15116,17 @@ export namespace Prisma {
     labelSchema: 'labelSchema',
     totalRewardSOL: 'totalRewardSOL',
     rewardPerRecord: 'rewardPerRecord',
+    rewardPolicyVersion: 'rewardPolicyVersion',
+    contributorRewardBps: 'contributorRewardBps',
+    totalRewardLamports: 'totalRewardLamports',
+    contributorPoolLamports: 'contributorPoolLamports',
+    validatorPoolLamports: 'validatorPoolLamports',
+    approvalStatus: 'approvalStatus',
+    budgetAuthorizedLamports: 'budgetAuthorizedLamports',
+    budgetAuthorizedContributorLamports: 'budgetAuthorizedContributorLamports',
+    budgetAuthorizedValidatorLamports: 'budgetAuthorizedValidatorLamports',
+    budgetAuthorizedById: 'budgetAuthorizedById',
+    budgetAuthorizedAt: 'budgetAuthorizedAt',
     maxLabelsPerRecord: 'maxLabelsPerRecord',
     consensusThreshold: 'consensusThreshold',
     deadline: 'deadline',
@@ -10565,7 +15169,9 @@ export namespace Prisma {
     updatedAt: 'updatedAt',
     datasetId: 'datasetId',
     recordId: 'recordId',
-    assignedToId: 'assignedToId'
+    assignedToId: 'assignedToId',
+    reviewsFinalizedAt: 'reviewsFinalizedAt',
+    rewardsFinalizedAt: 'rewardsFinalizedAt'
   };
 
   export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
@@ -10592,6 +15198,8 @@ export namespace Prisma {
   export const PayoutScalarFieldEnum: {
     id: 'id',
     amountSOL: 'amountSOL',
+    amountLamports: 'amountLamports',
+    kind: 'kind',
     status: 'status',
     txHash: 'txHash',
     createdAt: 'createdAt',
@@ -10599,15 +15207,69 @@ export namespace Prisma {
     processedAt: 'processedAt',
     contributorId: 'contributorId',
     datasetId: 'datasetId',
-    labelId: 'labelId'
+    labelId: 'labelId',
+    payoutRequestId: 'payoutRequestId'
   };
 
   export type PayoutScalarFieldEnum = (typeof PayoutScalarFieldEnum)[keyof typeof PayoutScalarFieldEnum]
 
 
+  export const ValidationReviewScalarFieldEnum: {
+    id: 'id',
+    labelId: 'labelId',
+    reviewerId: 'reviewerId',
+    datasetId: 'datasetId',
+    decision: 'decision',
+    reviewedAt: 'reviewedAt',
+    rewardEligible: 'rewardEligible',
+    rewardFinalizedAt: 'rewardFinalizedAt'
+  };
+
+  export type ValidationReviewScalarFieldEnum = (typeof ValidationReviewScalarFieldEnum)[keyof typeof ValidationReviewScalarFieldEnum]
+
+
+  export const ValidationPayoutScalarFieldEnum: {
+    id: 'id',
+    amountSOL: 'amountSOL',
+    amountLamports: 'amountLamports',
+    status: 'status',
+    txHash: 'txHash',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    processedAt: 'processedAt',
+    validatorId: 'validatorId',
+    datasetId: 'datasetId',
+    reviewId: 'reviewId',
+    payoutRequestId: 'payoutRequestId'
+  };
+
+  export type ValidationPayoutScalarFieldEnum = (typeof ValidationPayoutScalarFieldEnum)[keyof typeof ValidationPayoutScalarFieldEnum]
+
+
+  export const PayoutRequestScalarFieldEnum: {
+    id: 'id',
+    transactionId: 'transactionId',
+    recipientId: 'recipientId',
+    createdById: 'createdById',
+    walletAddress: 'walletAddress',
+    amountLamports: 'amountLamports',
+    payoutKind: 'payoutKind',
+    reference: 'reference',
+    network: 'network',
+    idempotencyKey: 'idempotencyKey',
+    status: 'status',
+    createdAt: 'createdAt',
+    expiresAt: 'expiresAt',
+    settledAt: 'settledAt'
+  };
+
+  export type PayoutRequestScalarFieldEnum = (typeof PayoutRequestScalarFieldEnum)[keyof typeof PayoutRequestScalarFieldEnum]
+
+
   export const TransactionScalarFieldEnum: {
     id: 'id',
     amount: 'amount',
+    amountLamports: 'amountLamports',
     status: 'status',
     transactionHash: 'transactionHash',
     toAddress: 'toAddress',
@@ -10751,6 +15413,20 @@ export namespace Prisma {
    */
   export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
+
+
+  /**
+   * Reference to a field of type 'BigInt'
+   */
+  export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+    
+
+
+  /**
+   * Reference to a field of type 'BigInt[]'
+   */
+  export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+    
   /**
    * Deep Input Types
    */
@@ -10775,8 +15451,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     tasks?: TaskListRelationFilter
     datasets?: DatasetListRelationFilter
+    approvedDatasets?: DatasetListRelationFilter
     labels?: LabelListRelationFilter
     payouts?: PayoutListRelationFilter
+    validationReviews?: ValidationReviewListRelationFilter
+    validationPayouts?: ValidationPayoutListRelationFilter
+    payoutRequestsCreated?: PayoutRequestListRelationFilter
+    payoutRequestsReceived?: PayoutRequestListRelationFilter
     transactions?: TransactionListRelationFilter
   }
 
@@ -10796,8 +15477,13 @@ export namespace Prisma {
     updatedAt?: SortOrder
     tasks?: TaskOrderByRelationAggregateInput
     datasets?: DatasetOrderByRelationAggregateInput
+    approvedDatasets?: DatasetOrderByRelationAggregateInput
     labels?: LabelOrderByRelationAggregateInput
     payouts?: PayoutOrderByRelationAggregateInput
+    validationReviews?: ValidationReviewOrderByRelationAggregateInput
+    validationPayouts?: ValidationPayoutOrderByRelationAggregateInput
+    payoutRequestsCreated?: PayoutRequestOrderByRelationAggregateInput
+    payoutRequestsReceived?: PayoutRequestOrderByRelationAggregateInput
     transactions?: TransactionOrderByRelationAggregateInput
   }
 
@@ -10820,8 +15506,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     tasks?: TaskListRelationFilter
     datasets?: DatasetListRelationFilter
+    approvedDatasets?: DatasetListRelationFilter
     labels?: LabelListRelationFilter
     payouts?: PayoutListRelationFilter
+    validationReviews?: ValidationReviewListRelationFilter
+    validationPayouts?: ValidationPayoutListRelationFilter
+    payoutRequestsCreated?: PayoutRequestListRelationFilter
+    payoutRequestsReceived?: PayoutRequestListRelationFilter
     transactions?: TransactionListRelationFilter
   }, "id" | "email" | "walletAddress">
 
@@ -10881,6 +15572,17 @@ export namespace Prisma {
     labelSchema?: JsonNullableFilter<"Dataset">
     totalRewardSOL?: FloatFilter<"Dataset"> | number
     rewardPerRecord?: FloatFilter<"Dataset"> | number
+    rewardPolicyVersion?: StringFilter<"Dataset"> | string
+    contributorRewardBps?: IntFilter<"Dataset"> | number
+    totalRewardLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    contributorPoolLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    validatorPoolLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    approvalStatus?: StringFilter<"Dataset"> | string
+    budgetAuthorizedLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    budgetAuthorizedContributorLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    budgetAuthorizedValidatorLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    budgetAuthorizedById?: UuidNullableFilter<"Dataset"> | string | null
+    budgetAuthorizedAt?: DateTimeNullableFilter<"Dataset"> | Date | string | null
     maxLabelsPerRecord?: IntFilter<"Dataset"> | number
     consensusThreshold?: FloatFilter<"Dataset"> | number
     deadline?: DateTimeNullableFilter<"Dataset"> | Date | string | null
@@ -10891,9 +15593,12 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Dataset"> | Date | string
     createdById?: UuidFilter<"Dataset"> | string
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    budgetAuthorizedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     tasks?: TaskListRelationFilter
     records?: DataRecordListRelationFilter
     payouts?: PayoutListRelationFilter
+    validationReviews?: ValidationReviewListRelationFilter
+    validationPayouts?: ValidationPayoutListRelationFilter
   }
 
   export type DatasetOrderByWithRelationInput = {
@@ -10909,6 +15614,17 @@ export namespace Prisma {
     labelSchema?: SortOrderInput | SortOrder
     totalRewardSOL?: SortOrder
     rewardPerRecord?: SortOrder
+    rewardPolicyVersion?: SortOrder
+    contributorRewardBps?: SortOrder
+    totalRewardLamports?: SortOrderInput | SortOrder
+    contributorPoolLamports?: SortOrderInput | SortOrder
+    validatorPoolLamports?: SortOrderInput | SortOrder
+    approvalStatus?: SortOrder
+    budgetAuthorizedLamports?: SortOrderInput | SortOrder
+    budgetAuthorizedContributorLamports?: SortOrderInput | SortOrder
+    budgetAuthorizedValidatorLamports?: SortOrderInput | SortOrder
+    budgetAuthorizedById?: SortOrderInput | SortOrder
+    budgetAuthorizedAt?: SortOrderInput | SortOrder
     maxLabelsPerRecord?: SortOrder
     consensusThreshold?: SortOrder
     deadline?: SortOrderInput | SortOrder
@@ -10919,9 +15635,12 @@ export namespace Prisma {
     updatedAt?: SortOrder
     createdById?: SortOrder
     createdBy?: UserOrderByWithRelationInput
+    budgetAuthorizedBy?: UserOrderByWithRelationInput
     tasks?: TaskOrderByRelationAggregateInput
     records?: DataRecordOrderByRelationAggregateInput
     payouts?: PayoutOrderByRelationAggregateInput
+    validationReviews?: ValidationReviewOrderByRelationAggregateInput
+    validationPayouts?: ValidationPayoutOrderByRelationAggregateInput
   }
 
   export type DatasetWhereUniqueInput = Prisma.AtLeast<{
@@ -10940,6 +15659,17 @@ export namespace Prisma {
     labelSchema?: JsonNullableFilter<"Dataset">
     totalRewardSOL?: FloatFilter<"Dataset"> | number
     rewardPerRecord?: FloatFilter<"Dataset"> | number
+    rewardPolicyVersion?: StringFilter<"Dataset"> | string
+    contributorRewardBps?: IntFilter<"Dataset"> | number
+    totalRewardLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    contributorPoolLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    validatorPoolLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    approvalStatus?: StringFilter<"Dataset"> | string
+    budgetAuthorizedLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    budgetAuthorizedContributorLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    budgetAuthorizedValidatorLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    budgetAuthorizedById?: UuidNullableFilter<"Dataset"> | string | null
+    budgetAuthorizedAt?: DateTimeNullableFilter<"Dataset"> | Date | string | null
     maxLabelsPerRecord?: IntFilter<"Dataset"> | number
     consensusThreshold?: FloatFilter<"Dataset"> | number
     deadline?: DateTimeNullableFilter<"Dataset"> | Date | string | null
@@ -10950,9 +15680,12 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Dataset"> | Date | string
     createdById?: UuidFilter<"Dataset"> | string
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    budgetAuthorizedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     tasks?: TaskListRelationFilter
     records?: DataRecordListRelationFilter
     payouts?: PayoutListRelationFilter
+    validationReviews?: ValidationReviewListRelationFilter
+    validationPayouts?: ValidationPayoutListRelationFilter
   }, "id">
 
   export type DatasetOrderByWithAggregationInput = {
@@ -10968,6 +15701,17 @@ export namespace Prisma {
     labelSchema?: SortOrderInput | SortOrder
     totalRewardSOL?: SortOrder
     rewardPerRecord?: SortOrder
+    rewardPolicyVersion?: SortOrder
+    contributorRewardBps?: SortOrder
+    totalRewardLamports?: SortOrderInput | SortOrder
+    contributorPoolLamports?: SortOrderInput | SortOrder
+    validatorPoolLamports?: SortOrderInput | SortOrder
+    approvalStatus?: SortOrder
+    budgetAuthorizedLamports?: SortOrderInput | SortOrder
+    budgetAuthorizedContributorLamports?: SortOrderInput | SortOrder
+    budgetAuthorizedValidatorLamports?: SortOrderInput | SortOrder
+    budgetAuthorizedById?: SortOrderInput | SortOrder
+    budgetAuthorizedAt?: SortOrderInput | SortOrder
     maxLabelsPerRecord?: SortOrder
     consensusThreshold?: SortOrder
     deadline?: SortOrderInput | SortOrder
@@ -11000,6 +15744,17 @@ export namespace Prisma {
     labelSchema?: JsonNullableWithAggregatesFilter<"Dataset">
     totalRewardSOL?: FloatWithAggregatesFilter<"Dataset"> | number
     rewardPerRecord?: FloatWithAggregatesFilter<"Dataset"> | number
+    rewardPolicyVersion?: StringWithAggregatesFilter<"Dataset"> | string
+    contributorRewardBps?: IntWithAggregatesFilter<"Dataset"> | number
+    totalRewardLamports?: BigIntNullableWithAggregatesFilter<"Dataset"> | bigint | number | null
+    contributorPoolLamports?: BigIntNullableWithAggregatesFilter<"Dataset"> | bigint | number | null
+    validatorPoolLamports?: BigIntNullableWithAggregatesFilter<"Dataset"> | bigint | number | null
+    approvalStatus?: StringWithAggregatesFilter<"Dataset"> | string
+    budgetAuthorizedLamports?: BigIntNullableWithAggregatesFilter<"Dataset"> | bigint | number | null
+    budgetAuthorizedContributorLamports?: BigIntNullableWithAggregatesFilter<"Dataset"> | bigint | number | null
+    budgetAuthorizedValidatorLamports?: BigIntNullableWithAggregatesFilter<"Dataset"> | bigint | number | null
+    budgetAuthorizedById?: UuidNullableWithAggregatesFilter<"Dataset"> | string | null
+    budgetAuthorizedAt?: DateTimeNullableWithAggregatesFilter<"Dataset"> | Date | string | null
     maxLabelsPerRecord?: IntWithAggregatesFilter<"Dataset"> | number
     consensusThreshold?: FloatWithAggregatesFilter<"Dataset"> | number
     deadline?: DateTimeNullableWithAggregatesFilter<"Dataset"> | Date | string | null
@@ -11104,6 +15859,8 @@ export namespace Prisma {
     datasetId?: UuidFilter<"Task"> | string
     recordId?: UuidNullableFilter<"Task"> | string | null
     assignedToId?: UuidNullableFilter<"Task"> | string | null
+    reviewsFinalizedAt?: DateTimeNullableFilter<"Task"> | Date | string | null
+    rewardsFinalizedAt?: DateTimeNullableFilter<"Task"> | Date | string | null
     dataset?: XOR<DatasetScalarRelationFilter, DatasetWhereInput>
     record?: XOR<DataRecordNullableScalarRelationFilter, DataRecordWhereInput> | null
     assignedTo?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -11126,6 +15883,8 @@ export namespace Prisma {
     datasetId?: SortOrder
     recordId?: SortOrderInput | SortOrder
     assignedToId?: SortOrderInput | SortOrder
+    reviewsFinalizedAt?: SortOrderInput | SortOrder
+    rewardsFinalizedAt?: SortOrderInput | SortOrder
     dataset?: DatasetOrderByWithRelationInput
     record?: DataRecordOrderByWithRelationInput
     assignedTo?: UserOrderByWithRelationInput
@@ -11151,6 +15910,8 @@ export namespace Prisma {
     datasetId?: UuidFilter<"Task"> | string
     recordId?: UuidNullableFilter<"Task"> | string | null
     assignedToId?: UuidNullableFilter<"Task"> | string | null
+    reviewsFinalizedAt?: DateTimeNullableFilter<"Task"> | Date | string | null
+    rewardsFinalizedAt?: DateTimeNullableFilter<"Task"> | Date | string | null
     dataset?: XOR<DatasetScalarRelationFilter, DatasetWhereInput>
     record?: XOR<DataRecordNullableScalarRelationFilter, DataRecordWhereInput> | null
     assignedTo?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -11173,6 +15934,8 @@ export namespace Prisma {
     datasetId?: SortOrder
     recordId?: SortOrderInput | SortOrder
     assignedToId?: SortOrderInput | SortOrder
+    reviewsFinalizedAt?: SortOrderInput | SortOrder
+    rewardsFinalizedAt?: SortOrderInput | SortOrder
     _count?: TaskCountOrderByAggregateInput
     _avg?: TaskAvgOrderByAggregateInput
     _max?: TaskMaxOrderByAggregateInput
@@ -11199,6 +15962,8 @@ export namespace Prisma {
     datasetId?: UuidWithAggregatesFilter<"Task"> | string
     recordId?: UuidNullableWithAggregatesFilter<"Task"> | string | null
     assignedToId?: UuidNullableWithAggregatesFilter<"Task"> | string | null
+    reviewsFinalizedAt?: DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
+    rewardsFinalizedAt?: DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
   }
 
   export type LabelWhereInput = {
@@ -11221,6 +15986,7 @@ export namespace Prisma {
     record?: XOR<DataRecordNullableScalarRelationFilter, DataRecordWhereInput> | null
     contributor?: XOR<UserScalarRelationFilter, UserWhereInput>
     payout?: XOR<PayoutNullableScalarRelationFilter, PayoutWhereInput> | null
+    validationReview?: XOR<ValidationReviewNullableScalarRelationFilter, ValidationReviewWhereInput> | null
   }
 
   export type LabelOrderByWithRelationInput = {
@@ -11240,6 +16006,7 @@ export namespace Prisma {
     record?: DataRecordOrderByWithRelationInput
     contributor?: UserOrderByWithRelationInput
     payout?: PayoutOrderByWithRelationInput
+    validationReview?: ValidationReviewOrderByWithRelationInput
   }
 
   export type LabelWhereUniqueInput = Prisma.AtLeast<{
@@ -11262,6 +16029,7 @@ export namespace Prisma {
     record?: XOR<DataRecordNullableScalarRelationFilter, DataRecordWhereInput> | null
     contributor?: XOR<UserScalarRelationFilter, UserWhereInput>
     payout?: XOR<PayoutNullableScalarRelationFilter, PayoutWhereInput> | null
+    validationReview?: XOR<ValidationReviewNullableScalarRelationFilter, ValidationReviewWhereInput> | null
   }, "id">
 
   export type LabelOrderByWithAggregationInput = {
@@ -11308,6 +16076,8 @@ export namespace Prisma {
     NOT?: PayoutWhereInput | PayoutWhereInput[]
     id?: UuidFilter<"Payout"> | string
     amountSOL?: FloatFilter<"Payout"> | number
+    amountLamports?: BigIntNullableFilter<"Payout"> | bigint | number | null
+    kind?: StringFilter<"Payout"> | string
     status?: StringFilter<"Payout"> | string
     txHash?: StringNullableFilter<"Payout"> | string | null
     createdAt?: DateTimeFilter<"Payout"> | Date | string
@@ -11316,14 +16086,18 @@ export namespace Prisma {
     contributorId?: UuidFilter<"Payout"> | string
     datasetId?: UuidFilter<"Payout"> | string
     labelId?: UuidNullableFilter<"Payout"> | string | null
+    payoutRequestId?: UuidNullableFilter<"Payout"> | string | null
     contributor?: XOR<UserScalarRelationFilter, UserWhereInput>
     dataset?: XOR<DatasetScalarRelationFilter, DatasetWhereInput>
     label?: XOR<LabelNullableScalarRelationFilter, LabelWhereInput> | null
+    payoutRequest?: XOR<PayoutRequestNullableScalarRelationFilter, PayoutRequestWhereInput> | null
   }
 
   export type PayoutOrderByWithRelationInput = {
     id?: SortOrder
     amountSOL?: SortOrder
+    amountLamports?: SortOrderInput | SortOrder
+    kind?: SortOrder
     status?: SortOrder
     txHash?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -11332,9 +16106,11 @@ export namespace Prisma {
     contributorId?: SortOrder
     datasetId?: SortOrder
     labelId?: SortOrderInput | SortOrder
+    payoutRequestId?: SortOrderInput | SortOrder
     contributor?: UserOrderByWithRelationInput
     dataset?: DatasetOrderByWithRelationInput
     label?: LabelOrderByWithRelationInput
+    payoutRequest?: PayoutRequestOrderByWithRelationInput
   }
 
   export type PayoutWhereUniqueInput = Prisma.AtLeast<{
@@ -11344,6 +16120,8 @@ export namespace Prisma {
     OR?: PayoutWhereInput[]
     NOT?: PayoutWhereInput | PayoutWhereInput[]
     amountSOL?: FloatFilter<"Payout"> | number
+    amountLamports?: BigIntNullableFilter<"Payout"> | bigint | number | null
+    kind?: StringFilter<"Payout"> | string
     status?: StringFilter<"Payout"> | string
     txHash?: StringNullableFilter<"Payout"> | string | null
     createdAt?: DateTimeFilter<"Payout"> | Date | string
@@ -11351,14 +16129,18 @@ export namespace Prisma {
     processedAt?: DateTimeNullableFilter<"Payout"> | Date | string | null
     contributorId?: UuidFilter<"Payout"> | string
     datasetId?: UuidFilter<"Payout"> | string
+    payoutRequestId?: UuidNullableFilter<"Payout"> | string | null
     contributor?: XOR<UserScalarRelationFilter, UserWhereInput>
     dataset?: XOR<DatasetScalarRelationFilter, DatasetWhereInput>
     label?: XOR<LabelNullableScalarRelationFilter, LabelWhereInput> | null
+    payoutRequest?: XOR<PayoutRequestNullableScalarRelationFilter, PayoutRequestWhereInput> | null
   }, "id" | "labelId">
 
   export type PayoutOrderByWithAggregationInput = {
     id?: SortOrder
     amountSOL?: SortOrder
+    amountLamports?: SortOrderInput | SortOrder
+    kind?: SortOrder
     status?: SortOrder
     txHash?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -11367,6 +16149,7 @@ export namespace Prisma {
     contributorId?: SortOrder
     datasetId?: SortOrder
     labelId?: SortOrderInput | SortOrder
+    payoutRequestId?: SortOrderInput | SortOrder
     _count?: PayoutCountOrderByAggregateInput
     _avg?: PayoutAvgOrderByAggregateInput
     _max?: PayoutMaxOrderByAggregateInput
@@ -11380,6 +16163,8 @@ export namespace Prisma {
     NOT?: PayoutScalarWhereWithAggregatesInput | PayoutScalarWhereWithAggregatesInput[]
     id?: UuidWithAggregatesFilter<"Payout"> | string
     amountSOL?: FloatWithAggregatesFilter<"Payout"> | number
+    amountLamports?: BigIntNullableWithAggregatesFilter<"Payout"> | bigint | number | null
+    kind?: StringWithAggregatesFilter<"Payout"> | string
     status?: StringWithAggregatesFilter<"Payout"> | string
     txHash?: StringNullableWithAggregatesFilter<"Payout"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Payout"> | Date | string
@@ -11388,6 +16173,301 @@ export namespace Prisma {
     contributorId?: UuidWithAggregatesFilter<"Payout"> | string
     datasetId?: UuidWithAggregatesFilter<"Payout"> | string
     labelId?: UuidNullableWithAggregatesFilter<"Payout"> | string | null
+    payoutRequestId?: UuidNullableWithAggregatesFilter<"Payout"> | string | null
+  }
+
+  export type ValidationReviewWhereInput = {
+    AND?: ValidationReviewWhereInput | ValidationReviewWhereInput[]
+    OR?: ValidationReviewWhereInput[]
+    NOT?: ValidationReviewWhereInput | ValidationReviewWhereInput[]
+    id?: UuidFilter<"ValidationReview"> | string
+    labelId?: UuidFilter<"ValidationReview"> | string
+    reviewerId?: UuidFilter<"ValidationReview"> | string
+    datasetId?: UuidFilter<"ValidationReview"> | string
+    decision?: StringFilter<"ValidationReview"> | string
+    reviewedAt?: DateTimeFilter<"ValidationReview"> | Date | string
+    rewardEligible?: BoolFilter<"ValidationReview"> | boolean
+    rewardFinalizedAt?: DateTimeNullableFilter<"ValidationReview"> | Date | string | null
+    label?: XOR<LabelScalarRelationFilter, LabelWhereInput>
+    reviewer?: XOR<UserScalarRelationFilter, UserWhereInput>
+    dataset?: XOR<DatasetScalarRelationFilter, DatasetWhereInput>
+    payout?: XOR<ValidationPayoutNullableScalarRelationFilter, ValidationPayoutWhereInput> | null
+  }
+
+  export type ValidationReviewOrderByWithRelationInput = {
+    id?: SortOrder
+    labelId?: SortOrder
+    reviewerId?: SortOrder
+    datasetId?: SortOrder
+    decision?: SortOrder
+    reviewedAt?: SortOrder
+    rewardEligible?: SortOrder
+    rewardFinalizedAt?: SortOrderInput | SortOrder
+    label?: LabelOrderByWithRelationInput
+    reviewer?: UserOrderByWithRelationInput
+    dataset?: DatasetOrderByWithRelationInput
+    payout?: ValidationPayoutOrderByWithRelationInput
+  }
+
+  export type ValidationReviewWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    labelId?: string
+    AND?: ValidationReviewWhereInput | ValidationReviewWhereInput[]
+    OR?: ValidationReviewWhereInput[]
+    NOT?: ValidationReviewWhereInput | ValidationReviewWhereInput[]
+    reviewerId?: UuidFilter<"ValidationReview"> | string
+    datasetId?: UuidFilter<"ValidationReview"> | string
+    decision?: StringFilter<"ValidationReview"> | string
+    reviewedAt?: DateTimeFilter<"ValidationReview"> | Date | string
+    rewardEligible?: BoolFilter<"ValidationReview"> | boolean
+    rewardFinalizedAt?: DateTimeNullableFilter<"ValidationReview"> | Date | string | null
+    label?: XOR<LabelScalarRelationFilter, LabelWhereInput>
+    reviewer?: XOR<UserScalarRelationFilter, UserWhereInput>
+    dataset?: XOR<DatasetScalarRelationFilter, DatasetWhereInput>
+    payout?: XOR<ValidationPayoutNullableScalarRelationFilter, ValidationPayoutWhereInput> | null
+  }, "id" | "labelId">
+
+  export type ValidationReviewOrderByWithAggregationInput = {
+    id?: SortOrder
+    labelId?: SortOrder
+    reviewerId?: SortOrder
+    datasetId?: SortOrder
+    decision?: SortOrder
+    reviewedAt?: SortOrder
+    rewardEligible?: SortOrder
+    rewardFinalizedAt?: SortOrderInput | SortOrder
+    _count?: ValidationReviewCountOrderByAggregateInput
+    _max?: ValidationReviewMaxOrderByAggregateInput
+    _min?: ValidationReviewMinOrderByAggregateInput
+  }
+
+  export type ValidationReviewScalarWhereWithAggregatesInput = {
+    AND?: ValidationReviewScalarWhereWithAggregatesInput | ValidationReviewScalarWhereWithAggregatesInput[]
+    OR?: ValidationReviewScalarWhereWithAggregatesInput[]
+    NOT?: ValidationReviewScalarWhereWithAggregatesInput | ValidationReviewScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"ValidationReview"> | string
+    labelId?: UuidWithAggregatesFilter<"ValidationReview"> | string
+    reviewerId?: UuidWithAggregatesFilter<"ValidationReview"> | string
+    datasetId?: UuidWithAggregatesFilter<"ValidationReview"> | string
+    decision?: StringWithAggregatesFilter<"ValidationReview"> | string
+    reviewedAt?: DateTimeWithAggregatesFilter<"ValidationReview"> | Date | string
+    rewardEligible?: BoolWithAggregatesFilter<"ValidationReview"> | boolean
+    rewardFinalizedAt?: DateTimeNullableWithAggregatesFilter<"ValidationReview"> | Date | string | null
+  }
+
+  export type ValidationPayoutWhereInput = {
+    AND?: ValidationPayoutWhereInput | ValidationPayoutWhereInput[]
+    OR?: ValidationPayoutWhereInput[]
+    NOT?: ValidationPayoutWhereInput | ValidationPayoutWhereInput[]
+    id?: UuidFilter<"ValidationPayout"> | string
+    amountSOL?: FloatFilter<"ValidationPayout"> | number
+    amountLamports?: BigIntFilter<"ValidationPayout"> | bigint | number
+    status?: StringFilter<"ValidationPayout"> | string
+    txHash?: StringNullableFilter<"ValidationPayout"> | string | null
+    createdAt?: DateTimeFilter<"ValidationPayout"> | Date | string
+    updatedAt?: DateTimeFilter<"ValidationPayout"> | Date | string
+    processedAt?: DateTimeNullableFilter<"ValidationPayout"> | Date | string | null
+    validatorId?: UuidFilter<"ValidationPayout"> | string
+    datasetId?: UuidFilter<"ValidationPayout"> | string
+    reviewId?: UuidFilter<"ValidationPayout"> | string
+    payoutRequestId?: UuidNullableFilter<"ValidationPayout"> | string | null
+    validator?: XOR<UserScalarRelationFilter, UserWhereInput>
+    dataset?: XOR<DatasetScalarRelationFilter, DatasetWhereInput>
+    review?: XOR<ValidationReviewScalarRelationFilter, ValidationReviewWhereInput>
+    payoutRequest?: XOR<PayoutRequestNullableScalarRelationFilter, PayoutRequestWhereInput> | null
+  }
+
+  export type ValidationPayoutOrderByWithRelationInput = {
+    id?: SortOrder
+    amountSOL?: SortOrder
+    amountLamports?: SortOrder
+    status?: SortOrder
+    txHash?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    processedAt?: SortOrderInput | SortOrder
+    validatorId?: SortOrder
+    datasetId?: SortOrder
+    reviewId?: SortOrder
+    payoutRequestId?: SortOrderInput | SortOrder
+    validator?: UserOrderByWithRelationInput
+    dataset?: DatasetOrderByWithRelationInput
+    review?: ValidationReviewOrderByWithRelationInput
+    payoutRequest?: PayoutRequestOrderByWithRelationInput
+  }
+
+  export type ValidationPayoutWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    reviewId?: string
+    AND?: ValidationPayoutWhereInput | ValidationPayoutWhereInput[]
+    OR?: ValidationPayoutWhereInput[]
+    NOT?: ValidationPayoutWhereInput | ValidationPayoutWhereInput[]
+    amountSOL?: FloatFilter<"ValidationPayout"> | number
+    amountLamports?: BigIntFilter<"ValidationPayout"> | bigint | number
+    status?: StringFilter<"ValidationPayout"> | string
+    txHash?: StringNullableFilter<"ValidationPayout"> | string | null
+    createdAt?: DateTimeFilter<"ValidationPayout"> | Date | string
+    updatedAt?: DateTimeFilter<"ValidationPayout"> | Date | string
+    processedAt?: DateTimeNullableFilter<"ValidationPayout"> | Date | string | null
+    validatorId?: UuidFilter<"ValidationPayout"> | string
+    datasetId?: UuidFilter<"ValidationPayout"> | string
+    payoutRequestId?: UuidNullableFilter<"ValidationPayout"> | string | null
+    validator?: XOR<UserScalarRelationFilter, UserWhereInput>
+    dataset?: XOR<DatasetScalarRelationFilter, DatasetWhereInput>
+    review?: XOR<ValidationReviewScalarRelationFilter, ValidationReviewWhereInput>
+    payoutRequest?: XOR<PayoutRequestNullableScalarRelationFilter, PayoutRequestWhereInput> | null
+  }, "id" | "reviewId">
+
+  export type ValidationPayoutOrderByWithAggregationInput = {
+    id?: SortOrder
+    amountSOL?: SortOrder
+    amountLamports?: SortOrder
+    status?: SortOrder
+    txHash?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    processedAt?: SortOrderInput | SortOrder
+    validatorId?: SortOrder
+    datasetId?: SortOrder
+    reviewId?: SortOrder
+    payoutRequestId?: SortOrderInput | SortOrder
+    _count?: ValidationPayoutCountOrderByAggregateInput
+    _avg?: ValidationPayoutAvgOrderByAggregateInput
+    _max?: ValidationPayoutMaxOrderByAggregateInput
+    _min?: ValidationPayoutMinOrderByAggregateInput
+    _sum?: ValidationPayoutSumOrderByAggregateInput
+  }
+
+  export type ValidationPayoutScalarWhereWithAggregatesInput = {
+    AND?: ValidationPayoutScalarWhereWithAggregatesInput | ValidationPayoutScalarWhereWithAggregatesInput[]
+    OR?: ValidationPayoutScalarWhereWithAggregatesInput[]
+    NOT?: ValidationPayoutScalarWhereWithAggregatesInput | ValidationPayoutScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"ValidationPayout"> | string
+    amountSOL?: FloatWithAggregatesFilter<"ValidationPayout"> | number
+    amountLamports?: BigIntWithAggregatesFilter<"ValidationPayout"> | bigint | number
+    status?: StringWithAggregatesFilter<"ValidationPayout"> | string
+    txHash?: StringNullableWithAggregatesFilter<"ValidationPayout"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ValidationPayout"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ValidationPayout"> | Date | string
+    processedAt?: DateTimeNullableWithAggregatesFilter<"ValidationPayout"> | Date | string | null
+    validatorId?: UuidWithAggregatesFilter<"ValidationPayout"> | string
+    datasetId?: UuidWithAggregatesFilter<"ValidationPayout"> | string
+    reviewId?: UuidWithAggregatesFilter<"ValidationPayout"> | string
+    payoutRequestId?: UuidNullableWithAggregatesFilter<"ValidationPayout"> | string | null
+  }
+
+  export type PayoutRequestWhereInput = {
+    AND?: PayoutRequestWhereInput | PayoutRequestWhereInput[]
+    OR?: PayoutRequestWhereInput[]
+    NOT?: PayoutRequestWhereInput | PayoutRequestWhereInput[]
+    id?: UuidFilter<"PayoutRequest"> | string
+    transactionId?: UuidFilter<"PayoutRequest"> | string
+    recipientId?: UuidFilter<"PayoutRequest"> | string
+    createdById?: UuidFilter<"PayoutRequest"> | string
+    walletAddress?: StringFilter<"PayoutRequest"> | string
+    amountLamports?: BigIntFilter<"PayoutRequest"> | bigint | number
+    payoutKind?: StringFilter<"PayoutRequest"> | string
+    reference?: StringFilter<"PayoutRequest"> | string
+    network?: StringFilter<"PayoutRequest"> | string
+    idempotencyKey?: StringFilter<"PayoutRequest"> | string
+    status?: StringFilter<"PayoutRequest"> | string
+    createdAt?: DateTimeFilter<"PayoutRequest"> | Date | string
+    expiresAt?: DateTimeFilter<"PayoutRequest"> | Date | string
+    settledAt?: DateTimeNullableFilter<"PayoutRequest"> | Date | string | null
+    transaction?: XOR<TransactionScalarRelationFilter, TransactionWhereInput>
+    recipient?: XOR<UserScalarRelationFilter, UserWhereInput>
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    annotationPayouts?: PayoutListRelationFilter
+    validationPayouts?: ValidationPayoutListRelationFilter
+  }
+
+  export type PayoutRequestOrderByWithRelationInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    recipientId?: SortOrder
+    createdById?: SortOrder
+    walletAddress?: SortOrder
+    amountLamports?: SortOrder
+    payoutKind?: SortOrder
+    reference?: SortOrder
+    network?: SortOrder
+    idempotencyKey?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    expiresAt?: SortOrder
+    settledAt?: SortOrderInput | SortOrder
+    transaction?: TransactionOrderByWithRelationInput
+    recipient?: UserOrderByWithRelationInput
+    createdBy?: UserOrderByWithRelationInput
+    annotationPayouts?: PayoutOrderByRelationAggregateInput
+    validationPayouts?: ValidationPayoutOrderByRelationAggregateInput
+  }
+
+  export type PayoutRequestWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    transactionId?: string
+    reference?: string
+    idempotencyKey?: string
+    AND?: PayoutRequestWhereInput | PayoutRequestWhereInput[]
+    OR?: PayoutRequestWhereInput[]
+    NOT?: PayoutRequestWhereInput | PayoutRequestWhereInput[]
+    recipientId?: UuidFilter<"PayoutRequest"> | string
+    createdById?: UuidFilter<"PayoutRequest"> | string
+    walletAddress?: StringFilter<"PayoutRequest"> | string
+    amountLamports?: BigIntFilter<"PayoutRequest"> | bigint | number
+    payoutKind?: StringFilter<"PayoutRequest"> | string
+    network?: StringFilter<"PayoutRequest"> | string
+    status?: StringFilter<"PayoutRequest"> | string
+    createdAt?: DateTimeFilter<"PayoutRequest"> | Date | string
+    expiresAt?: DateTimeFilter<"PayoutRequest"> | Date | string
+    settledAt?: DateTimeNullableFilter<"PayoutRequest"> | Date | string | null
+    transaction?: XOR<TransactionScalarRelationFilter, TransactionWhereInput>
+    recipient?: XOR<UserScalarRelationFilter, UserWhereInput>
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    annotationPayouts?: PayoutListRelationFilter
+    validationPayouts?: ValidationPayoutListRelationFilter
+  }, "id" | "transactionId" | "reference" | "idempotencyKey">
+
+  export type PayoutRequestOrderByWithAggregationInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    recipientId?: SortOrder
+    createdById?: SortOrder
+    walletAddress?: SortOrder
+    amountLamports?: SortOrder
+    payoutKind?: SortOrder
+    reference?: SortOrder
+    network?: SortOrder
+    idempotencyKey?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    expiresAt?: SortOrder
+    settledAt?: SortOrderInput | SortOrder
+    _count?: PayoutRequestCountOrderByAggregateInput
+    _avg?: PayoutRequestAvgOrderByAggregateInput
+    _max?: PayoutRequestMaxOrderByAggregateInput
+    _min?: PayoutRequestMinOrderByAggregateInput
+    _sum?: PayoutRequestSumOrderByAggregateInput
+  }
+
+  export type PayoutRequestScalarWhereWithAggregatesInput = {
+    AND?: PayoutRequestScalarWhereWithAggregatesInput | PayoutRequestScalarWhereWithAggregatesInput[]
+    OR?: PayoutRequestScalarWhereWithAggregatesInput[]
+    NOT?: PayoutRequestScalarWhereWithAggregatesInput | PayoutRequestScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"PayoutRequest"> | string
+    transactionId?: UuidWithAggregatesFilter<"PayoutRequest"> | string
+    recipientId?: UuidWithAggregatesFilter<"PayoutRequest"> | string
+    createdById?: UuidWithAggregatesFilter<"PayoutRequest"> | string
+    walletAddress?: StringWithAggregatesFilter<"PayoutRequest"> | string
+    amountLamports?: BigIntWithAggregatesFilter<"PayoutRequest"> | bigint | number
+    payoutKind?: StringWithAggregatesFilter<"PayoutRequest"> | string
+    reference?: StringWithAggregatesFilter<"PayoutRequest"> | string
+    network?: StringWithAggregatesFilter<"PayoutRequest"> | string
+    idempotencyKey?: StringWithAggregatesFilter<"PayoutRequest"> | string
+    status?: StringWithAggregatesFilter<"PayoutRequest"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"PayoutRequest"> | Date | string
+    expiresAt?: DateTimeWithAggregatesFilter<"PayoutRequest"> | Date | string
+    settledAt?: DateTimeNullableWithAggregatesFilter<"PayoutRequest"> | Date | string | null
   }
 
   export type TransactionWhereInput = {
@@ -11396,6 +16476,7 @@ export namespace Prisma {
     NOT?: TransactionWhereInput | TransactionWhereInput[]
     id?: UuidFilter<"Transaction"> | string
     amount?: FloatFilter<"Transaction"> | number
+    amountLamports?: BigIntNullableFilter<"Transaction"> | bigint | number | null
     status?: StringFilter<"Transaction"> | string
     transactionHash?: StringNullableFilter<"Transaction"> | string | null
     toAddress?: StringFilter<"Transaction"> | string
@@ -11407,11 +16488,13 @@ export namespace Prisma {
     completedAt?: DateTimeNullableFilter<"Transaction"> | Date | string | null
     userId?: UuidFilter<"Transaction"> | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    payoutRequest?: XOR<PayoutRequestNullableScalarRelationFilter, PayoutRequestWhereInput> | null
   }
 
   export type TransactionOrderByWithRelationInput = {
     id?: SortOrder
     amount?: SortOrder
+    amountLamports?: SortOrderInput | SortOrder
     status?: SortOrder
     transactionHash?: SortOrderInput | SortOrder
     toAddress?: SortOrder
@@ -11423,6 +16506,7 @@ export namespace Prisma {
     completedAt?: SortOrderInput | SortOrder
     userId?: SortOrder
     user?: UserOrderByWithRelationInput
+    payoutRequest?: PayoutRequestOrderByWithRelationInput
   }
 
   export type TransactionWhereUniqueInput = Prisma.AtLeast<{
@@ -11431,6 +16515,7 @@ export namespace Prisma {
     OR?: TransactionWhereInput[]
     NOT?: TransactionWhereInput | TransactionWhereInput[]
     amount?: FloatFilter<"Transaction"> | number
+    amountLamports?: BigIntNullableFilter<"Transaction"> | bigint | number | null
     status?: StringFilter<"Transaction"> | string
     transactionHash?: StringNullableFilter<"Transaction"> | string | null
     toAddress?: StringFilter<"Transaction"> | string
@@ -11442,11 +16527,13 @@ export namespace Prisma {
     completedAt?: DateTimeNullableFilter<"Transaction"> | Date | string | null
     userId?: UuidFilter<"Transaction"> | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    payoutRequest?: XOR<PayoutRequestNullableScalarRelationFilter, PayoutRequestWhereInput> | null
   }, "id">
 
   export type TransactionOrderByWithAggregationInput = {
     id?: SortOrder
     amount?: SortOrder
+    amountLamports?: SortOrderInput | SortOrder
     status?: SortOrder
     transactionHash?: SortOrderInput | SortOrder
     toAddress?: SortOrder
@@ -11470,6 +16557,7 @@ export namespace Prisma {
     NOT?: TransactionScalarWhereWithAggregatesInput | TransactionScalarWhereWithAggregatesInput[]
     id?: UuidWithAggregatesFilter<"Transaction"> | string
     amount?: FloatWithAggregatesFilter<"Transaction"> | number
+    amountLamports?: BigIntNullableWithAggregatesFilter<"Transaction"> | bigint | number | null
     status?: StringWithAggregatesFilter<"Transaction"> | string
     transactionHash?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
     toAddress?: StringWithAggregatesFilter<"Transaction"> | string
@@ -11498,8 +16586,13 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskCreateNestedManyWithoutAssignedToInput
     datasets?: DatasetCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetCreateNestedManyWithoutBudgetAuthorizedByInput
     labels?: LabelCreateNestedManyWithoutContributorInput
     payouts?: PayoutCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestCreateNestedManyWithoutRecipientInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
   }
 
@@ -11519,8 +16612,13 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
     datasets?: DatasetUncheckedCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetUncheckedCreateNestedManyWithoutBudgetAuthorizedByInput
     labels?: LabelUncheckedCreateNestedManyWithoutContributorInput
     payouts?: PayoutUncheckedCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestUncheckedCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestUncheckedCreateNestedManyWithoutRecipientInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -11540,8 +16638,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUpdateManyWithoutAssignedToNestedInput
     datasets?: DatasetUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUpdateManyWithoutBudgetAuthorizedByNestedInput
     labels?: LabelUpdateManyWithoutContributorNestedInput
     payouts?: PayoutUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUpdateManyWithoutRecipientNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
   }
 
@@ -11561,8 +16664,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
     datasets?: DatasetUncheckedUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByNestedInput
     labels?: LabelUncheckedUpdateManyWithoutContributorNestedInput
     payouts?: PayoutUncheckedUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUncheckedUpdateManyWithoutRecipientNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -11627,6 +16735,16 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: number
     rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedAt?: Date | string | null
     maxLabelsPerRecord?: number
     consensusThreshold?: number
     deadline?: Date | string | null
@@ -11636,9 +16754,12 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy: UserCreateNestedOneWithoutDatasetsInput
+    budgetAuthorizedBy?: UserCreateNestedOneWithoutApprovedDatasetsInput
     tasks?: TaskCreateNestedManyWithoutDatasetInput
     records?: DataRecordCreateNestedManyWithoutDatasetInput
     payouts?: PayoutCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutDatasetInput
   }
 
   export type DatasetUncheckedCreateInput = {
@@ -11654,6 +16775,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: number
     rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedById?: string | null
+    budgetAuthorizedAt?: Date | string | null
     maxLabelsPerRecord?: number
     consensusThreshold?: number
     deadline?: Date | string | null
@@ -11666,6 +16798,8 @@ export namespace Prisma {
     tasks?: TaskUncheckedCreateNestedManyWithoutDatasetInput
     records?: DataRecordUncheckedCreateNestedManyWithoutDatasetInput
     payouts?: PayoutUncheckedCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutDatasetInput
   }
 
   export type DatasetUpdateInput = {
@@ -11681,6 +16815,16 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11690,9 +16834,12 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneRequiredWithoutDatasetsNestedInput
+    budgetAuthorizedBy?: UserUpdateOneWithoutApprovedDatasetsNestedInput
     tasks?: TaskUpdateManyWithoutDatasetNestedInput
     records?: DataRecordUpdateManyWithoutDatasetNestedInput
     payouts?: PayoutUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutDatasetNestedInput
   }
 
   export type DatasetUncheckedUpdateInput = {
@@ -11708,6 +16855,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedById?: NullableStringFieldUpdateOperationsInput | string | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11720,6 +16878,8 @@ export namespace Prisma {
     tasks?: TaskUncheckedUpdateManyWithoutDatasetNestedInput
     records?: DataRecordUncheckedUpdateManyWithoutDatasetNestedInput
     payouts?: PayoutUncheckedUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutDatasetNestedInput
   }
 
   export type DatasetCreateManyInput = {
@@ -11735,6 +16895,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: number
     rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedById?: string | null
+    budgetAuthorizedAt?: Date | string | null
     maxLabelsPerRecord?: number
     consensusThreshold?: number
     deadline?: Date | string | null
@@ -11759,6 +16930,16 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11782,6 +16963,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedById?: NullableStringFieldUpdateOperationsInput | string | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11883,6 +17075,8 @@ export namespace Prisma {
     completedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
     dataset: DatasetCreateNestedOneWithoutTasksInput
     record?: DataRecordCreateNestedOneWithoutTasksInput
     assignedTo?: UserCreateNestedOneWithoutTasksInput
@@ -11905,6 +17099,8 @@ export namespace Prisma {
     datasetId: string
     recordId?: string | null
     assignedToId?: string | null
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
     labels?: LabelUncheckedCreateNestedManyWithoutTaskInput
   }
 
@@ -11921,6 +17117,8 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataset?: DatasetUpdateOneRequiredWithoutTasksNestedInput
     record?: DataRecordUpdateOneWithoutTasksNestedInput
     assignedTo?: UserUpdateOneWithoutTasksNestedInput
@@ -11943,6 +17141,8 @@ export namespace Prisma {
     datasetId?: StringFieldUpdateOperationsInput | string
     recordId?: NullableStringFieldUpdateOperationsInput | string | null
     assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     labels?: LabelUncheckedUpdateManyWithoutTaskNestedInput
   }
 
@@ -11962,6 +17162,8 @@ export namespace Prisma {
     datasetId: string
     recordId?: string | null
     assignedToId?: string | null
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
   }
 
   export type TaskUpdateManyMutationInput = {
@@ -11977,6 +17179,8 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TaskUncheckedUpdateManyInput = {
@@ -11995,6 +17199,8 @@ export namespace Prisma {
     datasetId?: StringFieldUpdateOperationsInput | string
     recordId?: NullableStringFieldUpdateOperationsInput | string | null
     assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type LabelCreateInput = {
@@ -12011,6 +17217,7 @@ export namespace Prisma {
     record?: DataRecordCreateNestedOneWithoutLabelsInput
     contributor: UserCreateNestedOneWithoutLabelsInput
     payout?: PayoutCreateNestedOneWithoutLabelInput
+    validationReview?: ValidationReviewCreateNestedOneWithoutLabelInput
   }
 
   export type LabelUncheckedCreateInput = {
@@ -12027,6 +17234,7 @@ export namespace Prisma {
     recordId?: string | null
     contributorId: string
     payout?: PayoutUncheckedCreateNestedOneWithoutLabelInput
+    validationReview?: ValidationReviewUncheckedCreateNestedOneWithoutLabelInput
   }
 
   export type LabelUpdateInput = {
@@ -12043,6 +17251,7 @@ export namespace Prisma {
     record?: DataRecordUpdateOneWithoutLabelsNestedInput
     contributor?: UserUpdateOneRequiredWithoutLabelsNestedInput
     payout?: PayoutUpdateOneWithoutLabelNestedInput
+    validationReview?: ValidationReviewUpdateOneWithoutLabelNestedInput
   }
 
   export type LabelUncheckedUpdateInput = {
@@ -12059,6 +17268,7 @@ export namespace Prisma {
     recordId?: NullableStringFieldUpdateOperationsInput | string | null
     contributorId?: StringFieldUpdateOperationsInput | string
     payout?: PayoutUncheckedUpdateOneWithoutLabelNestedInput
+    validationReview?: ValidationReviewUncheckedUpdateOneWithoutLabelNestedInput
   }
 
   export type LabelCreateManyInput = {
@@ -12106,6 +17316,8 @@ export namespace Prisma {
   export type PayoutCreateInput = {
     id?: string
     amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
     status?: string
     txHash?: string | null
     createdAt?: Date | string
@@ -12114,11 +17326,14 @@ export namespace Prisma {
     contributor: UserCreateNestedOneWithoutPayoutsInput
     dataset: DatasetCreateNestedOneWithoutPayoutsInput
     label?: LabelCreateNestedOneWithoutPayoutInput
+    payoutRequest?: PayoutRequestCreateNestedOneWithoutAnnotationPayoutsInput
   }
 
   export type PayoutUncheckedCreateInput = {
     id?: string
     amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
     status?: string
     txHash?: string | null
     createdAt?: Date | string
@@ -12127,11 +17342,14 @@ export namespace Prisma {
     contributorId: string
     datasetId: string
     labelId?: string | null
+    payoutRequestId?: string | null
   }
 
   export type PayoutUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     txHash?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -12140,11 +17358,14 @@ export namespace Prisma {
     contributor?: UserUpdateOneRequiredWithoutPayoutsNestedInput
     dataset?: DatasetUpdateOneRequiredWithoutPayoutsNestedInput
     label?: LabelUpdateOneWithoutPayoutNestedInput
+    payoutRequest?: PayoutRequestUpdateOneWithoutAnnotationPayoutsNestedInput
   }
 
   export type PayoutUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     txHash?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -12153,11 +17374,14 @@ export namespace Prisma {
     contributorId?: StringFieldUpdateOperationsInput | string
     datasetId?: StringFieldUpdateOperationsInput | string
     labelId?: NullableStringFieldUpdateOperationsInput | string | null
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PayoutCreateManyInput = {
     id?: string
     amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
     status?: string
     txHash?: string | null
     createdAt?: Date | string
@@ -12166,11 +17390,14 @@ export namespace Prisma {
     contributorId: string
     datasetId: string
     labelId?: string | null
+    payoutRequestId?: string | null
   }
 
   export type PayoutUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     txHash?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -12181,6 +17408,8 @@ export namespace Prisma {
   export type PayoutUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     txHash?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -12189,11 +17418,316 @@ export namespace Prisma {
     contributorId?: StringFieldUpdateOperationsInput | string
     datasetId?: StringFieldUpdateOperationsInput | string
     labelId?: NullableStringFieldUpdateOperationsInput | string | null
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ValidationReviewCreateInput = {
+    id?: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+    label: LabelCreateNestedOneWithoutValidationReviewInput
+    reviewer: UserCreateNestedOneWithoutValidationReviewsInput
+    dataset: DatasetCreateNestedOneWithoutValidationReviewsInput
+    payout?: ValidationPayoutCreateNestedOneWithoutReviewInput
+  }
+
+  export type ValidationReviewUncheckedCreateInput = {
+    id?: string
+    labelId: string
+    reviewerId: string
+    datasetId: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+    payout?: ValidationPayoutUncheckedCreateNestedOneWithoutReviewInput
+  }
+
+  export type ValidationReviewUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    label?: LabelUpdateOneRequiredWithoutValidationReviewNestedInput
+    reviewer?: UserUpdateOneRequiredWithoutValidationReviewsNestedInput
+    dataset?: DatasetUpdateOneRequiredWithoutValidationReviewsNestedInput
+    payout?: ValidationPayoutUpdateOneWithoutReviewNestedInput
+  }
+
+  export type ValidationReviewUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    labelId?: StringFieldUpdateOperationsInput | string
+    reviewerId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payout?: ValidationPayoutUncheckedUpdateOneWithoutReviewNestedInput
+  }
+
+  export type ValidationReviewCreateManyInput = {
+    id?: string
+    labelId: string
+    reviewerId: string
+    datasetId: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+  }
+
+  export type ValidationReviewUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ValidationReviewUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    labelId?: StringFieldUpdateOperationsInput | string
+    reviewerId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ValidationPayoutCreateInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    validator: UserCreateNestedOneWithoutValidationPayoutsInput
+    dataset: DatasetCreateNestedOneWithoutValidationPayoutsInput
+    review: ValidationReviewCreateNestedOneWithoutPayoutInput
+    payoutRequest?: PayoutRequestCreateNestedOneWithoutValidationPayoutsInput
+  }
+
+  export type ValidationPayoutUncheckedCreateInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    validatorId: string
+    datasetId: string
+    reviewId: string
+    payoutRequestId?: string | null
+  }
+
+  export type ValidationPayoutUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validator?: UserUpdateOneRequiredWithoutValidationPayoutsNestedInput
+    dataset?: DatasetUpdateOneRequiredWithoutValidationPayoutsNestedInput
+    review?: ValidationReviewUpdateOneRequiredWithoutPayoutNestedInput
+    payoutRequest?: PayoutRequestUpdateOneWithoutValidationPayoutsNestedInput
+  }
+
+  export type ValidationPayoutUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validatorId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    reviewId?: StringFieldUpdateOperationsInput | string
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ValidationPayoutCreateManyInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    validatorId: string
+    datasetId: string
+    reviewId: string
+    payoutRequestId?: string | null
+  }
+
+  export type ValidationPayoutUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ValidationPayoutUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validatorId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    reviewId?: StringFieldUpdateOperationsInput | string
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PayoutRequestCreateInput = {
+    id?: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+    transaction: TransactionCreateNestedOneWithoutPayoutRequestInput
+    recipient: UserCreateNestedOneWithoutPayoutRequestsReceivedInput
+    createdBy: UserCreateNestedOneWithoutPayoutRequestsCreatedInput
+    annotationPayouts?: PayoutCreateNestedManyWithoutPayoutRequestInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutPayoutRequestInput
+  }
+
+  export type PayoutRequestUncheckedCreateInput = {
+    id?: string
+    transactionId: string
+    recipientId: string
+    createdById: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+    annotationPayouts?: PayoutUncheckedCreateNestedManyWithoutPayoutRequestInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutPayoutRequestInput
+  }
+
+  export type PayoutRequestUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transaction?: TransactionUpdateOneRequiredWithoutPayoutRequestNestedInput
+    recipient?: UserUpdateOneRequiredWithoutPayoutRequestsReceivedNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutPayoutRequestsCreatedNestedInput
+    annotationPayouts?: PayoutUpdateManyWithoutPayoutRequestNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutPayoutRequestNestedInput
+  }
+
+  export type PayoutRequestUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    recipientId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    annotationPayouts?: PayoutUncheckedUpdateManyWithoutPayoutRequestNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutPayoutRequestNestedInput
+  }
+
+  export type PayoutRequestCreateManyInput = {
+    id?: string
+    transactionId: string
+    recipientId: string
+    createdById: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+  }
+
+  export type PayoutRequestUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PayoutRequestUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    recipientId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TransactionCreateInput = {
     id?: string
     amount: number
+    amountLamports?: bigint | number | null
     status?: string
     transactionHash?: string | null
     toAddress: string
@@ -12204,11 +17738,13 @@ export namespace Prisma {
     createdAt?: Date | string
     completedAt?: Date | string | null
     user: UserCreateNestedOneWithoutTransactionsInput
+    payoutRequest?: PayoutRequestCreateNestedOneWithoutTransactionInput
   }
 
   export type TransactionUncheckedCreateInput = {
     id?: string
     amount: number
+    amountLamports?: bigint | number | null
     status?: string
     transactionHash?: string | null
     toAddress: string
@@ -12219,11 +17755,13 @@ export namespace Prisma {
     createdAt?: Date | string
     completedAt?: Date | string | null
     userId: string
+    payoutRequest?: PayoutRequestUncheckedCreateNestedOneWithoutTransactionInput
   }
 
   export type TransactionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     status?: StringFieldUpdateOperationsInput | string
     transactionHash?: NullableStringFieldUpdateOperationsInput | string | null
     toAddress?: StringFieldUpdateOperationsInput | string
@@ -12234,11 +17772,13 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user?: UserUpdateOneRequiredWithoutTransactionsNestedInput
+    payoutRequest?: PayoutRequestUpdateOneWithoutTransactionNestedInput
   }
 
   export type TransactionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     status?: StringFieldUpdateOperationsInput | string
     transactionHash?: NullableStringFieldUpdateOperationsInput | string | null
     toAddress?: StringFieldUpdateOperationsInput | string
@@ -12249,11 +17789,13 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     userId?: StringFieldUpdateOperationsInput | string
+    payoutRequest?: PayoutRequestUncheckedUpdateOneWithoutTransactionNestedInput
   }
 
   export type TransactionCreateManyInput = {
     id?: string
     amount: number
+    amountLamports?: bigint | number | null
     status?: string
     transactionHash?: string | null
     toAddress: string
@@ -12269,6 +17811,7 @@ export namespace Prisma {
   export type TransactionUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     status?: StringFieldUpdateOperationsInput | string
     transactionHash?: NullableStringFieldUpdateOperationsInput | string | null
     toAddress?: StringFieldUpdateOperationsInput | string
@@ -12283,6 +17826,7 @@ export namespace Prisma {
   export type TransactionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     status?: StringFieldUpdateOperationsInput | string
     transactionHash?: NullableStringFieldUpdateOperationsInput | string | null
     toAddress?: StringFieldUpdateOperationsInput | string
@@ -12399,6 +17943,24 @@ export namespace Prisma {
     none?: PayoutWhereInput
   }
 
+  export type ValidationReviewListRelationFilter = {
+    every?: ValidationReviewWhereInput
+    some?: ValidationReviewWhereInput
+    none?: ValidationReviewWhereInput
+  }
+
+  export type ValidationPayoutListRelationFilter = {
+    every?: ValidationPayoutWhereInput
+    some?: ValidationPayoutWhereInput
+    none?: ValidationPayoutWhereInput
+  }
+
+  export type PayoutRequestListRelationFilter = {
+    every?: PayoutRequestWhereInput
+    some?: PayoutRequestWhereInput
+    none?: PayoutRequestWhereInput
+  }
+
   export type TransactionListRelationFilter = {
     every?: TransactionWhereInput
     some?: TransactionWhereInput
@@ -12423,6 +17985,18 @@ export namespace Prisma {
   }
 
   export type PayoutOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ValidationReviewOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ValidationPayoutOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PayoutRequestOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -12618,6 +18192,29 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type BigIntNullableFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntNullableFilter<$PrismaModel> | bigint | number | null
+  }
+
+  export type UuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -12632,6 +18229,11 @@ export namespace Prisma {
   export type UserScalarRelationFilter = {
     is?: UserWhereInput
     isNot?: UserWhereInput
+  }
+
+  export type UserNullableScalarRelationFilter = {
+    is?: UserWhereInput | null
+    isNot?: UserWhereInput | null
   }
 
   export type DataRecordListRelationFilter = {
@@ -12657,6 +18259,17 @@ export namespace Prisma {
     labelSchema?: SortOrder
     totalRewardSOL?: SortOrder
     rewardPerRecord?: SortOrder
+    rewardPolicyVersion?: SortOrder
+    contributorRewardBps?: SortOrder
+    totalRewardLamports?: SortOrder
+    contributorPoolLamports?: SortOrder
+    validatorPoolLamports?: SortOrder
+    approvalStatus?: SortOrder
+    budgetAuthorizedLamports?: SortOrder
+    budgetAuthorizedContributorLamports?: SortOrder
+    budgetAuthorizedValidatorLamports?: SortOrder
+    budgetAuthorizedById?: SortOrder
+    budgetAuthorizedAt?: SortOrder
     maxLabelsPerRecord?: SortOrder
     consensusThreshold?: SortOrder
     deadline?: SortOrder
@@ -12673,6 +18286,13 @@ export namespace Prisma {
     labeledRecords?: SortOrder
     totalRewardSOL?: SortOrder
     rewardPerRecord?: SortOrder
+    contributorRewardBps?: SortOrder
+    totalRewardLamports?: SortOrder
+    contributorPoolLamports?: SortOrder
+    validatorPoolLamports?: SortOrder
+    budgetAuthorizedLamports?: SortOrder
+    budgetAuthorizedContributorLamports?: SortOrder
+    budgetAuthorizedValidatorLamports?: SortOrder
     maxLabelsPerRecord?: SortOrder
     consensusThreshold?: SortOrder
   }
@@ -12688,6 +18308,17 @@ export namespace Prisma {
     labelType?: SortOrder
     totalRewardSOL?: SortOrder
     rewardPerRecord?: SortOrder
+    rewardPolicyVersion?: SortOrder
+    contributorRewardBps?: SortOrder
+    totalRewardLamports?: SortOrder
+    contributorPoolLamports?: SortOrder
+    validatorPoolLamports?: SortOrder
+    approvalStatus?: SortOrder
+    budgetAuthorizedLamports?: SortOrder
+    budgetAuthorizedContributorLamports?: SortOrder
+    budgetAuthorizedValidatorLamports?: SortOrder
+    budgetAuthorizedById?: SortOrder
+    budgetAuthorizedAt?: SortOrder
     maxLabelsPerRecord?: SortOrder
     consensusThreshold?: SortOrder
     deadline?: SortOrder
@@ -12708,6 +18339,17 @@ export namespace Prisma {
     labelType?: SortOrder
     totalRewardSOL?: SortOrder
     rewardPerRecord?: SortOrder
+    rewardPolicyVersion?: SortOrder
+    contributorRewardBps?: SortOrder
+    totalRewardLamports?: SortOrder
+    contributorPoolLamports?: SortOrder
+    validatorPoolLamports?: SortOrder
+    approvalStatus?: SortOrder
+    budgetAuthorizedLamports?: SortOrder
+    budgetAuthorizedContributorLamports?: SortOrder
+    budgetAuthorizedValidatorLamports?: SortOrder
+    budgetAuthorizedById?: SortOrder
+    budgetAuthorizedAt?: SortOrder
     maxLabelsPerRecord?: SortOrder
     consensusThreshold?: SortOrder
     deadline?: SortOrder
@@ -12722,6 +18364,13 @@ export namespace Prisma {
     labeledRecords?: SortOrder
     totalRewardSOL?: SortOrder
     rewardPerRecord?: SortOrder
+    contributorRewardBps?: SortOrder
+    totalRewardLamports?: SortOrder
+    contributorPoolLamports?: SortOrder
+    validatorPoolLamports?: SortOrder
+    budgetAuthorizedLamports?: SortOrder
+    budgetAuthorizedContributorLamports?: SortOrder
+    budgetAuthorizedValidatorLamports?: SortOrder
     maxLabelsPerRecord?: SortOrder
     consensusThreshold?: SortOrder
   }
@@ -12750,6 +18399,37 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedJsonNullableFilter<$PrismaModel>
     _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type BigIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntNullableWithAggregatesFilter<$PrismaModel> | bigint | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedBigIntNullableFilter<$PrismaModel>
+    _min?: NestedBigIntNullableFilter<$PrismaModel>
+    _max?: NestedBigIntNullableFilter<$PrismaModel>
+  }
+
+  export type UuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -12861,26 +18541,9 @@ export namespace Prisma {
     _max?: NestedJsonFilter<$PrismaModel>
   }
 
-  export type UuidNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
-  }
-
   export type DataRecordNullableScalarRelationFilter = {
     is?: DataRecordWhereInput | null
     isNot?: DataRecordWhereInput | null
-  }
-
-  export type UserNullableScalarRelationFilter = {
-    is?: UserWhereInput | null
-    isNot?: UserWhereInput | null
   }
 
   export type TaskCountOrderByAggregateInput = {
@@ -12899,6 +18562,8 @@ export namespace Prisma {
     datasetId?: SortOrder
     recordId?: SortOrder
     assignedToId?: SortOrder
+    reviewsFinalizedAt?: SortOrder
+    rewardsFinalizedAt?: SortOrder
   }
 
   export type TaskAvgOrderByAggregateInput = {
@@ -12923,6 +18588,8 @@ export namespace Prisma {
     datasetId?: SortOrder
     recordId?: SortOrder
     assignedToId?: SortOrder
+    reviewsFinalizedAt?: SortOrder
+    rewardsFinalizedAt?: SortOrder
   }
 
   export type TaskMinOrderByAggregateInput = {
@@ -12940,6 +18607,8 @@ export namespace Prisma {
     datasetId?: SortOrder
     recordId?: SortOrder
     assignedToId?: SortOrder
+    reviewsFinalizedAt?: SortOrder
+    rewardsFinalizedAt?: SortOrder
   }
 
   export type TaskSumOrderByAggregateInput = {
@@ -12947,21 +18616,6 @@ export namespace Prisma {
     requiredLabels?: SortOrder
     submittedLabels?: SortOrder
     consensusThreshold?: SortOrder
-  }
-
-  export type UuidNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type TaskScalarRelationFilter = {
@@ -12972,6 +18626,11 @@ export namespace Prisma {
   export type PayoutNullableScalarRelationFilter = {
     is?: PayoutWhereInput | null
     isNot?: PayoutWhereInput | null
+  }
+
+  export type ValidationReviewNullableScalarRelationFilter = {
+    is?: ValidationReviewWhereInput | null
+    isNot?: ValidationReviewWhereInput | null
   }
 
   export type LabelCountOrderByAggregateInput = {
@@ -13032,9 +18691,16 @@ export namespace Prisma {
     isNot?: LabelWhereInput | null
   }
 
+  export type PayoutRequestNullableScalarRelationFilter = {
+    is?: PayoutRequestWhereInput | null
+    isNot?: PayoutRequestWhereInput | null
+  }
+
   export type PayoutCountOrderByAggregateInput = {
     id?: SortOrder
     amountSOL?: SortOrder
+    amountLamports?: SortOrder
+    kind?: SortOrder
     status?: SortOrder
     txHash?: SortOrder
     createdAt?: SortOrder
@@ -13043,15 +18709,19 @@ export namespace Prisma {
     contributorId?: SortOrder
     datasetId?: SortOrder
     labelId?: SortOrder
+    payoutRequestId?: SortOrder
   }
 
   export type PayoutAvgOrderByAggregateInput = {
     amountSOL?: SortOrder
+    amountLamports?: SortOrder
   }
 
   export type PayoutMaxOrderByAggregateInput = {
     id?: SortOrder
     amountSOL?: SortOrder
+    amountLamports?: SortOrder
+    kind?: SortOrder
     status?: SortOrder
     txHash?: SortOrder
     createdAt?: SortOrder
@@ -13060,11 +18730,14 @@ export namespace Prisma {
     contributorId?: SortOrder
     datasetId?: SortOrder
     labelId?: SortOrder
+    payoutRequestId?: SortOrder
   }
 
   export type PayoutMinOrderByAggregateInput = {
     id?: SortOrder
     amountSOL?: SortOrder
+    amountLamports?: SortOrder
+    kind?: SortOrder
     status?: SortOrder
     txHash?: SortOrder
     createdAt?: SortOrder
@@ -13073,15 +18746,212 @@ export namespace Prisma {
     contributorId?: SortOrder
     datasetId?: SortOrder
     labelId?: SortOrder
+    payoutRequestId?: SortOrder
   }
 
   export type PayoutSumOrderByAggregateInput = {
     amountSOL?: SortOrder
+    amountLamports?: SortOrder
+  }
+
+  export type LabelScalarRelationFilter = {
+    is?: LabelWhereInput
+    isNot?: LabelWhereInput
+  }
+
+  export type ValidationPayoutNullableScalarRelationFilter = {
+    is?: ValidationPayoutWhereInput | null
+    isNot?: ValidationPayoutWhereInput | null
+  }
+
+  export type ValidationReviewCountOrderByAggregateInput = {
+    id?: SortOrder
+    labelId?: SortOrder
+    reviewerId?: SortOrder
+    datasetId?: SortOrder
+    decision?: SortOrder
+    reviewedAt?: SortOrder
+    rewardEligible?: SortOrder
+    rewardFinalizedAt?: SortOrder
+  }
+
+  export type ValidationReviewMaxOrderByAggregateInput = {
+    id?: SortOrder
+    labelId?: SortOrder
+    reviewerId?: SortOrder
+    datasetId?: SortOrder
+    decision?: SortOrder
+    reviewedAt?: SortOrder
+    rewardEligible?: SortOrder
+    rewardFinalizedAt?: SortOrder
+  }
+
+  export type ValidationReviewMinOrderByAggregateInput = {
+    id?: SortOrder
+    labelId?: SortOrder
+    reviewerId?: SortOrder
+    datasetId?: SortOrder
+    decision?: SortOrder
+    reviewedAt?: SortOrder
+    rewardEligible?: SortOrder
+    rewardFinalizedAt?: SortOrder
+  }
+
+  export type BigIntFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntFilter<$PrismaModel> | bigint | number
+  }
+
+  export type ValidationReviewScalarRelationFilter = {
+    is?: ValidationReviewWhereInput
+    isNot?: ValidationReviewWhereInput
+  }
+
+  export type ValidationPayoutCountOrderByAggregateInput = {
+    id?: SortOrder
+    amountSOL?: SortOrder
+    amountLamports?: SortOrder
+    status?: SortOrder
+    txHash?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    processedAt?: SortOrder
+    validatorId?: SortOrder
+    datasetId?: SortOrder
+    reviewId?: SortOrder
+    payoutRequestId?: SortOrder
+  }
+
+  export type ValidationPayoutAvgOrderByAggregateInput = {
+    amountSOL?: SortOrder
+    amountLamports?: SortOrder
+  }
+
+  export type ValidationPayoutMaxOrderByAggregateInput = {
+    id?: SortOrder
+    amountSOL?: SortOrder
+    amountLamports?: SortOrder
+    status?: SortOrder
+    txHash?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    processedAt?: SortOrder
+    validatorId?: SortOrder
+    datasetId?: SortOrder
+    reviewId?: SortOrder
+    payoutRequestId?: SortOrder
+  }
+
+  export type ValidationPayoutMinOrderByAggregateInput = {
+    id?: SortOrder
+    amountSOL?: SortOrder
+    amountLamports?: SortOrder
+    status?: SortOrder
+    txHash?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    processedAt?: SortOrder
+    validatorId?: SortOrder
+    datasetId?: SortOrder
+    reviewId?: SortOrder
+    payoutRequestId?: SortOrder
+  }
+
+  export type ValidationPayoutSumOrderByAggregateInput = {
+    amountSOL?: SortOrder
+    amountLamports?: SortOrder
+  }
+
+  export type BigIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntWithAggregatesFilter<$PrismaModel> | bigint | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedBigIntFilter<$PrismaModel>
+    _min?: NestedBigIntFilter<$PrismaModel>
+    _max?: NestedBigIntFilter<$PrismaModel>
+  }
+
+  export type TransactionScalarRelationFilter = {
+    is?: TransactionWhereInput
+    isNot?: TransactionWhereInput
+  }
+
+  export type PayoutRequestCountOrderByAggregateInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    recipientId?: SortOrder
+    createdById?: SortOrder
+    walletAddress?: SortOrder
+    amountLamports?: SortOrder
+    payoutKind?: SortOrder
+    reference?: SortOrder
+    network?: SortOrder
+    idempotencyKey?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    expiresAt?: SortOrder
+    settledAt?: SortOrder
+  }
+
+  export type PayoutRequestAvgOrderByAggregateInput = {
+    amountLamports?: SortOrder
+  }
+
+  export type PayoutRequestMaxOrderByAggregateInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    recipientId?: SortOrder
+    createdById?: SortOrder
+    walletAddress?: SortOrder
+    amountLamports?: SortOrder
+    payoutKind?: SortOrder
+    reference?: SortOrder
+    network?: SortOrder
+    idempotencyKey?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    expiresAt?: SortOrder
+    settledAt?: SortOrder
+  }
+
+  export type PayoutRequestMinOrderByAggregateInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    recipientId?: SortOrder
+    createdById?: SortOrder
+    walletAddress?: SortOrder
+    amountLamports?: SortOrder
+    payoutKind?: SortOrder
+    reference?: SortOrder
+    network?: SortOrder
+    idempotencyKey?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    expiresAt?: SortOrder
+    settledAt?: SortOrder
+  }
+
+  export type PayoutRequestSumOrderByAggregateInput = {
+    amountLamports?: SortOrder
   }
 
   export type TransactionCountOrderByAggregateInput = {
     id?: SortOrder
     amount?: SortOrder
+    amountLamports?: SortOrder
     status?: SortOrder
     transactionHash?: SortOrder
     toAddress?: SortOrder
@@ -13096,11 +18966,13 @@ export namespace Prisma {
 
   export type TransactionAvgOrderByAggregateInput = {
     amount?: SortOrder
+    amountLamports?: SortOrder
   }
 
   export type TransactionMaxOrderByAggregateInput = {
     id?: SortOrder
     amount?: SortOrder
+    amountLamports?: SortOrder
     status?: SortOrder
     transactionHash?: SortOrder
     toAddress?: SortOrder
@@ -13115,6 +18987,7 @@ export namespace Prisma {
   export type TransactionMinOrderByAggregateInput = {
     id?: SortOrder
     amount?: SortOrder
+    amountLamports?: SortOrder
     status?: SortOrder
     transactionHash?: SortOrder
     toAddress?: SortOrder
@@ -13128,6 +19001,7 @@ export namespace Prisma {
 
   export type TransactionSumOrderByAggregateInput = {
     amount?: SortOrder
+    amountLamports?: SortOrder
   }
 
   export type TaskCreateNestedManyWithoutAssignedToInput = {
@@ -13144,6 +19018,13 @@ export namespace Prisma {
     connect?: DatasetWhereUniqueInput | DatasetWhereUniqueInput[]
   }
 
+  export type DatasetCreateNestedManyWithoutBudgetAuthorizedByInput = {
+    create?: XOR<DatasetCreateWithoutBudgetAuthorizedByInput, DatasetUncheckedCreateWithoutBudgetAuthorizedByInput> | DatasetCreateWithoutBudgetAuthorizedByInput[] | DatasetUncheckedCreateWithoutBudgetAuthorizedByInput[]
+    connectOrCreate?: DatasetCreateOrConnectWithoutBudgetAuthorizedByInput | DatasetCreateOrConnectWithoutBudgetAuthorizedByInput[]
+    createMany?: DatasetCreateManyBudgetAuthorizedByInputEnvelope
+    connect?: DatasetWhereUniqueInput | DatasetWhereUniqueInput[]
+  }
+
   export type LabelCreateNestedManyWithoutContributorInput = {
     create?: XOR<LabelCreateWithoutContributorInput, LabelUncheckedCreateWithoutContributorInput> | LabelCreateWithoutContributorInput[] | LabelUncheckedCreateWithoutContributorInput[]
     connectOrCreate?: LabelCreateOrConnectWithoutContributorInput | LabelCreateOrConnectWithoutContributorInput[]
@@ -13156,6 +19037,34 @@ export namespace Prisma {
     connectOrCreate?: PayoutCreateOrConnectWithoutContributorInput | PayoutCreateOrConnectWithoutContributorInput[]
     createMany?: PayoutCreateManyContributorInputEnvelope
     connect?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
+  }
+
+  export type ValidationReviewCreateNestedManyWithoutReviewerInput = {
+    create?: XOR<ValidationReviewCreateWithoutReviewerInput, ValidationReviewUncheckedCreateWithoutReviewerInput> | ValidationReviewCreateWithoutReviewerInput[] | ValidationReviewUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutReviewerInput | ValidationReviewCreateOrConnectWithoutReviewerInput[]
+    createMany?: ValidationReviewCreateManyReviewerInputEnvelope
+    connect?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+  }
+
+  export type ValidationPayoutCreateNestedManyWithoutValidatorInput = {
+    create?: XOR<ValidationPayoutCreateWithoutValidatorInput, ValidationPayoutUncheckedCreateWithoutValidatorInput> | ValidationPayoutCreateWithoutValidatorInput[] | ValidationPayoutUncheckedCreateWithoutValidatorInput[]
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutValidatorInput | ValidationPayoutCreateOrConnectWithoutValidatorInput[]
+    createMany?: ValidationPayoutCreateManyValidatorInputEnvelope
+    connect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+  }
+
+  export type PayoutRequestCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<PayoutRequestCreateWithoutCreatedByInput, PayoutRequestUncheckedCreateWithoutCreatedByInput> | PayoutRequestCreateWithoutCreatedByInput[] | PayoutRequestUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutCreatedByInput | PayoutRequestCreateOrConnectWithoutCreatedByInput[]
+    createMany?: PayoutRequestCreateManyCreatedByInputEnvelope
+    connect?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+  }
+
+  export type PayoutRequestCreateNestedManyWithoutRecipientInput = {
+    create?: XOR<PayoutRequestCreateWithoutRecipientInput, PayoutRequestUncheckedCreateWithoutRecipientInput> | PayoutRequestCreateWithoutRecipientInput[] | PayoutRequestUncheckedCreateWithoutRecipientInput[]
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutRecipientInput | PayoutRequestCreateOrConnectWithoutRecipientInput[]
+    createMany?: PayoutRequestCreateManyRecipientInputEnvelope
+    connect?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
   }
 
   export type TransactionCreateNestedManyWithoutUserInput = {
@@ -13179,6 +19088,13 @@ export namespace Prisma {
     connect?: DatasetWhereUniqueInput | DatasetWhereUniqueInput[]
   }
 
+  export type DatasetUncheckedCreateNestedManyWithoutBudgetAuthorizedByInput = {
+    create?: XOR<DatasetCreateWithoutBudgetAuthorizedByInput, DatasetUncheckedCreateWithoutBudgetAuthorizedByInput> | DatasetCreateWithoutBudgetAuthorizedByInput[] | DatasetUncheckedCreateWithoutBudgetAuthorizedByInput[]
+    connectOrCreate?: DatasetCreateOrConnectWithoutBudgetAuthorizedByInput | DatasetCreateOrConnectWithoutBudgetAuthorizedByInput[]
+    createMany?: DatasetCreateManyBudgetAuthorizedByInputEnvelope
+    connect?: DatasetWhereUniqueInput | DatasetWhereUniqueInput[]
+  }
+
   export type LabelUncheckedCreateNestedManyWithoutContributorInput = {
     create?: XOR<LabelCreateWithoutContributorInput, LabelUncheckedCreateWithoutContributorInput> | LabelCreateWithoutContributorInput[] | LabelUncheckedCreateWithoutContributorInput[]
     connectOrCreate?: LabelCreateOrConnectWithoutContributorInput | LabelCreateOrConnectWithoutContributorInput[]
@@ -13191,6 +19107,34 @@ export namespace Prisma {
     connectOrCreate?: PayoutCreateOrConnectWithoutContributorInput | PayoutCreateOrConnectWithoutContributorInput[]
     createMany?: PayoutCreateManyContributorInputEnvelope
     connect?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
+  }
+
+  export type ValidationReviewUncheckedCreateNestedManyWithoutReviewerInput = {
+    create?: XOR<ValidationReviewCreateWithoutReviewerInput, ValidationReviewUncheckedCreateWithoutReviewerInput> | ValidationReviewCreateWithoutReviewerInput[] | ValidationReviewUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutReviewerInput | ValidationReviewCreateOrConnectWithoutReviewerInput[]
+    createMany?: ValidationReviewCreateManyReviewerInputEnvelope
+    connect?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+  }
+
+  export type ValidationPayoutUncheckedCreateNestedManyWithoutValidatorInput = {
+    create?: XOR<ValidationPayoutCreateWithoutValidatorInput, ValidationPayoutUncheckedCreateWithoutValidatorInput> | ValidationPayoutCreateWithoutValidatorInput[] | ValidationPayoutUncheckedCreateWithoutValidatorInput[]
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutValidatorInput | ValidationPayoutCreateOrConnectWithoutValidatorInput[]
+    createMany?: ValidationPayoutCreateManyValidatorInputEnvelope
+    connect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+  }
+
+  export type PayoutRequestUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<PayoutRequestCreateWithoutCreatedByInput, PayoutRequestUncheckedCreateWithoutCreatedByInput> | PayoutRequestCreateWithoutCreatedByInput[] | PayoutRequestUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutCreatedByInput | PayoutRequestCreateOrConnectWithoutCreatedByInput[]
+    createMany?: PayoutRequestCreateManyCreatedByInputEnvelope
+    connect?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+  }
+
+  export type PayoutRequestUncheckedCreateNestedManyWithoutRecipientInput = {
+    create?: XOR<PayoutRequestCreateWithoutRecipientInput, PayoutRequestUncheckedCreateWithoutRecipientInput> | PayoutRequestCreateWithoutRecipientInput[] | PayoutRequestUncheckedCreateWithoutRecipientInput[]
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutRecipientInput | PayoutRequestCreateOrConnectWithoutRecipientInput[]
+    createMany?: PayoutRequestCreateManyRecipientInputEnvelope
+    connect?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
   }
 
   export type TransactionUncheckedCreateNestedManyWithoutUserInput = {
@@ -13260,6 +19204,20 @@ export namespace Prisma {
     deleteMany?: DatasetScalarWhereInput | DatasetScalarWhereInput[]
   }
 
+  export type DatasetUpdateManyWithoutBudgetAuthorizedByNestedInput = {
+    create?: XOR<DatasetCreateWithoutBudgetAuthorizedByInput, DatasetUncheckedCreateWithoutBudgetAuthorizedByInput> | DatasetCreateWithoutBudgetAuthorizedByInput[] | DatasetUncheckedCreateWithoutBudgetAuthorizedByInput[]
+    connectOrCreate?: DatasetCreateOrConnectWithoutBudgetAuthorizedByInput | DatasetCreateOrConnectWithoutBudgetAuthorizedByInput[]
+    upsert?: DatasetUpsertWithWhereUniqueWithoutBudgetAuthorizedByInput | DatasetUpsertWithWhereUniqueWithoutBudgetAuthorizedByInput[]
+    createMany?: DatasetCreateManyBudgetAuthorizedByInputEnvelope
+    set?: DatasetWhereUniqueInput | DatasetWhereUniqueInput[]
+    disconnect?: DatasetWhereUniqueInput | DatasetWhereUniqueInput[]
+    delete?: DatasetWhereUniqueInput | DatasetWhereUniqueInput[]
+    connect?: DatasetWhereUniqueInput | DatasetWhereUniqueInput[]
+    update?: DatasetUpdateWithWhereUniqueWithoutBudgetAuthorizedByInput | DatasetUpdateWithWhereUniqueWithoutBudgetAuthorizedByInput[]
+    updateMany?: DatasetUpdateManyWithWhereWithoutBudgetAuthorizedByInput | DatasetUpdateManyWithWhereWithoutBudgetAuthorizedByInput[]
+    deleteMany?: DatasetScalarWhereInput | DatasetScalarWhereInput[]
+  }
+
   export type LabelUpdateManyWithoutContributorNestedInput = {
     create?: XOR<LabelCreateWithoutContributorInput, LabelUncheckedCreateWithoutContributorInput> | LabelCreateWithoutContributorInput[] | LabelUncheckedCreateWithoutContributorInput[]
     connectOrCreate?: LabelCreateOrConnectWithoutContributorInput | LabelCreateOrConnectWithoutContributorInput[]
@@ -13286,6 +19244,62 @@ export namespace Prisma {
     update?: PayoutUpdateWithWhereUniqueWithoutContributorInput | PayoutUpdateWithWhereUniqueWithoutContributorInput[]
     updateMany?: PayoutUpdateManyWithWhereWithoutContributorInput | PayoutUpdateManyWithWhereWithoutContributorInput[]
     deleteMany?: PayoutScalarWhereInput | PayoutScalarWhereInput[]
+  }
+
+  export type ValidationReviewUpdateManyWithoutReviewerNestedInput = {
+    create?: XOR<ValidationReviewCreateWithoutReviewerInput, ValidationReviewUncheckedCreateWithoutReviewerInput> | ValidationReviewCreateWithoutReviewerInput[] | ValidationReviewUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutReviewerInput | ValidationReviewCreateOrConnectWithoutReviewerInput[]
+    upsert?: ValidationReviewUpsertWithWhereUniqueWithoutReviewerInput | ValidationReviewUpsertWithWhereUniqueWithoutReviewerInput[]
+    createMany?: ValidationReviewCreateManyReviewerInputEnvelope
+    set?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    disconnect?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    delete?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    connect?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    update?: ValidationReviewUpdateWithWhereUniqueWithoutReviewerInput | ValidationReviewUpdateWithWhereUniqueWithoutReviewerInput[]
+    updateMany?: ValidationReviewUpdateManyWithWhereWithoutReviewerInput | ValidationReviewUpdateManyWithWhereWithoutReviewerInput[]
+    deleteMany?: ValidationReviewScalarWhereInput | ValidationReviewScalarWhereInput[]
+  }
+
+  export type ValidationPayoutUpdateManyWithoutValidatorNestedInput = {
+    create?: XOR<ValidationPayoutCreateWithoutValidatorInput, ValidationPayoutUncheckedCreateWithoutValidatorInput> | ValidationPayoutCreateWithoutValidatorInput[] | ValidationPayoutUncheckedCreateWithoutValidatorInput[]
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutValidatorInput | ValidationPayoutCreateOrConnectWithoutValidatorInput[]
+    upsert?: ValidationPayoutUpsertWithWhereUniqueWithoutValidatorInput | ValidationPayoutUpsertWithWhereUniqueWithoutValidatorInput[]
+    createMany?: ValidationPayoutCreateManyValidatorInputEnvelope
+    set?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    disconnect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    delete?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    connect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    update?: ValidationPayoutUpdateWithWhereUniqueWithoutValidatorInput | ValidationPayoutUpdateWithWhereUniqueWithoutValidatorInput[]
+    updateMany?: ValidationPayoutUpdateManyWithWhereWithoutValidatorInput | ValidationPayoutUpdateManyWithWhereWithoutValidatorInput[]
+    deleteMany?: ValidationPayoutScalarWhereInput | ValidationPayoutScalarWhereInput[]
+  }
+
+  export type PayoutRequestUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<PayoutRequestCreateWithoutCreatedByInput, PayoutRequestUncheckedCreateWithoutCreatedByInput> | PayoutRequestCreateWithoutCreatedByInput[] | PayoutRequestUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutCreatedByInput | PayoutRequestCreateOrConnectWithoutCreatedByInput[]
+    upsert?: PayoutRequestUpsertWithWhereUniqueWithoutCreatedByInput | PayoutRequestUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: PayoutRequestCreateManyCreatedByInputEnvelope
+    set?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    disconnect?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    delete?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    connect?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    update?: PayoutRequestUpdateWithWhereUniqueWithoutCreatedByInput | PayoutRequestUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: PayoutRequestUpdateManyWithWhereWithoutCreatedByInput | PayoutRequestUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: PayoutRequestScalarWhereInput | PayoutRequestScalarWhereInput[]
+  }
+
+  export type PayoutRequestUpdateManyWithoutRecipientNestedInput = {
+    create?: XOR<PayoutRequestCreateWithoutRecipientInput, PayoutRequestUncheckedCreateWithoutRecipientInput> | PayoutRequestCreateWithoutRecipientInput[] | PayoutRequestUncheckedCreateWithoutRecipientInput[]
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutRecipientInput | PayoutRequestCreateOrConnectWithoutRecipientInput[]
+    upsert?: PayoutRequestUpsertWithWhereUniqueWithoutRecipientInput | PayoutRequestUpsertWithWhereUniqueWithoutRecipientInput[]
+    createMany?: PayoutRequestCreateManyRecipientInputEnvelope
+    set?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    disconnect?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    delete?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    connect?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    update?: PayoutRequestUpdateWithWhereUniqueWithoutRecipientInput | PayoutRequestUpdateWithWhereUniqueWithoutRecipientInput[]
+    updateMany?: PayoutRequestUpdateManyWithWhereWithoutRecipientInput | PayoutRequestUpdateManyWithWhereWithoutRecipientInput[]
+    deleteMany?: PayoutRequestScalarWhereInput | PayoutRequestScalarWhereInput[]
   }
 
   export type TransactionUpdateManyWithoutUserNestedInput = {
@@ -13330,6 +19344,20 @@ export namespace Prisma {
     deleteMany?: DatasetScalarWhereInput | DatasetScalarWhereInput[]
   }
 
+  export type DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByNestedInput = {
+    create?: XOR<DatasetCreateWithoutBudgetAuthorizedByInput, DatasetUncheckedCreateWithoutBudgetAuthorizedByInput> | DatasetCreateWithoutBudgetAuthorizedByInput[] | DatasetUncheckedCreateWithoutBudgetAuthorizedByInput[]
+    connectOrCreate?: DatasetCreateOrConnectWithoutBudgetAuthorizedByInput | DatasetCreateOrConnectWithoutBudgetAuthorizedByInput[]
+    upsert?: DatasetUpsertWithWhereUniqueWithoutBudgetAuthorizedByInput | DatasetUpsertWithWhereUniqueWithoutBudgetAuthorizedByInput[]
+    createMany?: DatasetCreateManyBudgetAuthorizedByInputEnvelope
+    set?: DatasetWhereUniqueInput | DatasetWhereUniqueInput[]
+    disconnect?: DatasetWhereUniqueInput | DatasetWhereUniqueInput[]
+    delete?: DatasetWhereUniqueInput | DatasetWhereUniqueInput[]
+    connect?: DatasetWhereUniqueInput | DatasetWhereUniqueInput[]
+    update?: DatasetUpdateWithWhereUniqueWithoutBudgetAuthorizedByInput | DatasetUpdateWithWhereUniqueWithoutBudgetAuthorizedByInput[]
+    updateMany?: DatasetUpdateManyWithWhereWithoutBudgetAuthorizedByInput | DatasetUpdateManyWithWhereWithoutBudgetAuthorizedByInput[]
+    deleteMany?: DatasetScalarWhereInput | DatasetScalarWhereInput[]
+  }
+
   export type LabelUncheckedUpdateManyWithoutContributorNestedInput = {
     create?: XOR<LabelCreateWithoutContributorInput, LabelUncheckedCreateWithoutContributorInput> | LabelCreateWithoutContributorInput[] | LabelUncheckedCreateWithoutContributorInput[]
     connectOrCreate?: LabelCreateOrConnectWithoutContributorInput | LabelCreateOrConnectWithoutContributorInput[]
@@ -13358,6 +19386,62 @@ export namespace Prisma {
     deleteMany?: PayoutScalarWhereInput | PayoutScalarWhereInput[]
   }
 
+  export type ValidationReviewUncheckedUpdateManyWithoutReviewerNestedInput = {
+    create?: XOR<ValidationReviewCreateWithoutReviewerInput, ValidationReviewUncheckedCreateWithoutReviewerInput> | ValidationReviewCreateWithoutReviewerInput[] | ValidationReviewUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutReviewerInput | ValidationReviewCreateOrConnectWithoutReviewerInput[]
+    upsert?: ValidationReviewUpsertWithWhereUniqueWithoutReviewerInput | ValidationReviewUpsertWithWhereUniqueWithoutReviewerInput[]
+    createMany?: ValidationReviewCreateManyReviewerInputEnvelope
+    set?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    disconnect?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    delete?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    connect?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    update?: ValidationReviewUpdateWithWhereUniqueWithoutReviewerInput | ValidationReviewUpdateWithWhereUniqueWithoutReviewerInput[]
+    updateMany?: ValidationReviewUpdateManyWithWhereWithoutReviewerInput | ValidationReviewUpdateManyWithWhereWithoutReviewerInput[]
+    deleteMany?: ValidationReviewScalarWhereInput | ValidationReviewScalarWhereInput[]
+  }
+
+  export type ValidationPayoutUncheckedUpdateManyWithoutValidatorNestedInput = {
+    create?: XOR<ValidationPayoutCreateWithoutValidatorInput, ValidationPayoutUncheckedCreateWithoutValidatorInput> | ValidationPayoutCreateWithoutValidatorInput[] | ValidationPayoutUncheckedCreateWithoutValidatorInput[]
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutValidatorInput | ValidationPayoutCreateOrConnectWithoutValidatorInput[]
+    upsert?: ValidationPayoutUpsertWithWhereUniqueWithoutValidatorInput | ValidationPayoutUpsertWithWhereUniqueWithoutValidatorInput[]
+    createMany?: ValidationPayoutCreateManyValidatorInputEnvelope
+    set?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    disconnect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    delete?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    connect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    update?: ValidationPayoutUpdateWithWhereUniqueWithoutValidatorInput | ValidationPayoutUpdateWithWhereUniqueWithoutValidatorInput[]
+    updateMany?: ValidationPayoutUpdateManyWithWhereWithoutValidatorInput | ValidationPayoutUpdateManyWithWhereWithoutValidatorInput[]
+    deleteMany?: ValidationPayoutScalarWhereInput | ValidationPayoutScalarWhereInput[]
+  }
+
+  export type PayoutRequestUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<PayoutRequestCreateWithoutCreatedByInput, PayoutRequestUncheckedCreateWithoutCreatedByInput> | PayoutRequestCreateWithoutCreatedByInput[] | PayoutRequestUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutCreatedByInput | PayoutRequestCreateOrConnectWithoutCreatedByInput[]
+    upsert?: PayoutRequestUpsertWithWhereUniqueWithoutCreatedByInput | PayoutRequestUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: PayoutRequestCreateManyCreatedByInputEnvelope
+    set?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    disconnect?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    delete?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    connect?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    update?: PayoutRequestUpdateWithWhereUniqueWithoutCreatedByInput | PayoutRequestUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: PayoutRequestUpdateManyWithWhereWithoutCreatedByInput | PayoutRequestUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: PayoutRequestScalarWhereInput | PayoutRequestScalarWhereInput[]
+  }
+
+  export type PayoutRequestUncheckedUpdateManyWithoutRecipientNestedInput = {
+    create?: XOR<PayoutRequestCreateWithoutRecipientInput, PayoutRequestUncheckedCreateWithoutRecipientInput> | PayoutRequestCreateWithoutRecipientInput[] | PayoutRequestUncheckedCreateWithoutRecipientInput[]
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutRecipientInput | PayoutRequestCreateOrConnectWithoutRecipientInput[]
+    upsert?: PayoutRequestUpsertWithWhereUniqueWithoutRecipientInput | PayoutRequestUpsertWithWhereUniqueWithoutRecipientInput[]
+    createMany?: PayoutRequestCreateManyRecipientInputEnvelope
+    set?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    disconnect?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    delete?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    connect?: PayoutRequestWhereUniqueInput | PayoutRequestWhereUniqueInput[]
+    update?: PayoutRequestUpdateWithWhereUniqueWithoutRecipientInput | PayoutRequestUpdateWithWhereUniqueWithoutRecipientInput[]
+    updateMany?: PayoutRequestUpdateManyWithWhereWithoutRecipientInput | PayoutRequestUpdateManyWithWhereWithoutRecipientInput[]
+    deleteMany?: PayoutRequestScalarWhereInput | PayoutRequestScalarWhereInput[]
+  }
+
   export type TransactionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<TransactionCreateWithoutUserInput, TransactionUncheckedCreateWithoutUserInput> | TransactionCreateWithoutUserInput[] | TransactionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: TransactionCreateOrConnectWithoutUserInput | TransactionCreateOrConnectWithoutUserInput[]
@@ -13375,6 +19459,12 @@ export namespace Prisma {
   export type UserCreateNestedOneWithoutDatasetsInput = {
     create?: XOR<UserCreateWithoutDatasetsInput, UserUncheckedCreateWithoutDatasetsInput>
     connectOrCreate?: UserCreateOrConnectWithoutDatasetsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutApprovedDatasetsInput = {
+    create?: XOR<UserCreateWithoutApprovedDatasetsInput, UserUncheckedCreateWithoutApprovedDatasetsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutApprovedDatasetsInput
     connect?: UserWhereUniqueInput
   }
 
@@ -13399,6 +19489,20 @@ export namespace Prisma {
     connect?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
   }
 
+  export type ValidationReviewCreateNestedManyWithoutDatasetInput = {
+    create?: XOR<ValidationReviewCreateWithoutDatasetInput, ValidationReviewUncheckedCreateWithoutDatasetInput> | ValidationReviewCreateWithoutDatasetInput[] | ValidationReviewUncheckedCreateWithoutDatasetInput[]
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutDatasetInput | ValidationReviewCreateOrConnectWithoutDatasetInput[]
+    createMany?: ValidationReviewCreateManyDatasetInputEnvelope
+    connect?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+  }
+
+  export type ValidationPayoutCreateNestedManyWithoutDatasetInput = {
+    create?: XOR<ValidationPayoutCreateWithoutDatasetInput, ValidationPayoutUncheckedCreateWithoutDatasetInput> | ValidationPayoutCreateWithoutDatasetInput[] | ValidationPayoutUncheckedCreateWithoutDatasetInput[]
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutDatasetInput | ValidationPayoutCreateOrConnectWithoutDatasetInput[]
+    createMany?: ValidationPayoutCreateManyDatasetInputEnvelope
+    connect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+  }
+
   export type TaskUncheckedCreateNestedManyWithoutDatasetInput = {
     create?: XOR<TaskCreateWithoutDatasetInput, TaskUncheckedCreateWithoutDatasetInput> | TaskCreateWithoutDatasetInput[] | TaskUncheckedCreateWithoutDatasetInput[]
     connectOrCreate?: TaskCreateOrConnectWithoutDatasetInput | TaskCreateOrConnectWithoutDatasetInput[]
@@ -13420,6 +19524,28 @@ export namespace Prisma {
     connect?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
   }
 
+  export type ValidationReviewUncheckedCreateNestedManyWithoutDatasetInput = {
+    create?: XOR<ValidationReviewCreateWithoutDatasetInput, ValidationReviewUncheckedCreateWithoutDatasetInput> | ValidationReviewCreateWithoutDatasetInput[] | ValidationReviewUncheckedCreateWithoutDatasetInput[]
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutDatasetInput | ValidationReviewCreateOrConnectWithoutDatasetInput[]
+    createMany?: ValidationReviewCreateManyDatasetInputEnvelope
+    connect?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+  }
+
+  export type ValidationPayoutUncheckedCreateNestedManyWithoutDatasetInput = {
+    create?: XOR<ValidationPayoutCreateWithoutDatasetInput, ValidationPayoutUncheckedCreateWithoutDatasetInput> | ValidationPayoutCreateWithoutDatasetInput[] | ValidationPayoutUncheckedCreateWithoutDatasetInput[]
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutDatasetInput | ValidationPayoutCreateOrConnectWithoutDatasetInput[]
+    createMany?: ValidationPayoutCreateManyDatasetInputEnvelope
+    connect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+  }
+
+  export type NullableBigIntFieldUpdateOperationsInput = {
+    set?: bigint | number | null
+    increment?: bigint | number
+    decrement?: bigint | number
+    multiply?: bigint | number
+    divide?: bigint | number
+  }
+
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
   }
@@ -13430,6 +19556,16 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutDatasetsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutDatasetsInput, UserUpdateWithoutDatasetsInput>, UserUncheckedUpdateWithoutDatasetsInput>
+  }
+
+  export type UserUpdateOneWithoutApprovedDatasetsNestedInput = {
+    create?: XOR<UserCreateWithoutApprovedDatasetsInput, UserUncheckedCreateWithoutApprovedDatasetsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutApprovedDatasetsInput
+    upsert?: UserUpsertWithoutApprovedDatasetsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutApprovedDatasetsInput, UserUpdateWithoutApprovedDatasetsInput>, UserUncheckedUpdateWithoutApprovedDatasetsInput>
   }
 
   export type TaskUpdateManyWithoutDatasetNestedInput = {
@@ -13474,6 +19610,34 @@ export namespace Prisma {
     deleteMany?: PayoutScalarWhereInput | PayoutScalarWhereInput[]
   }
 
+  export type ValidationReviewUpdateManyWithoutDatasetNestedInput = {
+    create?: XOR<ValidationReviewCreateWithoutDatasetInput, ValidationReviewUncheckedCreateWithoutDatasetInput> | ValidationReviewCreateWithoutDatasetInput[] | ValidationReviewUncheckedCreateWithoutDatasetInput[]
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutDatasetInput | ValidationReviewCreateOrConnectWithoutDatasetInput[]
+    upsert?: ValidationReviewUpsertWithWhereUniqueWithoutDatasetInput | ValidationReviewUpsertWithWhereUniqueWithoutDatasetInput[]
+    createMany?: ValidationReviewCreateManyDatasetInputEnvelope
+    set?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    disconnect?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    delete?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    connect?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    update?: ValidationReviewUpdateWithWhereUniqueWithoutDatasetInput | ValidationReviewUpdateWithWhereUniqueWithoutDatasetInput[]
+    updateMany?: ValidationReviewUpdateManyWithWhereWithoutDatasetInput | ValidationReviewUpdateManyWithWhereWithoutDatasetInput[]
+    deleteMany?: ValidationReviewScalarWhereInput | ValidationReviewScalarWhereInput[]
+  }
+
+  export type ValidationPayoutUpdateManyWithoutDatasetNestedInput = {
+    create?: XOR<ValidationPayoutCreateWithoutDatasetInput, ValidationPayoutUncheckedCreateWithoutDatasetInput> | ValidationPayoutCreateWithoutDatasetInput[] | ValidationPayoutUncheckedCreateWithoutDatasetInput[]
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutDatasetInput | ValidationPayoutCreateOrConnectWithoutDatasetInput[]
+    upsert?: ValidationPayoutUpsertWithWhereUniqueWithoutDatasetInput | ValidationPayoutUpsertWithWhereUniqueWithoutDatasetInput[]
+    createMany?: ValidationPayoutCreateManyDatasetInputEnvelope
+    set?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    disconnect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    delete?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    connect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    update?: ValidationPayoutUpdateWithWhereUniqueWithoutDatasetInput | ValidationPayoutUpdateWithWhereUniqueWithoutDatasetInput[]
+    updateMany?: ValidationPayoutUpdateManyWithWhereWithoutDatasetInput | ValidationPayoutUpdateManyWithWhereWithoutDatasetInput[]
+    deleteMany?: ValidationPayoutScalarWhereInput | ValidationPayoutScalarWhereInput[]
+  }
+
   export type TaskUncheckedUpdateManyWithoutDatasetNestedInput = {
     create?: XOR<TaskCreateWithoutDatasetInput, TaskUncheckedCreateWithoutDatasetInput> | TaskCreateWithoutDatasetInput[] | TaskUncheckedCreateWithoutDatasetInput[]
     connectOrCreate?: TaskCreateOrConnectWithoutDatasetInput | TaskCreateOrConnectWithoutDatasetInput[]
@@ -13514,6 +19678,34 @@ export namespace Prisma {
     update?: PayoutUpdateWithWhereUniqueWithoutDatasetInput | PayoutUpdateWithWhereUniqueWithoutDatasetInput[]
     updateMany?: PayoutUpdateManyWithWhereWithoutDatasetInput | PayoutUpdateManyWithWhereWithoutDatasetInput[]
     deleteMany?: PayoutScalarWhereInput | PayoutScalarWhereInput[]
+  }
+
+  export type ValidationReviewUncheckedUpdateManyWithoutDatasetNestedInput = {
+    create?: XOR<ValidationReviewCreateWithoutDatasetInput, ValidationReviewUncheckedCreateWithoutDatasetInput> | ValidationReviewCreateWithoutDatasetInput[] | ValidationReviewUncheckedCreateWithoutDatasetInput[]
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutDatasetInput | ValidationReviewCreateOrConnectWithoutDatasetInput[]
+    upsert?: ValidationReviewUpsertWithWhereUniqueWithoutDatasetInput | ValidationReviewUpsertWithWhereUniqueWithoutDatasetInput[]
+    createMany?: ValidationReviewCreateManyDatasetInputEnvelope
+    set?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    disconnect?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    delete?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    connect?: ValidationReviewWhereUniqueInput | ValidationReviewWhereUniqueInput[]
+    update?: ValidationReviewUpdateWithWhereUniqueWithoutDatasetInput | ValidationReviewUpdateWithWhereUniqueWithoutDatasetInput[]
+    updateMany?: ValidationReviewUpdateManyWithWhereWithoutDatasetInput | ValidationReviewUpdateManyWithWhereWithoutDatasetInput[]
+    deleteMany?: ValidationReviewScalarWhereInput | ValidationReviewScalarWhereInput[]
+  }
+
+  export type ValidationPayoutUncheckedUpdateManyWithoutDatasetNestedInput = {
+    create?: XOR<ValidationPayoutCreateWithoutDatasetInput, ValidationPayoutUncheckedCreateWithoutDatasetInput> | ValidationPayoutCreateWithoutDatasetInput[] | ValidationPayoutUncheckedCreateWithoutDatasetInput[]
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutDatasetInput | ValidationPayoutCreateOrConnectWithoutDatasetInput[]
+    upsert?: ValidationPayoutUpsertWithWhereUniqueWithoutDatasetInput | ValidationPayoutUpsertWithWhereUniqueWithoutDatasetInput[]
+    createMany?: ValidationPayoutCreateManyDatasetInputEnvelope
+    set?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    disconnect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    delete?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    connect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    update?: ValidationPayoutUpdateWithWhereUniqueWithoutDatasetInput | ValidationPayoutUpdateWithWhereUniqueWithoutDatasetInput[]
+    updateMany?: ValidationPayoutUpdateManyWithWhereWithoutDatasetInput | ValidationPayoutUpdateManyWithWhereWithoutDatasetInput[]
+    deleteMany?: ValidationPayoutScalarWhereInput | ValidationPayoutScalarWhereInput[]
   }
 
   export type DatasetCreateNestedOneWithoutRecordsInput = {
@@ -13726,10 +19918,22 @@ export namespace Prisma {
     connect?: PayoutWhereUniqueInput
   }
 
+  export type ValidationReviewCreateNestedOneWithoutLabelInput = {
+    create?: XOR<ValidationReviewCreateWithoutLabelInput, ValidationReviewUncheckedCreateWithoutLabelInput>
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutLabelInput
+    connect?: ValidationReviewWhereUniqueInput
+  }
+
   export type PayoutUncheckedCreateNestedOneWithoutLabelInput = {
     create?: XOR<PayoutCreateWithoutLabelInput, PayoutUncheckedCreateWithoutLabelInput>
     connectOrCreate?: PayoutCreateOrConnectWithoutLabelInput
     connect?: PayoutWhereUniqueInput
+  }
+
+  export type ValidationReviewUncheckedCreateNestedOneWithoutLabelInput = {
+    create?: XOR<ValidationReviewCreateWithoutLabelInput, ValidationReviewUncheckedCreateWithoutLabelInput>
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutLabelInput
+    connect?: ValidationReviewWhereUniqueInput
   }
 
   export type TaskUpdateOneRequiredWithoutLabelsNestedInput = {
@@ -13768,6 +19972,16 @@ export namespace Prisma {
     update?: XOR<XOR<PayoutUpdateToOneWithWhereWithoutLabelInput, PayoutUpdateWithoutLabelInput>, PayoutUncheckedUpdateWithoutLabelInput>
   }
 
+  export type ValidationReviewUpdateOneWithoutLabelNestedInput = {
+    create?: XOR<ValidationReviewCreateWithoutLabelInput, ValidationReviewUncheckedCreateWithoutLabelInput>
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutLabelInput
+    upsert?: ValidationReviewUpsertWithoutLabelInput
+    disconnect?: ValidationReviewWhereInput | boolean
+    delete?: ValidationReviewWhereInput | boolean
+    connect?: ValidationReviewWhereUniqueInput
+    update?: XOR<XOR<ValidationReviewUpdateToOneWithWhereWithoutLabelInput, ValidationReviewUpdateWithoutLabelInput>, ValidationReviewUncheckedUpdateWithoutLabelInput>
+  }
+
   export type PayoutUncheckedUpdateOneWithoutLabelNestedInput = {
     create?: XOR<PayoutCreateWithoutLabelInput, PayoutUncheckedCreateWithoutLabelInput>
     connectOrCreate?: PayoutCreateOrConnectWithoutLabelInput
@@ -13776,6 +19990,16 @@ export namespace Prisma {
     delete?: PayoutWhereInput | boolean
     connect?: PayoutWhereUniqueInput
     update?: XOR<XOR<PayoutUpdateToOneWithWhereWithoutLabelInput, PayoutUpdateWithoutLabelInput>, PayoutUncheckedUpdateWithoutLabelInput>
+  }
+
+  export type ValidationReviewUncheckedUpdateOneWithoutLabelNestedInput = {
+    create?: XOR<ValidationReviewCreateWithoutLabelInput, ValidationReviewUncheckedCreateWithoutLabelInput>
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutLabelInput
+    upsert?: ValidationReviewUpsertWithoutLabelInput
+    disconnect?: ValidationReviewWhereInput | boolean
+    delete?: ValidationReviewWhereInput | boolean
+    connect?: ValidationReviewWhereUniqueInput
+    update?: XOR<XOR<ValidationReviewUpdateToOneWithWhereWithoutLabelInput, ValidationReviewUpdateWithoutLabelInput>, ValidationReviewUncheckedUpdateWithoutLabelInput>
   }
 
   export type UserCreateNestedOneWithoutPayoutsInput = {
@@ -13794,6 +20018,12 @@ export namespace Prisma {
     create?: XOR<LabelCreateWithoutPayoutInput, LabelUncheckedCreateWithoutPayoutInput>
     connectOrCreate?: LabelCreateOrConnectWithoutPayoutInput
     connect?: LabelWhereUniqueInput
+  }
+
+  export type PayoutRequestCreateNestedOneWithoutAnnotationPayoutsInput = {
+    create?: XOR<PayoutRequestCreateWithoutAnnotationPayoutsInput, PayoutRequestUncheckedCreateWithoutAnnotationPayoutsInput>
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutAnnotationPayoutsInput
+    connect?: PayoutRequestWhereUniqueInput
   }
 
   export type UserUpdateOneRequiredWithoutPayoutsNestedInput = {
@@ -13822,10 +20052,298 @@ export namespace Prisma {
     update?: XOR<XOR<LabelUpdateToOneWithWhereWithoutPayoutInput, LabelUpdateWithoutPayoutInput>, LabelUncheckedUpdateWithoutPayoutInput>
   }
 
+  export type PayoutRequestUpdateOneWithoutAnnotationPayoutsNestedInput = {
+    create?: XOR<PayoutRequestCreateWithoutAnnotationPayoutsInput, PayoutRequestUncheckedCreateWithoutAnnotationPayoutsInput>
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutAnnotationPayoutsInput
+    upsert?: PayoutRequestUpsertWithoutAnnotationPayoutsInput
+    disconnect?: PayoutRequestWhereInput | boolean
+    delete?: PayoutRequestWhereInput | boolean
+    connect?: PayoutRequestWhereUniqueInput
+    update?: XOR<XOR<PayoutRequestUpdateToOneWithWhereWithoutAnnotationPayoutsInput, PayoutRequestUpdateWithoutAnnotationPayoutsInput>, PayoutRequestUncheckedUpdateWithoutAnnotationPayoutsInput>
+  }
+
+  export type LabelCreateNestedOneWithoutValidationReviewInput = {
+    create?: XOR<LabelCreateWithoutValidationReviewInput, LabelUncheckedCreateWithoutValidationReviewInput>
+    connectOrCreate?: LabelCreateOrConnectWithoutValidationReviewInput
+    connect?: LabelWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutValidationReviewsInput = {
+    create?: XOR<UserCreateWithoutValidationReviewsInput, UserUncheckedCreateWithoutValidationReviewsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutValidationReviewsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type DatasetCreateNestedOneWithoutValidationReviewsInput = {
+    create?: XOR<DatasetCreateWithoutValidationReviewsInput, DatasetUncheckedCreateWithoutValidationReviewsInput>
+    connectOrCreate?: DatasetCreateOrConnectWithoutValidationReviewsInput
+    connect?: DatasetWhereUniqueInput
+  }
+
+  export type ValidationPayoutCreateNestedOneWithoutReviewInput = {
+    create?: XOR<ValidationPayoutCreateWithoutReviewInput, ValidationPayoutUncheckedCreateWithoutReviewInput>
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutReviewInput
+    connect?: ValidationPayoutWhereUniqueInput
+  }
+
+  export type ValidationPayoutUncheckedCreateNestedOneWithoutReviewInput = {
+    create?: XOR<ValidationPayoutCreateWithoutReviewInput, ValidationPayoutUncheckedCreateWithoutReviewInput>
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutReviewInput
+    connect?: ValidationPayoutWhereUniqueInput
+  }
+
+  export type LabelUpdateOneRequiredWithoutValidationReviewNestedInput = {
+    create?: XOR<LabelCreateWithoutValidationReviewInput, LabelUncheckedCreateWithoutValidationReviewInput>
+    connectOrCreate?: LabelCreateOrConnectWithoutValidationReviewInput
+    upsert?: LabelUpsertWithoutValidationReviewInput
+    connect?: LabelWhereUniqueInput
+    update?: XOR<XOR<LabelUpdateToOneWithWhereWithoutValidationReviewInput, LabelUpdateWithoutValidationReviewInput>, LabelUncheckedUpdateWithoutValidationReviewInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutValidationReviewsNestedInput = {
+    create?: XOR<UserCreateWithoutValidationReviewsInput, UserUncheckedCreateWithoutValidationReviewsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutValidationReviewsInput
+    upsert?: UserUpsertWithoutValidationReviewsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutValidationReviewsInput, UserUpdateWithoutValidationReviewsInput>, UserUncheckedUpdateWithoutValidationReviewsInput>
+  }
+
+  export type DatasetUpdateOneRequiredWithoutValidationReviewsNestedInput = {
+    create?: XOR<DatasetCreateWithoutValidationReviewsInput, DatasetUncheckedCreateWithoutValidationReviewsInput>
+    connectOrCreate?: DatasetCreateOrConnectWithoutValidationReviewsInput
+    upsert?: DatasetUpsertWithoutValidationReviewsInput
+    connect?: DatasetWhereUniqueInput
+    update?: XOR<XOR<DatasetUpdateToOneWithWhereWithoutValidationReviewsInput, DatasetUpdateWithoutValidationReviewsInput>, DatasetUncheckedUpdateWithoutValidationReviewsInput>
+  }
+
+  export type ValidationPayoutUpdateOneWithoutReviewNestedInput = {
+    create?: XOR<ValidationPayoutCreateWithoutReviewInput, ValidationPayoutUncheckedCreateWithoutReviewInput>
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutReviewInput
+    upsert?: ValidationPayoutUpsertWithoutReviewInput
+    disconnect?: ValidationPayoutWhereInput | boolean
+    delete?: ValidationPayoutWhereInput | boolean
+    connect?: ValidationPayoutWhereUniqueInput
+    update?: XOR<XOR<ValidationPayoutUpdateToOneWithWhereWithoutReviewInput, ValidationPayoutUpdateWithoutReviewInput>, ValidationPayoutUncheckedUpdateWithoutReviewInput>
+  }
+
+  export type ValidationPayoutUncheckedUpdateOneWithoutReviewNestedInput = {
+    create?: XOR<ValidationPayoutCreateWithoutReviewInput, ValidationPayoutUncheckedCreateWithoutReviewInput>
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutReviewInput
+    upsert?: ValidationPayoutUpsertWithoutReviewInput
+    disconnect?: ValidationPayoutWhereInput | boolean
+    delete?: ValidationPayoutWhereInput | boolean
+    connect?: ValidationPayoutWhereUniqueInput
+    update?: XOR<XOR<ValidationPayoutUpdateToOneWithWhereWithoutReviewInput, ValidationPayoutUpdateWithoutReviewInput>, ValidationPayoutUncheckedUpdateWithoutReviewInput>
+  }
+
+  export type UserCreateNestedOneWithoutValidationPayoutsInput = {
+    create?: XOR<UserCreateWithoutValidationPayoutsInput, UserUncheckedCreateWithoutValidationPayoutsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutValidationPayoutsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type DatasetCreateNestedOneWithoutValidationPayoutsInput = {
+    create?: XOR<DatasetCreateWithoutValidationPayoutsInput, DatasetUncheckedCreateWithoutValidationPayoutsInput>
+    connectOrCreate?: DatasetCreateOrConnectWithoutValidationPayoutsInput
+    connect?: DatasetWhereUniqueInput
+  }
+
+  export type ValidationReviewCreateNestedOneWithoutPayoutInput = {
+    create?: XOR<ValidationReviewCreateWithoutPayoutInput, ValidationReviewUncheckedCreateWithoutPayoutInput>
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutPayoutInput
+    connect?: ValidationReviewWhereUniqueInput
+  }
+
+  export type PayoutRequestCreateNestedOneWithoutValidationPayoutsInput = {
+    create?: XOR<PayoutRequestCreateWithoutValidationPayoutsInput, PayoutRequestUncheckedCreateWithoutValidationPayoutsInput>
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutValidationPayoutsInput
+    connect?: PayoutRequestWhereUniqueInput
+  }
+
+  export type BigIntFieldUpdateOperationsInput = {
+    set?: bigint | number
+    increment?: bigint | number
+    decrement?: bigint | number
+    multiply?: bigint | number
+    divide?: bigint | number
+  }
+
+  export type UserUpdateOneRequiredWithoutValidationPayoutsNestedInput = {
+    create?: XOR<UserCreateWithoutValidationPayoutsInput, UserUncheckedCreateWithoutValidationPayoutsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutValidationPayoutsInput
+    upsert?: UserUpsertWithoutValidationPayoutsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutValidationPayoutsInput, UserUpdateWithoutValidationPayoutsInput>, UserUncheckedUpdateWithoutValidationPayoutsInput>
+  }
+
+  export type DatasetUpdateOneRequiredWithoutValidationPayoutsNestedInput = {
+    create?: XOR<DatasetCreateWithoutValidationPayoutsInput, DatasetUncheckedCreateWithoutValidationPayoutsInput>
+    connectOrCreate?: DatasetCreateOrConnectWithoutValidationPayoutsInput
+    upsert?: DatasetUpsertWithoutValidationPayoutsInput
+    connect?: DatasetWhereUniqueInput
+    update?: XOR<XOR<DatasetUpdateToOneWithWhereWithoutValidationPayoutsInput, DatasetUpdateWithoutValidationPayoutsInput>, DatasetUncheckedUpdateWithoutValidationPayoutsInput>
+  }
+
+  export type ValidationReviewUpdateOneRequiredWithoutPayoutNestedInput = {
+    create?: XOR<ValidationReviewCreateWithoutPayoutInput, ValidationReviewUncheckedCreateWithoutPayoutInput>
+    connectOrCreate?: ValidationReviewCreateOrConnectWithoutPayoutInput
+    upsert?: ValidationReviewUpsertWithoutPayoutInput
+    connect?: ValidationReviewWhereUniqueInput
+    update?: XOR<XOR<ValidationReviewUpdateToOneWithWhereWithoutPayoutInput, ValidationReviewUpdateWithoutPayoutInput>, ValidationReviewUncheckedUpdateWithoutPayoutInput>
+  }
+
+  export type PayoutRequestUpdateOneWithoutValidationPayoutsNestedInput = {
+    create?: XOR<PayoutRequestCreateWithoutValidationPayoutsInput, PayoutRequestUncheckedCreateWithoutValidationPayoutsInput>
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutValidationPayoutsInput
+    upsert?: PayoutRequestUpsertWithoutValidationPayoutsInput
+    disconnect?: PayoutRequestWhereInput | boolean
+    delete?: PayoutRequestWhereInput | boolean
+    connect?: PayoutRequestWhereUniqueInput
+    update?: XOR<XOR<PayoutRequestUpdateToOneWithWhereWithoutValidationPayoutsInput, PayoutRequestUpdateWithoutValidationPayoutsInput>, PayoutRequestUncheckedUpdateWithoutValidationPayoutsInput>
+  }
+
+  export type TransactionCreateNestedOneWithoutPayoutRequestInput = {
+    create?: XOR<TransactionCreateWithoutPayoutRequestInput, TransactionUncheckedCreateWithoutPayoutRequestInput>
+    connectOrCreate?: TransactionCreateOrConnectWithoutPayoutRequestInput
+    connect?: TransactionWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutPayoutRequestsReceivedInput = {
+    create?: XOR<UserCreateWithoutPayoutRequestsReceivedInput, UserUncheckedCreateWithoutPayoutRequestsReceivedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPayoutRequestsReceivedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutPayoutRequestsCreatedInput = {
+    create?: XOR<UserCreateWithoutPayoutRequestsCreatedInput, UserUncheckedCreateWithoutPayoutRequestsCreatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPayoutRequestsCreatedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type PayoutCreateNestedManyWithoutPayoutRequestInput = {
+    create?: XOR<PayoutCreateWithoutPayoutRequestInput, PayoutUncheckedCreateWithoutPayoutRequestInput> | PayoutCreateWithoutPayoutRequestInput[] | PayoutUncheckedCreateWithoutPayoutRequestInput[]
+    connectOrCreate?: PayoutCreateOrConnectWithoutPayoutRequestInput | PayoutCreateOrConnectWithoutPayoutRequestInput[]
+    createMany?: PayoutCreateManyPayoutRequestInputEnvelope
+    connect?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
+  }
+
+  export type ValidationPayoutCreateNestedManyWithoutPayoutRequestInput = {
+    create?: XOR<ValidationPayoutCreateWithoutPayoutRequestInput, ValidationPayoutUncheckedCreateWithoutPayoutRequestInput> | ValidationPayoutCreateWithoutPayoutRequestInput[] | ValidationPayoutUncheckedCreateWithoutPayoutRequestInput[]
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutPayoutRequestInput | ValidationPayoutCreateOrConnectWithoutPayoutRequestInput[]
+    createMany?: ValidationPayoutCreateManyPayoutRequestInputEnvelope
+    connect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+  }
+
+  export type PayoutUncheckedCreateNestedManyWithoutPayoutRequestInput = {
+    create?: XOR<PayoutCreateWithoutPayoutRequestInput, PayoutUncheckedCreateWithoutPayoutRequestInput> | PayoutCreateWithoutPayoutRequestInput[] | PayoutUncheckedCreateWithoutPayoutRequestInput[]
+    connectOrCreate?: PayoutCreateOrConnectWithoutPayoutRequestInput | PayoutCreateOrConnectWithoutPayoutRequestInput[]
+    createMany?: PayoutCreateManyPayoutRequestInputEnvelope
+    connect?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
+  }
+
+  export type ValidationPayoutUncheckedCreateNestedManyWithoutPayoutRequestInput = {
+    create?: XOR<ValidationPayoutCreateWithoutPayoutRequestInput, ValidationPayoutUncheckedCreateWithoutPayoutRequestInput> | ValidationPayoutCreateWithoutPayoutRequestInput[] | ValidationPayoutUncheckedCreateWithoutPayoutRequestInput[]
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutPayoutRequestInput | ValidationPayoutCreateOrConnectWithoutPayoutRequestInput[]
+    createMany?: ValidationPayoutCreateManyPayoutRequestInputEnvelope
+    connect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+  }
+
+  export type TransactionUpdateOneRequiredWithoutPayoutRequestNestedInput = {
+    create?: XOR<TransactionCreateWithoutPayoutRequestInput, TransactionUncheckedCreateWithoutPayoutRequestInput>
+    connectOrCreate?: TransactionCreateOrConnectWithoutPayoutRequestInput
+    upsert?: TransactionUpsertWithoutPayoutRequestInput
+    connect?: TransactionWhereUniqueInput
+    update?: XOR<XOR<TransactionUpdateToOneWithWhereWithoutPayoutRequestInput, TransactionUpdateWithoutPayoutRequestInput>, TransactionUncheckedUpdateWithoutPayoutRequestInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutPayoutRequestsReceivedNestedInput = {
+    create?: XOR<UserCreateWithoutPayoutRequestsReceivedInput, UserUncheckedCreateWithoutPayoutRequestsReceivedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPayoutRequestsReceivedInput
+    upsert?: UserUpsertWithoutPayoutRequestsReceivedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPayoutRequestsReceivedInput, UserUpdateWithoutPayoutRequestsReceivedInput>, UserUncheckedUpdateWithoutPayoutRequestsReceivedInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutPayoutRequestsCreatedNestedInput = {
+    create?: XOR<UserCreateWithoutPayoutRequestsCreatedInput, UserUncheckedCreateWithoutPayoutRequestsCreatedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPayoutRequestsCreatedInput
+    upsert?: UserUpsertWithoutPayoutRequestsCreatedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPayoutRequestsCreatedInput, UserUpdateWithoutPayoutRequestsCreatedInput>, UserUncheckedUpdateWithoutPayoutRequestsCreatedInput>
+  }
+
+  export type PayoutUpdateManyWithoutPayoutRequestNestedInput = {
+    create?: XOR<PayoutCreateWithoutPayoutRequestInput, PayoutUncheckedCreateWithoutPayoutRequestInput> | PayoutCreateWithoutPayoutRequestInput[] | PayoutUncheckedCreateWithoutPayoutRequestInput[]
+    connectOrCreate?: PayoutCreateOrConnectWithoutPayoutRequestInput | PayoutCreateOrConnectWithoutPayoutRequestInput[]
+    upsert?: PayoutUpsertWithWhereUniqueWithoutPayoutRequestInput | PayoutUpsertWithWhereUniqueWithoutPayoutRequestInput[]
+    createMany?: PayoutCreateManyPayoutRequestInputEnvelope
+    set?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
+    disconnect?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
+    delete?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
+    connect?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
+    update?: PayoutUpdateWithWhereUniqueWithoutPayoutRequestInput | PayoutUpdateWithWhereUniqueWithoutPayoutRequestInput[]
+    updateMany?: PayoutUpdateManyWithWhereWithoutPayoutRequestInput | PayoutUpdateManyWithWhereWithoutPayoutRequestInput[]
+    deleteMany?: PayoutScalarWhereInput | PayoutScalarWhereInput[]
+  }
+
+  export type ValidationPayoutUpdateManyWithoutPayoutRequestNestedInput = {
+    create?: XOR<ValidationPayoutCreateWithoutPayoutRequestInput, ValidationPayoutUncheckedCreateWithoutPayoutRequestInput> | ValidationPayoutCreateWithoutPayoutRequestInput[] | ValidationPayoutUncheckedCreateWithoutPayoutRequestInput[]
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutPayoutRequestInput | ValidationPayoutCreateOrConnectWithoutPayoutRequestInput[]
+    upsert?: ValidationPayoutUpsertWithWhereUniqueWithoutPayoutRequestInput | ValidationPayoutUpsertWithWhereUniqueWithoutPayoutRequestInput[]
+    createMany?: ValidationPayoutCreateManyPayoutRequestInputEnvelope
+    set?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    disconnect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    delete?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    connect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    update?: ValidationPayoutUpdateWithWhereUniqueWithoutPayoutRequestInput | ValidationPayoutUpdateWithWhereUniqueWithoutPayoutRequestInput[]
+    updateMany?: ValidationPayoutUpdateManyWithWhereWithoutPayoutRequestInput | ValidationPayoutUpdateManyWithWhereWithoutPayoutRequestInput[]
+    deleteMany?: ValidationPayoutScalarWhereInput | ValidationPayoutScalarWhereInput[]
+  }
+
+  export type PayoutUncheckedUpdateManyWithoutPayoutRequestNestedInput = {
+    create?: XOR<PayoutCreateWithoutPayoutRequestInput, PayoutUncheckedCreateWithoutPayoutRequestInput> | PayoutCreateWithoutPayoutRequestInput[] | PayoutUncheckedCreateWithoutPayoutRequestInput[]
+    connectOrCreate?: PayoutCreateOrConnectWithoutPayoutRequestInput | PayoutCreateOrConnectWithoutPayoutRequestInput[]
+    upsert?: PayoutUpsertWithWhereUniqueWithoutPayoutRequestInput | PayoutUpsertWithWhereUniqueWithoutPayoutRequestInput[]
+    createMany?: PayoutCreateManyPayoutRequestInputEnvelope
+    set?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
+    disconnect?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
+    delete?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
+    connect?: PayoutWhereUniqueInput | PayoutWhereUniqueInput[]
+    update?: PayoutUpdateWithWhereUniqueWithoutPayoutRequestInput | PayoutUpdateWithWhereUniqueWithoutPayoutRequestInput[]
+    updateMany?: PayoutUpdateManyWithWhereWithoutPayoutRequestInput | PayoutUpdateManyWithWhereWithoutPayoutRequestInput[]
+    deleteMany?: PayoutScalarWhereInput | PayoutScalarWhereInput[]
+  }
+
+  export type ValidationPayoutUncheckedUpdateManyWithoutPayoutRequestNestedInput = {
+    create?: XOR<ValidationPayoutCreateWithoutPayoutRequestInput, ValidationPayoutUncheckedCreateWithoutPayoutRequestInput> | ValidationPayoutCreateWithoutPayoutRequestInput[] | ValidationPayoutUncheckedCreateWithoutPayoutRequestInput[]
+    connectOrCreate?: ValidationPayoutCreateOrConnectWithoutPayoutRequestInput | ValidationPayoutCreateOrConnectWithoutPayoutRequestInput[]
+    upsert?: ValidationPayoutUpsertWithWhereUniqueWithoutPayoutRequestInput | ValidationPayoutUpsertWithWhereUniqueWithoutPayoutRequestInput[]
+    createMany?: ValidationPayoutCreateManyPayoutRequestInputEnvelope
+    set?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    disconnect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    delete?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    connect?: ValidationPayoutWhereUniqueInput | ValidationPayoutWhereUniqueInput[]
+    update?: ValidationPayoutUpdateWithWhereUniqueWithoutPayoutRequestInput | ValidationPayoutUpdateWithWhereUniqueWithoutPayoutRequestInput[]
+    updateMany?: ValidationPayoutUpdateManyWithWhereWithoutPayoutRequestInput | ValidationPayoutUpdateManyWithWhereWithoutPayoutRequestInput[]
+    deleteMany?: ValidationPayoutScalarWhereInput | ValidationPayoutScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutTransactionsInput = {
     create?: XOR<UserCreateWithoutTransactionsInput, UserUncheckedCreateWithoutTransactionsInput>
     connectOrCreate?: UserCreateOrConnectWithoutTransactionsInput
     connect?: UserWhereUniqueInput
+  }
+
+  export type PayoutRequestCreateNestedOneWithoutTransactionInput = {
+    create?: XOR<PayoutRequestCreateWithoutTransactionInput, PayoutRequestUncheckedCreateWithoutTransactionInput>
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutTransactionInput
+    connect?: PayoutRequestWhereUniqueInput
+  }
+
+  export type PayoutRequestUncheckedCreateNestedOneWithoutTransactionInput = {
+    create?: XOR<PayoutRequestCreateWithoutTransactionInput, PayoutRequestUncheckedCreateWithoutTransactionInput>
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutTransactionInput
+    connect?: PayoutRequestWhereUniqueInput
   }
 
   export type UserUpdateOneRequiredWithoutTransactionsNestedInput = {
@@ -13834,6 +20352,26 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutTransactionsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutTransactionsInput, UserUpdateWithoutTransactionsInput>, UserUncheckedUpdateWithoutTransactionsInput>
+  }
+
+  export type PayoutRequestUpdateOneWithoutTransactionNestedInput = {
+    create?: XOR<PayoutRequestCreateWithoutTransactionInput, PayoutRequestUncheckedCreateWithoutTransactionInput>
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutTransactionInput
+    upsert?: PayoutRequestUpsertWithoutTransactionInput
+    disconnect?: PayoutRequestWhereInput | boolean
+    delete?: PayoutRequestWhereInput | boolean
+    connect?: PayoutRequestWhereUniqueInput
+    update?: XOR<XOR<PayoutRequestUpdateToOneWithWhereWithoutTransactionInput, PayoutRequestUpdateWithoutTransactionInput>, PayoutRequestUncheckedUpdateWithoutTransactionInput>
+  }
+
+  export type PayoutRequestUncheckedUpdateOneWithoutTransactionNestedInput = {
+    create?: XOR<PayoutRequestCreateWithoutTransactionInput, PayoutRequestUncheckedCreateWithoutTransactionInput>
+    connectOrCreate?: PayoutRequestCreateOrConnectWithoutTransactionInput
+    upsert?: PayoutRequestUpsertWithoutTransactionInput
+    disconnect?: PayoutRequestWhereInput | boolean
+    delete?: PayoutRequestWhereInput | boolean
+    connect?: PayoutRequestWhereUniqueInput
+    update?: XOR<XOR<PayoutRequestUpdateToOneWithWhereWithoutTransactionInput, PayoutRequestUpdateWithoutTransactionInput>, PayoutRequestUncheckedUpdateWithoutTransactionInput>
   }
 
   export type NestedUuidFilter<$PrismaModel = never> = {
@@ -14026,6 +20564,28 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type NestedBigIntNullableFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntNullableFilter<$PrismaModel> | bigint | number | null
+  }
+
+  export type NestedUuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -14058,6 +20618,47 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedBigIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntNullableWithAggregatesFilter<$PrismaModel> | bigint | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedBigIntNullableFilter<$PrismaModel>
+    _min?: NestedBigIntNullableFilter<$PrismaModel>
+    _max?: NestedBigIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -14097,29 +20698,31 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
-  export type NestedUuidNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  export type NestedBigIntFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntFilter<$PrismaModel> | bigint | number
   }
 
-  export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
+  export type NestedBigIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntWithAggregatesFilter<$PrismaModel> | bigint | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedBigIntFilter<$PrismaModel>
+    _min?: NestedBigIntFilter<$PrismaModel>
+    _max?: NestedBigIntFilter<$PrismaModel>
   }
 
   export type TaskCreateWithoutAssignedToInput = {
@@ -14135,6 +20738,8 @@ export namespace Prisma {
     completedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
     dataset: DatasetCreateNestedOneWithoutTasksInput
     record?: DataRecordCreateNestedOneWithoutTasksInput
     labels?: LabelCreateNestedManyWithoutTaskInput
@@ -14155,6 +20760,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     datasetId: string
     recordId?: string | null
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
     labels?: LabelUncheckedCreateNestedManyWithoutTaskInput
   }
 
@@ -14181,6 +20788,16 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: number
     rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedAt?: Date | string | null
     maxLabelsPerRecord?: number
     consensusThreshold?: number
     deadline?: Date | string | null
@@ -14189,9 +20806,12 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    budgetAuthorizedBy?: UserCreateNestedOneWithoutApprovedDatasetsInput
     tasks?: TaskCreateNestedManyWithoutDatasetInput
     records?: DataRecordCreateNestedManyWithoutDatasetInput
     payouts?: PayoutCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutDatasetInput
   }
 
   export type DatasetUncheckedCreateWithoutCreatedByInput = {
@@ -14207,6 +20827,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: number
     rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedById?: string | null
+    budgetAuthorizedAt?: Date | string | null
     maxLabelsPerRecord?: number
     consensusThreshold?: number
     deadline?: Date | string | null
@@ -14218,6 +20849,8 @@ export namespace Prisma {
     tasks?: TaskUncheckedCreateNestedManyWithoutDatasetInput
     records?: DataRecordUncheckedCreateNestedManyWithoutDatasetInput
     payouts?: PayoutUncheckedCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutDatasetInput
   }
 
   export type DatasetCreateOrConnectWithoutCreatedByInput = {
@@ -14227,6 +20860,94 @@ export namespace Prisma {
 
   export type DatasetCreateManyCreatedByInputEnvelope = {
     data: DatasetCreateManyCreatedByInput | DatasetCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DatasetCreateWithoutBudgetAuthorizedByInput = {
+    id?: string
+    name: string
+    description?: string | null
+    format: string
+    filePath: string
+    totalRecords?: number
+    labeledRecords?: number
+    labelType?: string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: number
+    rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedAt?: Date | string | null
+    maxLabelsPerRecord?: number
+    consensusThreshold?: number
+    deadline?: Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: UserCreateNestedOneWithoutDatasetsInput
+    tasks?: TaskCreateNestedManyWithoutDatasetInput
+    records?: DataRecordCreateNestedManyWithoutDatasetInput
+    payouts?: PayoutCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutDatasetInput
+  }
+
+  export type DatasetUncheckedCreateWithoutBudgetAuthorizedByInput = {
+    id?: string
+    name: string
+    description?: string | null
+    format: string
+    filePath: string
+    totalRecords?: number
+    labeledRecords?: number
+    labelType?: string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: number
+    rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedAt?: Date | string | null
+    maxLabelsPerRecord?: number
+    consensusThreshold?: number
+    deadline?: Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdById: string
+    tasks?: TaskUncheckedCreateNestedManyWithoutDatasetInput
+    records?: DataRecordUncheckedCreateNestedManyWithoutDatasetInput
+    payouts?: PayoutUncheckedCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutDatasetInput
+  }
+
+  export type DatasetCreateOrConnectWithoutBudgetAuthorizedByInput = {
+    where: DatasetWhereUniqueInput
+    create: XOR<DatasetCreateWithoutBudgetAuthorizedByInput, DatasetUncheckedCreateWithoutBudgetAuthorizedByInput>
+  }
+
+  export type DatasetCreateManyBudgetAuthorizedByInputEnvelope = {
+    data: DatasetCreateManyBudgetAuthorizedByInput | DatasetCreateManyBudgetAuthorizedByInput[]
     skipDuplicates?: boolean
   }
 
@@ -14243,6 +20964,7 @@ export namespace Prisma {
     task: TaskCreateNestedOneWithoutLabelsInput
     record?: DataRecordCreateNestedOneWithoutLabelsInput
     payout?: PayoutCreateNestedOneWithoutLabelInput
+    validationReview?: ValidationReviewCreateNestedOneWithoutLabelInput
   }
 
   export type LabelUncheckedCreateWithoutContributorInput = {
@@ -14258,6 +20980,7 @@ export namespace Prisma {
     taskId: string
     recordId?: string | null
     payout?: PayoutUncheckedCreateNestedOneWithoutLabelInput
+    validationReview?: ValidationReviewUncheckedCreateNestedOneWithoutLabelInput
   }
 
   export type LabelCreateOrConnectWithoutContributorInput = {
@@ -14273,6 +20996,8 @@ export namespace Prisma {
   export type PayoutCreateWithoutContributorInput = {
     id?: string
     amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
     status?: string
     txHash?: string | null
     createdAt?: Date | string
@@ -14280,11 +21005,14 @@ export namespace Prisma {
     processedAt?: Date | string | null
     dataset: DatasetCreateNestedOneWithoutPayoutsInput
     label?: LabelCreateNestedOneWithoutPayoutInput
+    payoutRequest?: PayoutRequestCreateNestedOneWithoutAnnotationPayoutsInput
   }
 
   export type PayoutUncheckedCreateWithoutContributorInput = {
     id?: string
     amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
     status?: string
     txHash?: string | null
     createdAt?: Date | string
@@ -14292,6 +21020,7 @@ export namespace Prisma {
     processedAt?: Date | string | null
     datasetId: string
     labelId?: string | null
+    payoutRequestId?: string | null
   }
 
   export type PayoutCreateOrConnectWithoutContributorInput = {
@@ -14304,9 +21033,172 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ValidationReviewCreateWithoutReviewerInput = {
+    id?: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+    label: LabelCreateNestedOneWithoutValidationReviewInput
+    dataset: DatasetCreateNestedOneWithoutValidationReviewsInput
+    payout?: ValidationPayoutCreateNestedOneWithoutReviewInput
+  }
+
+  export type ValidationReviewUncheckedCreateWithoutReviewerInput = {
+    id?: string
+    labelId: string
+    datasetId: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+    payout?: ValidationPayoutUncheckedCreateNestedOneWithoutReviewInput
+  }
+
+  export type ValidationReviewCreateOrConnectWithoutReviewerInput = {
+    where: ValidationReviewWhereUniqueInput
+    create: XOR<ValidationReviewCreateWithoutReviewerInput, ValidationReviewUncheckedCreateWithoutReviewerInput>
+  }
+
+  export type ValidationReviewCreateManyReviewerInputEnvelope = {
+    data: ValidationReviewCreateManyReviewerInput | ValidationReviewCreateManyReviewerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ValidationPayoutCreateWithoutValidatorInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    dataset: DatasetCreateNestedOneWithoutValidationPayoutsInput
+    review: ValidationReviewCreateNestedOneWithoutPayoutInput
+    payoutRequest?: PayoutRequestCreateNestedOneWithoutValidationPayoutsInput
+  }
+
+  export type ValidationPayoutUncheckedCreateWithoutValidatorInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    datasetId: string
+    reviewId: string
+    payoutRequestId?: string | null
+  }
+
+  export type ValidationPayoutCreateOrConnectWithoutValidatorInput = {
+    where: ValidationPayoutWhereUniqueInput
+    create: XOR<ValidationPayoutCreateWithoutValidatorInput, ValidationPayoutUncheckedCreateWithoutValidatorInput>
+  }
+
+  export type ValidationPayoutCreateManyValidatorInputEnvelope = {
+    data: ValidationPayoutCreateManyValidatorInput | ValidationPayoutCreateManyValidatorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PayoutRequestCreateWithoutCreatedByInput = {
+    id?: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+    transaction: TransactionCreateNestedOneWithoutPayoutRequestInput
+    recipient: UserCreateNestedOneWithoutPayoutRequestsReceivedInput
+    annotationPayouts?: PayoutCreateNestedManyWithoutPayoutRequestInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutPayoutRequestInput
+  }
+
+  export type PayoutRequestUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    transactionId: string
+    recipientId: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+    annotationPayouts?: PayoutUncheckedCreateNestedManyWithoutPayoutRequestInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutPayoutRequestInput
+  }
+
+  export type PayoutRequestCreateOrConnectWithoutCreatedByInput = {
+    where: PayoutRequestWhereUniqueInput
+    create: XOR<PayoutRequestCreateWithoutCreatedByInput, PayoutRequestUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type PayoutRequestCreateManyCreatedByInputEnvelope = {
+    data: PayoutRequestCreateManyCreatedByInput | PayoutRequestCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PayoutRequestCreateWithoutRecipientInput = {
+    id?: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+    transaction: TransactionCreateNestedOneWithoutPayoutRequestInput
+    createdBy: UserCreateNestedOneWithoutPayoutRequestsCreatedInput
+    annotationPayouts?: PayoutCreateNestedManyWithoutPayoutRequestInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutPayoutRequestInput
+  }
+
+  export type PayoutRequestUncheckedCreateWithoutRecipientInput = {
+    id?: string
+    transactionId: string
+    createdById: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+    annotationPayouts?: PayoutUncheckedCreateNestedManyWithoutPayoutRequestInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutPayoutRequestInput
+  }
+
+  export type PayoutRequestCreateOrConnectWithoutRecipientInput = {
+    where: PayoutRequestWhereUniqueInput
+    create: XOR<PayoutRequestCreateWithoutRecipientInput, PayoutRequestUncheckedCreateWithoutRecipientInput>
+  }
+
+  export type PayoutRequestCreateManyRecipientInputEnvelope = {
+    data: PayoutRequestCreateManyRecipientInput | PayoutRequestCreateManyRecipientInput[]
+    skipDuplicates?: boolean
+  }
+
   export type TransactionCreateWithoutUserInput = {
     id?: string
     amount: number
+    amountLamports?: bigint | number | null
     status?: string
     transactionHash?: string | null
     toAddress: string
@@ -14316,11 +21208,13 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     completedAt?: Date | string | null
+    payoutRequest?: PayoutRequestCreateNestedOneWithoutTransactionInput
   }
 
   export type TransactionUncheckedCreateWithoutUserInput = {
     id?: string
     amount: number
+    amountLamports?: bigint | number | null
     status?: string
     transactionHash?: string | null
     toAddress: string
@@ -14330,6 +21224,7 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     completedAt?: Date | string | null
+    payoutRequest?: PayoutRequestUncheckedCreateNestedOneWithoutTransactionInput
   }
 
   export type TransactionCreateOrConnectWithoutUserInput = {
@@ -14377,6 +21272,8 @@ export namespace Prisma {
     datasetId?: UuidFilter<"Task"> | string
     recordId?: UuidNullableFilter<"Task"> | string | null
     assignedToId?: UuidNullableFilter<"Task"> | string | null
+    reviewsFinalizedAt?: DateTimeNullableFilter<"Task"> | Date | string | null
+    rewardsFinalizedAt?: DateTimeNullableFilter<"Task"> | Date | string | null
   }
 
   export type DatasetUpsertWithWhereUniqueWithoutCreatedByInput = {
@@ -14411,6 +21308,17 @@ export namespace Prisma {
     labelSchema?: JsonNullableFilter<"Dataset">
     totalRewardSOL?: FloatFilter<"Dataset"> | number
     rewardPerRecord?: FloatFilter<"Dataset"> | number
+    rewardPolicyVersion?: StringFilter<"Dataset"> | string
+    contributorRewardBps?: IntFilter<"Dataset"> | number
+    totalRewardLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    contributorPoolLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    validatorPoolLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    approvalStatus?: StringFilter<"Dataset"> | string
+    budgetAuthorizedLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    budgetAuthorizedContributorLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    budgetAuthorizedValidatorLamports?: BigIntNullableFilter<"Dataset"> | bigint | number | null
+    budgetAuthorizedById?: UuidNullableFilter<"Dataset"> | string | null
+    budgetAuthorizedAt?: DateTimeNullableFilter<"Dataset"> | Date | string | null
     maxLabelsPerRecord?: IntFilter<"Dataset"> | number
     consensusThreshold?: FloatFilter<"Dataset"> | number
     deadline?: DateTimeNullableFilter<"Dataset"> | Date | string | null
@@ -14420,6 +21328,22 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Dataset"> | Date | string
     updatedAt?: DateTimeFilter<"Dataset"> | Date | string
     createdById?: UuidFilter<"Dataset"> | string
+  }
+
+  export type DatasetUpsertWithWhereUniqueWithoutBudgetAuthorizedByInput = {
+    where: DatasetWhereUniqueInput
+    update: XOR<DatasetUpdateWithoutBudgetAuthorizedByInput, DatasetUncheckedUpdateWithoutBudgetAuthorizedByInput>
+    create: XOR<DatasetCreateWithoutBudgetAuthorizedByInput, DatasetUncheckedCreateWithoutBudgetAuthorizedByInput>
+  }
+
+  export type DatasetUpdateWithWhereUniqueWithoutBudgetAuthorizedByInput = {
+    where: DatasetWhereUniqueInput
+    data: XOR<DatasetUpdateWithoutBudgetAuthorizedByInput, DatasetUncheckedUpdateWithoutBudgetAuthorizedByInput>
+  }
+
+  export type DatasetUpdateManyWithWhereWithoutBudgetAuthorizedByInput = {
+    where: DatasetScalarWhereInput
+    data: XOR<DatasetUpdateManyMutationInput, DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByInput>
   }
 
   export type LabelUpsertWithWhereUniqueWithoutContributorInput = {
@@ -14478,6 +21402,8 @@ export namespace Prisma {
     NOT?: PayoutScalarWhereInput | PayoutScalarWhereInput[]
     id?: UuidFilter<"Payout"> | string
     amountSOL?: FloatFilter<"Payout"> | number
+    amountLamports?: BigIntNullableFilter<"Payout"> | bigint | number | null
+    kind?: StringFilter<"Payout"> | string
     status?: StringFilter<"Payout"> | string
     txHash?: StringNullableFilter<"Payout"> | string | null
     createdAt?: DateTimeFilter<"Payout"> | Date | string
@@ -14486,6 +21412,123 @@ export namespace Prisma {
     contributorId?: UuidFilter<"Payout"> | string
     datasetId?: UuidFilter<"Payout"> | string
     labelId?: UuidNullableFilter<"Payout"> | string | null
+    payoutRequestId?: UuidNullableFilter<"Payout"> | string | null
+  }
+
+  export type ValidationReviewUpsertWithWhereUniqueWithoutReviewerInput = {
+    where: ValidationReviewWhereUniqueInput
+    update: XOR<ValidationReviewUpdateWithoutReviewerInput, ValidationReviewUncheckedUpdateWithoutReviewerInput>
+    create: XOR<ValidationReviewCreateWithoutReviewerInput, ValidationReviewUncheckedCreateWithoutReviewerInput>
+  }
+
+  export type ValidationReviewUpdateWithWhereUniqueWithoutReviewerInput = {
+    where: ValidationReviewWhereUniqueInput
+    data: XOR<ValidationReviewUpdateWithoutReviewerInput, ValidationReviewUncheckedUpdateWithoutReviewerInput>
+  }
+
+  export type ValidationReviewUpdateManyWithWhereWithoutReviewerInput = {
+    where: ValidationReviewScalarWhereInput
+    data: XOR<ValidationReviewUpdateManyMutationInput, ValidationReviewUncheckedUpdateManyWithoutReviewerInput>
+  }
+
+  export type ValidationReviewScalarWhereInput = {
+    AND?: ValidationReviewScalarWhereInput | ValidationReviewScalarWhereInput[]
+    OR?: ValidationReviewScalarWhereInput[]
+    NOT?: ValidationReviewScalarWhereInput | ValidationReviewScalarWhereInput[]
+    id?: UuidFilter<"ValidationReview"> | string
+    labelId?: UuidFilter<"ValidationReview"> | string
+    reviewerId?: UuidFilter<"ValidationReview"> | string
+    datasetId?: UuidFilter<"ValidationReview"> | string
+    decision?: StringFilter<"ValidationReview"> | string
+    reviewedAt?: DateTimeFilter<"ValidationReview"> | Date | string
+    rewardEligible?: BoolFilter<"ValidationReview"> | boolean
+    rewardFinalizedAt?: DateTimeNullableFilter<"ValidationReview"> | Date | string | null
+  }
+
+  export type ValidationPayoutUpsertWithWhereUniqueWithoutValidatorInput = {
+    where: ValidationPayoutWhereUniqueInput
+    update: XOR<ValidationPayoutUpdateWithoutValidatorInput, ValidationPayoutUncheckedUpdateWithoutValidatorInput>
+    create: XOR<ValidationPayoutCreateWithoutValidatorInput, ValidationPayoutUncheckedCreateWithoutValidatorInput>
+  }
+
+  export type ValidationPayoutUpdateWithWhereUniqueWithoutValidatorInput = {
+    where: ValidationPayoutWhereUniqueInput
+    data: XOR<ValidationPayoutUpdateWithoutValidatorInput, ValidationPayoutUncheckedUpdateWithoutValidatorInput>
+  }
+
+  export type ValidationPayoutUpdateManyWithWhereWithoutValidatorInput = {
+    where: ValidationPayoutScalarWhereInput
+    data: XOR<ValidationPayoutUpdateManyMutationInput, ValidationPayoutUncheckedUpdateManyWithoutValidatorInput>
+  }
+
+  export type ValidationPayoutScalarWhereInput = {
+    AND?: ValidationPayoutScalarWhereInput | ValidationPayoutScalarWhereInput[]
+    OR?: ValidationPayoutScalarWhereInput[]
+    NOT?: ValidationPayoutScalarWhereInput | ValidationPayoutScalarWhereInput[]
+    id?: UuidFilter<"ValidationPayout"> | string
+    amountSOL?: FloatFilter<"ValidationPayout"> | number
+    amountLamports?: BigIntFilter<"ValidationPayout"> | bigint | number
+    status?: StringFilter<"ValidationPayout"> | string
+    txHash?: StringNullableFilter<"ValidationPayout"> | string | null
+    createdAt?: DateTimeFilter<"ValidationPayout"> | Date | string
+    updatedAt?: DateTimeFilter<"ValidationPayout"> | Date | string
+    processedAt?: DateTimeNullableFilter<"ValidationPayout"> | Date | string | null
+    validatorId?: UuidFilter<"ValidationPayout"> | string
+    datasetId?: UuidFilter<"ValidationPayout"> | string
+    reviewId?: UuidFilter<"ValidationPayout"> | string
+    payoutRequestId?: UuidNullableFilter<"ValidationPayout"> | string | null
+  }
+
+  export type PayoutRequestUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: PayoutRequestWhereUniqueInput
+    update: XOR<PayoutRequestUpdateWithoutCreatedByInput, PayoutRequestUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<PayoutRequestCreateWithoutCreatedByInput, PayoutRequestUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type PayoutRequestUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: PayoutRequestWhereUniqueInput
+    data: XOR<PayoutRequestUpdateWithoutCreatedByInput, PayoutRequestUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type PayoutRequestUpdateManyWithWhereWithoutCreatedByInput = {
+    where: PayoutRequestScalarWhereInput
+    data: XOR<PayoutRequestUpdateManyMutationInput, PayoutRequestUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
+  export type PayoutRequestScalarWhereInput = {
+    AND?: PayoutRequestScalarWhereInput | PayoutRequestScalarWhereInput[]
+    OR?: PayoutRequestScalarWhereInput[]
+    NOT?: PayoutRequestScalarWhereInput | PayoutRequestScalarWhereInput[]
+    id?: UuidFilter<"PayoutRequest"> | string
+    transactionId?: UuidFilter<"PayoutRequest"> | string
+    recipientId?: UuidFilter<"PayoutRequest"> | string
+    createdById?: UuidFilter<"PayoutRequest"> | string
+    walletAddress?: StringFilter<"PayoutRequest"> | string
+    amountLamports?: BigIntFilter<"PayoutRequest"> | bigint | number
+    payoutKind?: StringFilter<"PayoutRequest"> | string
+    reference?: StringFilter<"PayoutRequest"> | string
+    network?: StringFilter<"PayoutRequest"> | string
+    idempotencyKey?: StringFilter<"PayoutRequest"> | string
+    status?: StringFilter<"PayoutRequest"> | string
+    createdAt?: DateTimeFilter<"PayoutRequest"> | Date | string
+    expiresAt?: DateTimeFilter<"PayoutRequest"> | Date | string
+    settledAt?: DateTimeNullableFilter<"PayoutRequest"> | Date | string | null
+  }
+
+  export type PayoutRequestUpsertWithWhereUniqueWithoutRecipientInput = {
+    where: PayoutRequestWhereUniqueInput
+    update: XOR<PayoutRequestUpdateWithoutRecipientInput, PayoutRequestUncheckedUpdateWithoutRecipientInput>
+    create: XOR<PayoutRequestCreateWithoutRecipientInput, PayoutRequestUncheckedCreateWithoutRecipientInput>
+  }
+
+  export type PayoutRequestUpdateWithWhereUniqueWithoutRecipientInput = {
+    where: PayoutRequestWhereUniqueInput
+    data: XOR<PayoutRequestUpdateWithoutRecipientInput, PayoutRequestUncheckedUpdateWithoutRecipientInput>
+  }
+
+  export type PayoutRequestUpdateManyWithWhereWithoutRecipientInput = {
+    where: PayoutRequestScalarWhereInput
+    data: XOR<PayoutRequestUpdateManyMutationInput, PayoutRequestUncheckedUpdateManyWithoutRecipientInput>
   }
 
   export type TransactionUpsertWithWhereUniqueWithoutUserInput = {
@@ -14510,6 +21553,7 @@ export namespace Prisma {
     NOT?: TransactionScalarWhereInput | TransactionScalarWhereInput[]
     id?: UuidFilter<"Transaction"> | string
     amount?: FloatFilter<"Transaction"> | number
+    amountLamports?: BigIntNullableFilter<"Transaction"> | bigint | number | null
     status?: StringFilter<"Transaction"> | string
     transactionHash?: StringNullableFilter<"Transaction"> | string | null
     toAddress?: StringFilter<"Transaction"> | string
@@ -14537,8 +21581,13 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     tasks?: TaskCreateNestedManyWithoutAssignedToInput
+    approvedDatasets?: DatasetCreateNestedManyWithoutBudgetAuthorizedByInput
     labels?: LabelCreateNestedManyWithoutContributorInput
     payouts?: PayoutCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestCreateNestedManyWithoutRecipientInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
   }
 
@@ -14557,14 +21606,74 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     tasks?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
+    approvedDatasets?: DatasetUncheckedCreateNestedManyWithoutBudgetAuthorizedByInput
     labels?: LabelUncheckedCreateNestedManyWithoutContributorInput
     payouts?: PayoutUncheckedCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestUncheckedCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestUncheckedCreateNestedManyWithoutRecipientInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutDatasetsInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutDatasetsInput, UserUncheckedCreateWithoutDatasetsInput>
+  }
+
+  export type UserCreateWithoutApprovedDatasetsInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    walletAddress?: string | null
+    isActive?: boolean
+    totalEarnings?: number
+    tasksCompleted?: number
+    accuracyRate?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskCreateNestedManyWithoutAssignedToInput
+    datasets?: DatasetCreateNestedManyWithoutCreatedByInput
+    labels?: LabelCreateNestedManyWithoutContributorInput
+    payouts?: PayoutCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestCreateNestedManyWithoutRecipientInput
+    transactions?: TransactionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutApprovedDatasetsInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    walletAddress?: string | null
+    isActive?: boolean
+    totalEarnings?: number
+    tasksCompleted?: number
+    accuracyRate?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
+    datasets?: DatasetUncheckedCreateNestedManyWithoutCreatedByInput
+    labels?: LabelUncheckedCreateNestedManyWithoutContributorInput
+    payouts?: PayoutUncheckedCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestUncheckedCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestUncheckedCreateNestedManyWithoutRecipientInput
+    transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutApprovedDatasetsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutApprovedDatasetsInput, UserUncheckedCreateWithoutApprovedDatasetsInput>
   }
 
   export type TaskCreateWithoutDatasetInput = {
@@ -14580,6 +21689,8 @@ export namespace Prisma {
     completedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
     record?: DataRecordCreateNestedOneWithoutTasksInput
     assignedTo?: UserCreateNestedOneWithoutTasksInput
     labels?: LabelCreateNestedManyWithoutTaskInput
@@ -14600,6 +21711,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     recordId?: string | null
     assignedToId?: string | null
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
     labels?: LabelUncheckedCreateNestedManyWithoutTaskInput
   }
 
@@ -14648,6 +21761,8 @@ export namespace Prisma {
   export type PayoutCreateWithoutDatasetInput = {
     id?: string
     amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
     status?: string
     txHash?: string | null
     createdAt?: Date | string
@@ -14655,11 +21770,14 @@ export namespace Prisma {
     processedAt?: Date | string | null
     contributor: UserCreateNestedOneWithoutPayoutsInput
     label?: LabelCreateNestedOneWithoutPayoutInput
+    payoutRequest?: PayoutRequestCreateNestedOneWithoutAnnotationPayoutsInput
   }
 
   export type PayoutUncheckedCreateWithoutDatasetInput = {
     id?: string
     amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
     status?: string
     txHash?: string | null
     createdAt?: Date | string
@@ -14667,6 +21785,7 @@ export namespace Prisma {
     processedAt?: Date | string | null
     contributorId: string
     labelId?: string | null
+    payoutRequestId?: string | null
   }
 
   export type PayoutCreateOrConnectWithoutDatasetInput = {
@@ -14676,6 +21795,76 @@ export namespace Prisma {
 
   export type PayoutCreateManyDatasetInputEnvelope = {
     data: PayoutCreateManyDatasetInput | PayoutCreateManyDatasetInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ValidationReviewCreateWithoutDatasetInput = {
+    id?: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+    label: LabelCreateNestedOneWithoutValidationReviewInput
+    reviewer: UserCreateNestedOneWithoutValidationReviewsInput
+    payout?: ValidationPayoutCreateNestedOneWithoutReviewInput
+  }
+
+  export type ValidationReviewUncheckedCreateWithoutDatasetInput = {
+    id?: string
+    labelId: string
+    reviewerId: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+    payout?: ValidationPayoutUncheckedCreateNestedOneWithoutReviewInput
+  }
+
+  export type ValidationReviewCreateOrConnectWithoutDatasetInput = {
+    where: ValidationReviewWhereUniqueInput
+    create: XOR<ValidationReviewCreateWithoutDatasetInput, ValidationReviewUncheckedCreateWithoutDatasetInput>
+  }
+
+  export type ValidationReviewCreateManyDatasetInputEnvelope = {
+    data: ValidationReviewCreateManyDatasetInput | ValidationReviewCreateManyDatasetInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ValidationPayoutCreateWithoutDatasetInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    validator: UserCreateNestedOneWithoutValidationPayoutsInput
+    review: ValidationReviewCreateNestedOneWithoutPayoutInput
+    payoutRequest?: PayoutRequestCreateNestedOneWithoutValidationPayoutsInput
+  }
+
+  export type ValidationPayoutUncheckedCreateWithoutDatasetInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    validatorId: string
+    reviewId: string
+    payoutRequestId?: string | null
+  }
+
+  export type ValidationPayoutCreateOrConnectWithoutDatasetInput = {
+    where: ValidationPayoutWhereUniqueInput
+    create: XOR<ValidationPayoutCreateWithoutDatasetInput, ValidationPayoutUncheckedCreateWithoutDatasetInput>
+  }
+
+  export type ValidationPayoutCreateManyDatasetInputEnvelope = {
+    data: ValidationPayoutCreateManyDatasetInput | ValidationPayoutCreateManyDatasetInput[]
     skipDuplicates?: boolean
   }
 
@@ -14705,8 +21894,13 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUpdateManyWithoutAssignedToNestedInput
+    approvedDatasets?: DatasetUpdateManyWithoutBudgetAuthorizedByNestedInput
     labels?: LabelUpdateManyWithoutContributorNestedInput
     payouts?: PayoutUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUpdateManyWithoutRecipientNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
   }
 
@@ -14725,8 +21919,74 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    approvedDatasets?: DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByNestedInput
     labels?: LabelUncheckedUpdateManyWithoutContributorNestedInput
     payouts?: PayoutUncheckedUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUncheckedUpdateManyWithoutRecipientNestedInput
+    transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUpsertWithoutApprovedDatasetsInput = {
+    update: XOR<UserUpdateWithoutApprovedDatasetsInput, UserUncheckedUpdateWithoutApprovedDatasetsInput>
+    create: XOR<UserCreateWithoutApprovedDatasetsInput, UserUncheckedCreateWithoutApprovedDatasetsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutApprovedDatasetsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutApprovedDatasetsInput, UserUncheckedUpdateWithoutApprovedDatasetsInput>
+  }
+
+  export type UserUpdateWithoutApprovedDatasetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    totalEarnings?: FloatFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    accuracyRate?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUpdateManyWithoutAssignedToNestedInput
+    datasets?: DatasetUpdateManyWithoutCreatedByNestedInput
+    labels?: LabelUpdateManyWithoutContributorNestedInput
+    payouts?: PayoutUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUpdateManyWithoutRecipientNestedInput
+    transactions?: TransactionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutApprovedDatasetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    totalEarnings?: FloatFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    accuracyRate?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    datasets?: DatasetUncheckedUpdateManyWithoutCreatedByNestedInput
+    labels?: LabelUncheckedUpdateManyWithoutContributorNestedInput
+    payouts?: PayoutUncheckedUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUncheckedUpdateManyWithoutRecipientNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -14791,6 +22051,38 @@ export namespace Prisma {
     data: XOR<PayoutUpdateManyMutationInput, PayoutUncheckedUpdateManyWithoutDatasetInput>
   }
 
+  export type ValidationReviewUpsertWithWhereUniqueWithoutDatasetInput = {
+    where: ValidationReviewWhereUniqueInput
+    update: XOR<ValidationReviewUpdateWithoutDatasetInput, ValidationReviewUncheckedUpdateWithoutDatasetInput>
+    create: XOR<ValidationReviewCreateWithoutDatasetInput, ValidationReviewUncheckedCreateWithoutDatasetInput>
+  }
+
+  export type ValidationReviewUpdateWithWhereUniqueWithoutDatasetInput = {
+    where: ValidationReviewWhereUniqueInput
+    data: XOR<ValidationReviewUpdateWithoutDatasetInput, ValidationReviewUncheckedUpdateWithoutDatasetInput>
+  }
+
+  export type ValidationReviewUpdateManyWithWhereWithoutDatasetInput = {
+    where: ValidationReviewScalarWhereInput
+    data: XOR<ValidationReviewUpdateManyMutationInput, ValidationReviewUncheckedUpdateManyWithoutDatasetInput>
+  }
+
+  export type ValidationPayoutUpsertWithWhereUniqueWithoutDatasetInput = {
+    where: ValidationPayoutWhereUniqueInput
+    update: XOR<ValidationPayoutUpdateWithoutDatasetInput, ValidationPayoutUncheckedUpdateWithoutDatasetInput>
+    create: XOR<ValidationPayoutCreateWithoutDatasetInput, ValidationPayoutUncheckedCreateWithoutDatasetInput>
+  }
+
+  export type ValidationPayoutUpdateWithWhereUniqueWithoutDatasetInput = {
+    where: ValidationPayoutWhereUniqueInput
+    data: XOR<ValidationPayoutUpdateWithoutDatasetInput, ValidationPayoutUncheckedUpdateWithoutDatasetInput>
+  }
+
+  export type ValidationPayoutUpdateManyWithWhereWithoutDatasetInput = {
+    where: ValidationPayoutScalarWhereInput
+    data: XOR<ValidationPayoutUpdateManyMutationInput, ValidationPayoutUncheckedUpdateManyWithoutDatasetInput>
+  }
+
   export type DatasetCreateWithoutRecordsInput = {
     id?: string
     name: string
@@ -14804,6 +22096,16 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: number
     rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedAt?: Date | string | null
     maxLabelsPerRecord?: number
     consensusThreshold?: number
     deadline?: Date | string | null
@@ -14813,8 +22115,11 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy: UserCreateNestedOneWithoutDatasetsInput
+    budgetAuthorizedBy?: UserCreateNestedOneWithoutApprovedDatasetsInput
     tasks?: TaskCreateNestedManyWithoutDatasetInput
     payouts?: PayoutCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutDatasetInput
   }
 
   export type DatasetUncheckedCreateWithoutRecordsInput = {
@@ -14830,6 +22135,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: number
     rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedById?: string | null
+    budgetAuthorizedAt?: Date | string | null
     maxLabelsPerRecord?: number
     consensusThreshold?: number
     deadline?: Date | string | null
@@ -14841,6 +22157,8 @@ export namespace Prisma {
     createdById: string
     tasks?: TaskUncheckedCreateNestedManyWithoutDatasetInput
     payouts?: PayoutUncheckedCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutDatasetInput
   }
 
   export type DatasetCreateOrConnectWithoutRecordsInput = {
@@ -14861,6 +22179,8 @@ export namespace Prisma {
     completedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
     dataset: DatasetCreateNestedOneWithoutTasksInput
     assignedTo?: UserCreateNestedOneWithoutTasksInput
     labels?: LabelCreateNestedManyWithoutTaskInput
@@ -14881,6 +22201,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     datasetId: string
     assignedToId?: string | null
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
     labels?: LabelUncheckedCreateNestedManyWithoutTaskInput
   }
 
@@ -14907,6 +22229,7 @@ export namespace Prisma {
     task: TaskCreateNestedOneWithoutLabelsInput
     contributor: UserCreateNestedOneWithoutLabelsInput
     payout?: PayoutCreateNestedOneWithoutLabelInput
+    validationReview?: ValidationReviewCreateNestedOneWithoutLabelInput
   }
 
   export type LabelUncheckedCreateWithoutRecordInput = {
@@ -14922,6 +22245,7 @@ export namespace Prisma {
     taskId: string
     contributorId: string
     payout?: PayoutUncheckedCreateNestedOneWithoutLabelInput
+    validationReview?: ValidationReviewUncheckedCreateNestedOneWithoutLabelInput
   }
 
   export type LabelCreateOrConnectWithoutRecordInput = {
@@ -14958,6 +22282,16 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -14967,8 +22301,11 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneRequiredWithoutDatasetsNestedInput
+    budgetAuthorizedBy?: UserUpdateOneWithoutApprovedDatasetsNestedInput
     tasks?: TaskUpdateManyWithoutDatasetNestedInput
     payouts?: PayoutUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutDatasetNestedInput
   }
 
   export type DatasetUncheckedUpdateWithoutRecordsInput = {
@@ -14984,6 +22321,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedById?: NullableStringFieldUpdateOperationsInput | string | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -14995,6 +22343,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     tasks?: TaskUncheckedUpdateManyWithoutDatasetNestedInput
     payouts?: PayoutUncheckedUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutDatasetNestedInput
   }
 
   export type TaskUpsertWithWhereUniqueWithoutRecordInput = {
@@ -15042,6 +22392,16 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: number
     rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedAt?: Date | string | null
     maxLabelsPerRecord?: number
     consensusThreshold?: number
     deadline?: Date | string | null
@@ -15051,8 +22411,11 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy: UserCreateNestedOneWithoutDatasetsInput
+    budgetAuthorizedBy?: UserCreateNestedOneWithoutApprovedDatasetsInput
     records?: DataRecordCreateNestedManyWithoutDatasetInput
     payouts?: PayoutCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutDatasetInput
   }
 
   export type DatasetUncheckedCreateWithoutTasksInput = {
@@ -15068,6 +22431,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: number
     rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedById?: string | null
+    budgetAuthorizedAt?: Date | string | null
     maxLabelsPerRecord?: number
     consensusThreshold?: number
     deadline?: Date | string | null
@@ -15079,6 +22453,8 @@ export namespace Prisma {
     createdById: string
     records?: DataRecordUncheckedCreateNestedManyWithoutDatasetInput
     payouts?: PayoutUncheckedCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutDatasetInput
   }
 
   export type DatasetCreateOrConnectWithoutTasksInput = {
@@ -15128,8 +22504,13 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     datasets?: DatasetCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetCreateNestedManyWithoutBudgetAuthorizedByInput
     labels?: LabelCreateNestedManyWithoutContributorInput
     payouts?: PayoutCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestCreateNestedManyWithoutRecipientInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
   }
 
@@ -15148,8 +22529,13 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     datasets?: DatasetUncheckedCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetUncheckedCreateNestedManyWithoutBudgetAuthorizedByInput
     labels?: LabelUncheckedCreateNestedManyWithoutContributorInput
     payouts?: PayoutUncheckedCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestUncheckedCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestUncheckedCreateNestedManyWithoutRecipientInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -15171,6 +22557,7 @@ export namespace Prisma {
     record?: DataRecordCreateNestedOneWithoutLabelsInput
     contributor: UserCreateNestedOneWithoutLabelsInput
     payout?: PayoutCreateNestedOneWithoutLabelInput
+    validationReview?: ValidationReviewCreateNestedOneWithoutLabelInput
   }
 
   export type LabelUncheckedCreateWithoutTaskInput = {
@@ -15186,6 +22573,7 @@ export namespace Prisma {
     recordId?: string | null
     contributorId: string
     payout?: PayoutUncheckedCreateNestedOneWithoutLabelInput
+    validationReview?: ValidationReviewUncheckedCreateNestedOneWithoutLabelInput
   }
 
   export type LabelCreateOrConnectWithoutTaskInput = {
@@ -15222,6 +22610,16 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15231,8 +22629,11 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneRequiredWithoutDatasetsNestedInput
+    budgetAuthorizedBy?: UserUpdateOneWithoutApprovedDatasetsNestedInput
     records?: DataRecordUpdateManyWithoutDatasetNestedInput
     payouts?: PayoutUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutDatasetNestedInput
   }
 
   export type DatasetUncheckedUpdateWithoutTasksInput = {
@@ -15248,6 +22649,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedById?: NullableStringFieldUpdateOperationsInput | string | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15259,6 +22671,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     records?: DataRecordUncheckedUpdateManyWithoutDatasetNestedInput
     payouts?: PayoutUncheckedUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutDatasetNestedInput
   }
 
   export type DataRecordUpsertWithoutTasksInput = {
@@ -15320,8 +22734,13 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     datasets?: DatasetUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUpdateManyWithoutBudgetAuthorizedByNestedInput
     labels?: LabelUpdateManyWithoutContributorNestedInput
     payouts?: PayoutUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUpdateManyWithoutRecipientNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
   }
 
@@ -15340,8 +22759,13 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     datasets?: DatasetUncheckedUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByNestedInput
     labels?: LabelUncheckedUpdateManyWithoutContributorNestedInput
     payouts?: PayoutUncheckedUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUncheckedUpdateManyWithoutRecipientNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -15374,6 +22798,8 @@ export namespace Prisma {
     completedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
     dataset: DatasetCreateNestedOneWithoutTasksInput
     record?: DataRecordCreateNestedOneWithoutTasksInput
     assignedTo?: UserCreateNestedOneWithoutTasksInput
@@ -15395,6 +22821,8 @@ export namespace Prisma {
     datasetId: string
     recordId?: string | null
     assignedToId?: string | null
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
   }
 
   export type TaskCreateOrConnectWithoutLabelsInput = {
@@ -15445,7 +22873,12 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskCreateNestedManyWithoutAssignedToInput
     datasets?: DatasetCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetCreateNestedManyWithoutBudgetAuthorizedByInput
     payouts?: PayoutCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestCreateNestedManyWithoutRecipientInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
   }
 
@@ -15465,7 +22898,12 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
     datasets?: DatasetUncheckedCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetUncheckedCreateNestedManyWithoutBudgetAuthorizedByInput
     payouts?: PayoutUncheckedCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestUncheckedCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestUncheckedCreateNestedManyWithoutRecipientInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -15477,6 +22915,8 @@ export namespace Prisma {
   export type PayoutCreateWithoutLabelInput = {
     id?: string
     amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
     status?: string
     txHash?: string | null
     createdAt?: Date | string
@@ -15484,11 +22924,14 @@ export namespace Prisma {
     processedAt?: Date | string | null
     contributor: UserCreateNestedOneWithoutPayoutsInput
     dataset: DatasetCreateNestedOneWithoutPayoutsInput
+    payoutRequest?: PayoutRequestCreateNestedOneWithoutAnnotationPayoutsInput
   }
 
   export type PayoutUncheckedCreateWithoutLabelInput = {
     id?: string
     amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
     status?: string
     txHash?: string | null
     createdAt?: Date | string
@@ -15496,11 +22939,39 @@ export namespace Prisma {
     processedAt?: Date | string | null
     contributorId: string
     datasetId: string
+    payoutRequestId?: string | null
   }
 
   export type PayoutCreateOrConnectWithoutLabelInput = {
     where: PayoutWhereUniqueInput
     create: XOR<PayoutCreateWithoutLabelInput, PayoutUncheckedCreateWithoutLabelInput>
+  }
+
+  export type ValidationReviewCreateWithoutLabelInput = {
+    id?: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+    reviewer: UserCreateNestedOneWithoutValidationReviewsInput
+    dataset: DatasetCreateNestedOneWithoutValidationReviewsInput
+    payout?: ValidationPayoutCreateNestedOneWithoutReviewInput
+  }
+
+  export type ValidationReviewUncheckedCreateWithoutLabelInput = {
+    id?: string
+    reviewerId: string
+    datasetId: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+    payout?: ValidationPayoutUncheckedCreateNestedOneWithoutReviewInput
+  }
+
+  export type ValidationReviewCreateOrConnectWithoutLabelInput = {
+    where: ValidationReviewWhereUniqueInput
+    create: XOR<ValidationReviewCreateWithoutLabelInput, ValidationReviewUncheckedCreateWithoutLabelInput>
   }
 
   export type TaskUpsertWithoutLabelsInput = {
@@ -15527,6 +22998,8 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataset?: DatasetUpdateOneRequiredWithoutTasksNestedInput
     record?: DataRecordUpdateOneWithoutTasksNestedInput
     assignedTo?: UserUpdateOneWithoutTasksNestedInput
@@ -15548,6 +23021,8 @@ export namespace Prisma {
     datasetId?: StringFieldUpdateOperationsInput | string
     recordId?: NullableStringFieldUpdateOperationsInput | string | null
     assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type DataRecordUpsertWithoutLabelsInput = {
@@ -15610,7 +23085,12 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUpdateManyWithoutAssignedToNestedInput
     datasets?: DatasetUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUpdateManyWithoutBudgetAuthorizedByNestedInput
     payouts?: PayoutUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUpdateManyWithoutRecipientNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
   }
 
@@ -15630,7 +23110,12 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
     datasets?: DatasetUncheckedUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByNestedInput
     payouts?: PayoutUncheckedUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUncheckedUpdateManyWithoutRecipientNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -15648,6 +23133,8 @@ export namespace Prisma {
   export type PayoutUpdateWithoutLabelInput = {
     id?: StringFieldUpdateOperationsInput | string
     amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     txHash?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -15655,11 +23142,14 @@ export namespace Prisma {
     processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contributor?: UserUpdateOneRequiredWithoutPayoutsNestedInput
     dataset?: DatasetUpdateOneRequiredWithoutPayoutsNestedInput
+    payoutRequest?: PayoutRequestUpdateOneWithoutAnnotationPayoutsNestedInput
   }
 
   export type PayoutUncheckedUpdateWithoutLabelInput = {
     id?: StringFieldUpdateOperationsInput | string
     amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     txHash?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -15667,6 +23157,40 @@ export namespace Prisma {
     processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contributorId?: StringFieldUpdateOperationsInput | string
     datasetId?: StringFieldUpdateOperationsInput | string
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ValidationReviewUpsertWithoutLabelInput = {
+    update: XOR<ValidationReviewUpdateWithoutLabelInput, ValidationReviewUncheckedUpdateWithoutLabelInput>
+    create: XOR<ValidationReviewCreateWithoutLabelInput, ValidationReviewUncheckedCreateWithoutLabelInput>
+    where?: ValidationReviewWhereInput
+  }
+
+  export type ValidationReviewUpdateToOneWithWhereWithoutLabelInput = {
+    where?: ValidationReviewWhereInput
+    data: XOR<ValidationReviewUpdateWithoutLabelInput, ValidationReviewUncheckedUpdateWithoutLabelInput>
+  }
+
+  export type ValidationReviewUpdateWithoutLabelInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewer?: UserUpdateOneRequiredWithoutValidationReviewsNestedInput
+    dataset?: DatasetUpdateOneRequiredWithoutValidationReviewsNestedInput
+    payout?: ValidationPayoutUpdateOneWithoutReviewNestedInput
+  }
+
+  export type ValidationReviewUncheckedUpdateWithoutLabelInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reviewerId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payout?: ValidationPayoutUncheckedUpdateOneWithoutReviewNestedInput
   }
 
   export type UserCreateWithoutPayoutsInput = {
@@ -15685,7 +23209,12 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskCreateNestedManyWithoutAssignedToInput
     datasets?: DatasetCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetCreateNestedManyWithoutBudgetAuthorizedByInput
     labels?: LabelCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestCreateNestedManyWithoutRecipientInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
   }
 
@@ -15705,7 +23234,12 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
     datasets?: DatasetUncheckedCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetUncheckedCreateNestedManyWithoutBudgetAuthorizedByInput
     labels?: LabelUncheckedCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestUncheckedCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestUncheckedCreateNestedManyWithoutRecipientInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -15727,6 +23261,16 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: number
     rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedAt?: Date | string | null
     maxLabelsPerRecord?: number
     consensusThreshold?: number
     deadline?: Date | string | null
@@ -15736,8 +23280,11 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     createdBy: UserCreateNestedOneWithoutDatasetsInput
+    budgetAuthorizedBy?: UserCreateNestedOneWithoutApprovedDatasetsInput
     tasks?: TaskCreateNestedManyWithoutDatasetInput
     records?: DataRecordCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutDatasetInput
   }
 
   export type DatasetUncheckedCreateWithoutPayoutsInput = {
@@ -15753,6 +23300,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: number
     rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedById?: string | null
+    budgetAuthorizedAt?: Date | string | null
     maxLabelsPerRecord?: number
     consensusThreshold?: number
     deadline?: Date | string | null
@@ -15764,6 +23322,8 @@ export namespace Prisma {
     createdById: string
     tasks?: TaskUncheckedCreateNestedManyWithoutDatasetInput
     records?: DataRecordUncheckedCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutDatasetInput
   }
 
   export type DatasetCreateOrConnectWithoutPayoutsInput = {
@@ -15784,6 +23344,7 @@ export namespace Prisma {
     task: TaskCreateNestedOneWithoutLabelsInput
     record?: DataRecordCreateNestedOneWithoutLabelsInput
     contributor: UserCreateNestedOneWithoutLabelsInput
+    validationReview?: ValidationReviewCreateNestedOneWithoutLabelInput
   }
 
   export type LabelUncheckedCreateWithoutPayoutInput = {
@@ -15799,11 +23360,53 @@ export namespace Prisma {
     taskId: string
     recordId?: string | null
     contributorId: string
+    validationReview?: ValidationReviewUncheckedCreateNestedOneWithoutLabelInput
   }
 
   export type LabelCreateOrConnectWithoutPayoutInput = {
     where: LabelWhereUniqueInput
     create: XOR<LabelCreateWithoutPayoutInput, LabelUncheckedCreateWithoutPayoutInput>
+  }
+
+  export type PayoutRequestCreateWithoutAnnotationPayoutsInput = {
+    id?: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+    transaction: TransactionCreateNestedOneWithoutPayoutRequestInput
+    recipient: UserCreateNestedOneWithoutPayoutRequestsReceivedInput
+    createdBy: UserCreateNestedOneWithoutPayoutRequestsCreatedInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutPayoutRequestInput
+  }
+
+  export type PayoutRequestUncheckedCreateWithoutAnnotationPayoutsInput = {
+    id?: string
+    transactionId: string
+    recipientId: string
+    createdById: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutPayoutRequestInput
+  }
+
+  export type PayoutRequestCreateOrConnectWithoutAnnotationPayoutsInput = {
+    where: PayoutRequestWhereUniqueInput
+    create: XOR<PayoutRequestCreateWithoutAnnotationPayoutsInput, PayoutRequestUncheckedCreateWithoutAnnotationPayoutsInput>
   }
 
   export type UserUpsertWithoutPayoutsInput = {
@@ -15833,7 +23436,12 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUpdateManyWithoutAssignedToNestedInput
     datasets?: DatasetUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUpdateManyWithoutBudgetAuthorizedByNestedInput
     labels?: LabelUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUpdateManyWithoutRecipientNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
   }
 
@@ -15853,7 +23461,12 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
     datasets?: DatasetUncheckedUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByNestedInput
     labels?: LabelUncheckedUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUncheckedUpdateManyWithoutRecipientNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -15881,6 +23494,16 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15890,8 +23513,11 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdBy?: UserUpdateOneRequiredWithoutDatasetsNestedInput
+    budgetAuthorizedBy?: UserUpdateOneWithoutApprovedDatasetsNestedInput
     tasks?: TaskUpdateManyWithoutDatasetNestedInput
     records?: DataRecordUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutDatasetNestedInput
   }
 
   export type DatasetUncheckedUpdateWithoutPayoutsInput = {
@@ -15907,6 +23533,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedById?: NullableStringFieldUpdateOperationsInput | string | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15918,6 +23555,8 @@ export namespace Prisma {
     createdById?: StringFieldUpdateOperationsInput | string
     tasks?: TaskUncheckedUpdateManyWithoutDatasetNestedInput
     records?: DataRecordUncheckedUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutDatasetNestedInput
   }
 
   export type LabelUpsertWithoutPayoutInput = {
@@ -15944,6 +23583,7 @@ export namespace Prisma {
     task?: TaskUpdateOneRequiredWithoutLabelsNestedInput
     record?: DataRecordUpdateOneWithoutLabelsNestedInput
     contributor?: UserUpdateOneRequiredWithoutLabelsNestedInput
+    validationReview?: ValidationReviewUpdateOneWithoutLabelNestedInput
   }
 
   export type LabelUncheckedUpdateWithoutPayoutInput = {
@@ -15959,6 +23599,1352 @@ export namespace Prisma {
     taskId?: StringFieldUpdateOperationsInput | string
     recordId?: NullableStringFieldUpdateOperationsInput | string | null
     contributorId?: StringFieldUpdateOperationsInput | string
+    validationReview?: ValidationReviewUncheckedUpdateOneWithoutLabelNestedInput
+  }
+
+  export type PayoutRequestUpsertWithoutAnnotationPayoutsInput = {
+    update: XOR<PayoutRequestUpdateWithoutAnnotationPayoutsInput, PayoutRequestUncheckedUpdateWithoutAnnotationPayoutsInput>
+    create: XOR<PayoutRequestCreateWithoutAnnotationPayoutsInput, PayoutRequestUncheckedCreateWithoutAnnotationPayoutsInput>
+    where?: PayoutRequestWhereInput
+  }
+
+  export type PayoutRequestUpdateToOneWithWhereWithoutAnnotationPayoutsInput = {
+    where?: PayoutRequestWhereInput
+    data: XOR<PayoutRequestUpdateWithoutAnnotationPayoutsInput, PayoutRequestUncheckedUpdateWithoutAnnotationPayoutsInput>
+  }
+
+  export type PayoutRequestUpdateWithoutAnnotationPayoutsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transaction?: TransactionUpdateOneRequiredWithoutPayoutRequestNestedInput
+    recipient?: UserUpdateOneRequiredWithoutPayoutRequestsReceivedNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutPayoutRequestsCreatedNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutPayoutRequestNestedInput
+  }
+
+  export type PayoutRequestUncheckedUpdateWithoutAnnotationPayoutsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    recipientId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutPayoutRequestNestedInput
+  }
+
+  export type LabelCreateWithoutValidationReviewInput = {
+    id?: string
+    value: string
+    confidence?: number
+    isAccepted?: boolean
+    isRejected?: boolean
+    rejectionReason?: string | null
+    timeSpentSeconds?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    task: TaskCreateNestedOneWithoutLabelsInput
+    record?: DataRecordCreateNestedOneWithoutLabelsInput
+    contributor: UserCreateNestedOneWithoutLabelsInput
+    payout?: PayoutCreateNestedOneWithoutLabelInput
+  }
+
+  export type LabelUncheckedCreateWithoutValidationReviewInput = {
+    id?: string
+    value: string
+    confidence?: number
+    isAccepted?: boolean
+    isRejected?: boolean
+    rejectionReason?: string | null
+    timeSpentSeconds?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    taskId: string
+    recordId?: string | null
+    contributorId: string
+    payout?: PayoutUncheckedCreateNestedOneWithoutLabelInput
+  }
+
+  export type LabelCreateOrConnectWithoutValidationReviewInput = {
+    where: LabelWhereUniqueInput
+    create: XOR<LabelCreateWithoutValidationReviewInput, LabelUncheckedCreateWithoutValidationReviewInput>
+  }
+
+  export type UserCreateWithoutValidationReviewsInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    walletAddress?: string | null
+    isActive?: boolean
+    totalEarnings?: number
+    tasksCompleted?: number
+    accuracyRate?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskCreateNestedManyWithoutAssignedToInput
+    datasets?: DatasetCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetCreateNestedManyWithoutBudgetAuthorizedByInput
+    labels?: LabelCreateNestedManyWithoutContributorInput
+    payouts?: PayoutCreateNestedManyWithoutContributorInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestCreateNestedManyWithoutRecipientInput
+    transactions?: TransactionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutValidationReviewsInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    walletAddress?: string | null
+    isActive?: boolean
+    totalEarnings?: number
+    tasksCompleted?: number
+    accuracyRate?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
+    datasets?: DatasetUncheckedCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetUncheckedCreateNestedManyWithoutBudgetAuthorizedByInput
+    labels?: LabelUncheckedCreateNestedManyWithoutContributorInput
+    payouts?: PayoutUncheckedCreateNestedManyWithoutContributorInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestUncheckedCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestUncheckedCreateNestedManyWithoutRecipientInput
+    transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutValidationReviewsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutValidationReviewsInput, UserUncheckedCreateWithoutValidationReviewsInput>
+  }
+
+  export type DatasetCreateWithoutValidationReviewsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    format: string
+    filePath: string
+    totalRecords?: number
+    labeledRecords?: number
+    labelType?: string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: number
+    rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedAt?: Date | string | null
+    maxLabelsPerRecord?: number
+    consensusThreshold?: number
+    deadline?: Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: UserCreateNestedOneWithoutDatasetsInput
+    budgetAuthorizedBy?: UserCreateNestedOneWithoutApprovedDatasetsInput
+    tasks?: TaskCreateNestedManyWithoutDatasetInput
+    records?: DataRecordCreateNestedManyWithoutDatasetInput
+    payouts?: PayoutCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutDatasetInput
+  }
+
+  export type DatasetUncheckedCreateWithoutValidationReviewsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    format: string
+    filePath: string
+    totalRecords?: number
+    labeledRecords?: number
+    labelType?: string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: number
+    rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedById?: string | null
+    budgetAuthorizedAt?: Date | string | null
+    maxLabelsPerRecord?: number
+    consensusThreshold?: number
+    deadline?: Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdById: string
+    tasks?: TaskUncheckedCreateNestedManyWithoutDatasetInput
+    records?: DataRecordUncheckedCreateNestedManyWithoutDatasetInput
+    payouts?: PayoutUncheckedCreateNestedManyWithoutDatasetInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutDatasetInput
+  }
+
+  export type DatasetCreateOrConnectWithoutValidationReviewsInput = {
+    where: DatasetWhereUniqueInput
+    create: XOR<DatasetCreateWithoutValidationReviewsInput, DatasetUncheckedCreateWithoutValidationReviewsInput>
+  }
+
+  export type ValidationPayoutCreateWithoutReviewInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    validator: UserCreateNestedOneWithoutValidationPayoutsInput
+    dataset: DatasetCreateNestedOneWithoutValidationPayoutsInput
+    payoutRequest?: PayoutRequestCreateNestedOneWithoutValidationPayoutsInput
+  }
+
+  export type ValidationPayoutUncheckedCreateWithoutReviewInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    validatorId: string
+    datasetId: string
+    payoutRequestId?: string | null
+  }
+
+  export type ValidationPayoutCreateOrConnectWithoutReviewInput = {
+    where: ValidationPayoutWhereUniqueInput
+    create: XOR<ValidationPayoutCreateWithoutReviewInput, ValidationPayoutUncheckedCreateWithoutReviewInput>
+  }
+
+  export type LabelUpsertWithoutValidationReviewInput = {
+    update: XOR<LabelUpdateWithoutValidationReviewInput, LabelUncheckedUpdateWithoutValidationReviewInput>
+    create: XOR<LabelCreateWithoutValidationReviewInput, LabelUncheckedCreateWithoutValidationReviewInput>
+    where?: LabelWhereInput
+  }
+
+  export type LabelUpdateToOneWithWhereWithoutValidationReviewInput = {
+    where?: LabelWhereInput
+    data: XOR<LabelUpdateWithoutValidationReviewInput, LabelUncheckedUpdateWithoutValidationReviewInput>
+  }
+
+  export type LabelUpdateWithoutValidationReviewInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    confidence?: FloatFieldUpdateOperationsInput | number
+    isAccepted?: BoolFieldUpdateOperationsInput | boolean
+    isRejected?: BoolFieldUpdateOperationsInput | boolean
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    timeSpentSeconds?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    task?: TaskUpdateOneRequiredWithoutLabelsNestedInput
+    record?: DataRecordUpdateOneWithoutLabelsNestedInput
+    contributor?: UserUpdateOneRequiredWithoutLabelsNestedInput
+    payout?: PayoutUpdateOneWithoutLabelNestedInput
+  }
+
+  export type LabelUncheckedUpdateWithoutValidationReviewInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    confidence?: FloatFieldUpdateOperationsInput | number
+    isAccepted?: BoolFieldUpdateOperationsInput | boolean
+    isRejected?: BoolFieldUpdateOperationsInput | boolean
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    timeSpentSeconds?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    taskId?: StringFieldUpdateOperationsInput | string
+    recordId?: NullableStringFieldUpdateOperationsInput | string | null
+    contributorId?: StringFieldUpdateOperationsInput | string
+    payout?: PayoutUncheckedUpdateOneWithoutLabelNestedInput
+  }
+
+  export type UserUpsertWithoutValidationReviewsInput = {
+    update: XOR<UserUpdateWithoutValidationReviewsInput, UserUncheckedUpdateWithoutValidationReviewsInput>
+    create: XOR<UserCreateWithoutValidationReviewsInput, UserUncheckedCreateWithoutValidationReviewsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutValidationReviewsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutValidationReviewsInput, UserUncheckedUpdateWithoutValidationReviewsInput>
+  }
+
+  export type UserUpdateWithoutValidationReviewsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    totalEarnings?: FloatFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    accuracyRate?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUpdateManyWithoutAssignedToNestedInput
+    datasets?: DatasetUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUpdateManyWithoutBudgetAuthorizedByNestedInput
+    labels?: LabelUpdateManyWithoutContributorNestedInput
+    payouts?: PayoutUpdateManyWithoutContributorNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUpdateManyWithoutRecipientNestedInput
+    transactions?: TransactionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutValidationReviewsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    totalEarnings?: FloatFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    accuracyRate?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    datasets?: DatasetUncheckedUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByNestedInput
+    labels?: LabelUncheckedUpdateManyWithoutContributorNestedInput
+    payouts?: PayoutUncheckedUpdateManyWithoutContributorNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUncheckedUpdateManyWithoutRecipientNestedInput
+    transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type DatasetUpsertWithoutValidationReviewsInput = {
+    update: XOR<DatasetUpdateWithoutValidationReviewsInput, DatasetUncheckedUpdateWithoutValidationReviewsInput>
+    create: XOR<DatasetCreateWithoutValidationReviewsInput, DatasetUncheckedCreateWithoutValidationReviewsInput>
+    where?: DatasetWhereInput
+  }
+
+  export type DatasetUpdateToOneWithWhereWithoutValidationReviewsInput = {
+    where?: DatasetWhereInput
+    data: XOR<DatasetUpdateWithoutValidationReviewsInput, DatasetUncheckedUpdateWithoutValidationReviewsInput>
+  }
+
+  export type DatasetUpdateWithoutValidationReviewsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    format?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    totalRecords?: IntFieldUpdateOperationsInput | number
+    labeledRecords?: IntFieldUpdateOperationsInput | number
+    labelType?: StringFieldUpdateOperationsInput | string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: FloatFieldUpdateOperationsInput | number
+    rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
+    consensusThreshold?: FloatFieldUpdateOperationsInput | number
+    deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneRequiredWithoutDatasetsNestedInput
+    budgetAuthorizedBy?: UserUpdateOneWithoutApprovedDatasetsNestedInput
+    tasks?: TaskUpdateManyWithoutDatasetNestedInput
+    records?: DataRecordUpdateManyWithoutDatasetNestedInput
+    payouts?: PayoutUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutDatasetNestedInput
+  }
+
+  export type DatasetUncheckedUpdateWithoutValidationReviewsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    format?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    totalRecords?: IntFieldUpdateOperationsInput | number
+    labeledRecords?: IntFieldUpdateOperationsInput | number
+    labelType?: StringFieldUpdateOperationsInput | string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: FloatFieldUpdateOperationsInput | number
+    rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedById?: NullableStringFieldUpdateOperationsInput | string | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
+    consensusThreshold?: FloatFieldUpdateOperationsInput | number
+    deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    tasks?: TaskUncheckedUpdateManyWithoutDatasetNestedInput
+    records?: DataRecordUncheckedUpdateManyWithoutDatasetNestedInput
+    payouts?: PayoutUncheckedUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutDatasetNestedInput
+  }
+
+  export type ValidationPayoutUpsertWithoutReviewInput = {
+    update: XOR<ValidationPayoutUpdateWithoutReviewInput, ValidationPayoutUncheckedUpdateWithoutReviewInput>
+    create: XOR<ValidationPayoutCreateWithoutReviewInput, ValidationPayoutUncheckedCreateWithoutReviewInput>
+    where?: ValidationPayoutWhereInput
+  }
+
+  export type ValidationPayoutUpdateToOneWithWhereWithoutReviewInput = {
+    where?: ValidationPayoutWhereInput
+    data: XOR<ValidationPayoutUpdateWithoutReviewInput, ValidationPayoutUncheckedUpdateWithoutReviewInput>
+  }
+
+  export type ValidationPayoutUpdateWithoutReviewInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validator?: UserUpdateOneRequiredWithoutValidationPayoutsNestedInput
+    dataset?: DatasetUpdateOneRequiredWithoutValidationPayoutsNestedInput
+    payoutRequest?: PayoutRequestUpdateOneWithoutValidationPayoutsNestedInput
+  }
+
+  export type ValidationPayoutUncheckedUpdateWithoutReviewInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validatorId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type UserCreateWithoutValidationPayoutsInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    walletAddress?: string | null
+    isActive?: boolean
+    totalEarnings?: number
+    tasksCompleted?: number
+    accuracyRate?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskCreateNestedManyWithoutAssignedToInput
+    datasets?: DatasetCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetCreateNestedManyWithoutBudgetAuthorizedByInput
+    labels?: LabelCreateNestedManyWithoutContributorInput
+    payouts?: PayoutCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutReviewerInput
+    payoutRequestsCreated?: PayoutRequestCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestCreateNestedManyWithoutRecipientInput
+    transactions?: TransactionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutValidationPayoutsInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    walletAddress?: string | null
+    isActive?: boolean
+    totalEarnings?: number
+    tasksCompleted?: number
+    accuracyRate?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
+    datasets?: DatasetUncheckedCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetUncheckedCreateNestedManyWithoutBudgetAuthorizedByInput
+    labels?: LabelUncheckedCreateNestedManyWithoutContributorInput
+    payouts?: PayoutUncheckedCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutReviewerInput
+    payoutRequestsCreated?: PayoutRequestUncheckedCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestUncheckedCreateNestedManyWithoutRecipientInput
+    transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutValidationPayoutsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutValidationPayoutsInput, UserUncheckedCreateWithoutValidationPayoutsInput>
+  }
+
+  export type DatasetCreateWithoutValidationPayoutsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    format: string
+    filePath: string
+    totalRecords?: number
+    labeledRecords?: number
+    labelType?: string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: number
+    rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedAt?: Date | string | null
+    maxLabelsPerRecord?: number
+    consensusThreshold?: number
+    deadline?: Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: UserCreateNestedOneWithoutDatasetsInput
+    budgetAuthorizedBy?: UserCreateNestedOneWithoutApprovedDatasetsInput
+    tasks?: TaskCreateNestedManyWithoutDatasetInput
+    records?: DataRecordCreateNestedManyWithoutDatasetInput
+    payouts?: PayoutCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutDatasetInput
+  }
+
+  export type DatasetUncheckedCreateWithoutValidationPayoutsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    format: string
+    filePath: string
+    totalRecords?: number
+    labeledRecords?: number
+    labelType?: string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: number
+    rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedById?: string | null
+    budgetAuthorizedAt?: Date | string | null
+    maxLabelsPerRecord?: number
+    consensusThreshold?: number
+    deadline?: Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdById: string
+    tasks?: TaskUncheckedCreateNestedManyWithoutDatasetInput
+    records?: DataRecordUncheckedCreateNestedManyWithoutDatasetInput
+    payouts?: PayoutUncheckedCreateNestedManyWithoutDatasetInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutDatasetInput
+  }
+
+  export type DatasetCreateOrConnectWithoutValidationPayoutsInput = {
+    where: DatasetWhereUniqueInput
+    create: XOR<DatasetCreateWithoutValidationPayoutsInput, DatasetUncheckedCreateWithoutValidationPayoutsInput>
+  }
+
+  export type ValidationReviewCreateWithoutPayoutInput = {
+    id?: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+    label: LabelCreateNestedOneWithoutValidationReviewInput
+    reviewer: UserCreateNestedOneWithoutValidationReviewsInput
+    dataset: DatasetCreateNestedOneWithoutValidationReviewsInput
+  }
+
+  export type ValidationReviewUncheckedCreateWithoutPayoutInput = {
+    id?: string
+    labelId: string
+    reviewerId: string
+    datasetId: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+  }
+
+  export type ValidationReviewCreateOrConnectWithoutPayoutInput = {
+    where: ValidationReviewWhereUniqueInput
+    create: XOR<ValidationReviewCreateWithoutPayoutInput, ValidationReviewUncheckedCreateWithoutPayoutInput>
+  }
+
+  export type PayoutRequestCreateWithoutValidationPayoutsInput = {
+    id?: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+    transaction: TransactionCreateNestedOneWithoutPayoutRequestInput
+    recipient: UserCreateNestedOneWithoutPayoutRequestsReceivedInput
+    createdBy: UserCreateNestedOneWithoutPayoutRequestsCreatedInput
+    annotationPayouts?: PayoutCreateNestedManyWithoutPayoutRequestInput
+  }
+
+  export type PayoutRequestUncheckedCreateWithoutValidationPayoutsInput = {
+    id?: string
+    transactionId: string
+    recipientId: string
+    createdById: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+    annotationPayouts?: PayoutUncheckedCreateNestedManyWithoutPayoutRequestInput
+  }
+
+  export type PayoutRequestCreateOrConnectWithoutValidationPayoutsInput = {
+    where: PayoutRequestWhereUniqueInput
+    create: XOR<PayoutRequestCreateWithoutValidationPayoutsInput, PayoutRequestUncheckedCreateWithoutValidationPayoutsInput>
+  }
+
+  export type UserUpsertWithoutValidationPayoutsInput = {
+    update: XOR<UserUpdateWithoutValidationPayoutsInput, UserUncheckedUpdateWithoutValidationPayoutsInput>
+    create: XOR<UserCreateWithoutValidationPayoutsInput, UserUncheckedCreateWithoutValidationPayoutsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutValidationPayoutsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutValidationPayoutsInput, UserUncheckedUpdateWithoutValidationPayoutsInput>
+  }
+
+  export type UserUpdateWithoutValidationPayoutsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    totalEarnings?: FloatFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    accuracyRate?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUpdateManyWithoutAssignedToNestedInput
+    datasets?: DatasetUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUpdateManyWithoutBudgetAuthorizedByNestedInput
+    labels?: LabelUpdateManyWithoutContributorNestedInput
+    payouts?: PayoutUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutReviewerNestedInput
+    payoutRequestsCreated?: PayoutRequestUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUpdateManyWithoutRecipientNestedInput
+    transactions?: TransactionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutValidationPayoutsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    totalEarnings?: FloatFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    accuracyRate?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    datasets?: DatasetUncheckedUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByNestedInput
+    labels?: LabelUncheckedUpdateManyWithoutContributorNestedInput
+    payouts?: PayoutUncheckedUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    payoutRequestsCreated?: PayoutRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUncheckedUpdateManyWithoutRecipientNestedInput
+    transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type DatasetUpsertWithoutValidationPayoutsInput = {
+    update: XOR<DatasetUpdateWithoutValidationPayoutsInput, DatasetUncheckedUpdateWithoutValidationPayoutsInput>
+    create: XOR<DatasetCreateWithoutValidationPayoutsInput, DatasetUncheckedCreateWithoutValidationPayoutsInput>
+    where?: DatasetWhereInput
+  }
+
+  export type DatasetUpdateToOneWithWhereWithoutValidationPayoutsInput = {
+    where?: DatasetWhereInput
+    data: XOR<DatasetUpdateWithoutValidationPayoutsInput, DatasetUncheckedUpdateWithoutValidationPayoutsInput>
+  }
+
+  export type DatasetUpdateWithoutValidationPayoutsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    format?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    totalRecords?: IntFieldUpdateOperationsInput | number
+    labeledRecords?: IntFieldUpdateOperationsInput | number
+    labelType?: StringFieldUpdateOperationsInput | string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: FloatFieldUpdateOperationsInput | number
+    rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
+    consensusThreshold?: FloatFieldUpdateOperationsInput | number
+    deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneRequiredWithoutDatasetsNestedInput
+    budgetAuthorizedBy?: UserUpdateOneWithoutApprovedDatasetsNestedInput
+    tasks?: TaskUpdateManyWithoutDatasetNestedInput
+    records?: DataRecordUpdateManyWithoutDatasetNestedInput
+    payouts?: PayoutUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutDatasetNestedInput
+  }
+
+  export type DatasetUncheckedUpdateWithoutValidationPayoutsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    format?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    totalRecords?: IntFieldUpdateOperationsInput | number
+    labeledRecords?: IntFieldUpdateOperationsInput | number
+    labelType?: StringFieldUpdateOperationsInput | string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: FloatFieldUpdateOperationsInput | number
+    rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedById?: NullableStringFieldUpdateOperationsInput | string | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
+    consensusThreshold?: FloatFieldUpdateOperationsInput | number
+    deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    tasks?: TaskUncheckedUpdateManyWithoutDatasetNestedInput
+    records?: DataRecordUncheckedUpdateManyWithoutDatasetNestedInput
+    payouts?: PayoutUncheckedUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutDatasetNestedInput
+  }
+
+  export type ValidationReviewUpsertWithoutPayoutInput = {
+    update: XOR<ValidationReviewUpdateWithoutPayoutInput, ValidationReviewUncheckedUpdateWithoutPayoutInput>
+    create: XOR<ValidationReviewCreateWithoutPayoutInput, ValidationReviewUncheckedCreateWithoutPayoutInput>
+    where?: ValidationReviewWhereInput
+  }
+
+  export type ValidationReviewUpdateToOneWithWhereWithoutPayoutInput = {
+    where?: ValidationReviewWhereInput
+    data: XOR<ValidationReviewUpdateWithoutPayoutInput, ValidationReviewUncheckedUpdateWithoutPayoutInput>
+  }
+
+  export type ValidationReviewUpdateWithoutPayoutInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    label?: LabelUpdateOneRequiredWithoutValidationReviewNestedInput
+    reviewer?: UserUpdateOneRequiredWithoutValidationReviewsNestedInput
+    dataset?: DatasetUpdateOneRequiredWithoutValidationReviewsNestedInput
+  }
+
+  export type ValidationReviewUncheckedUpdateWithoutPayoutInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    labelId?: StringFieldUpdateOperationsInput | string
+    reviewerId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PayoutRequestUpsertWithoutValidationPayoutsInput = {
+    update: XOR<PayoutRequestUpdateWithoutValidationPayoutsInput, PayoutRequestUncheckedUpdateWithoutValidationPayoutsInput>
+    create: XOR<PayoutRequestCreateWithoutValidationPayoutsInput, PayoutRequestUncheckedCreateWithoutValidationPayoutsInput>
+    where?: PayoutRequestWhereInput
+  }
+
+  export type PayoutRequestUpdateToOneWithWhereWithoutValidationPayoutsInput = {
+    where?: PayoutRequestWhereInput
+    data: XOR<PayoutRequestUpdateWithoutValidationPayoutsInput, PayoutRequestUncheckedUpdateWithoutValidationPayoutsInput>
+  }
+
+  export type PayoutRequestUpdateWithoutValidationPayoutsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transaction?: TransactionUpdateOneRequiredWithoutPayoutRequestNestedInput
+    recipient?: UserUpdateOneRequiredWithoutPayoutRequestsReceivedNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutPayoutRequestsCreatedNestedInput
+    annotationPayouts?: PayoutUpdateManyWithoutPayoutRequestNestedInput
+  }
+
+  export type PayoutRequestUncheckedUpdateWithoutValidationPayoutsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    recipientId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    annotationPayouts?: PayoutUncheckedUpdateManyWithoutPayoutRequestNestedInput
+  }
+
+  export type TransactionCreateWithoutPayoutRequestInput = {
+    id?: string
+    amount: number
+    amountLamports?: bigint | number | null
+    status?: string
+    transactionHash?: string | null
+    toAddress: string
+    fromAddress?: string | null
+    description?: string | null
+    errorMessage?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    completedAt?: Date | string | null
+    user: UserCreateNestedOneWithoutTransactionsInput
+  }
+
+  export type TransactionUncheckedCreateWithoutPayoutRequestInput = {
+    id?: string
+    amount: number
+    amountLamports?: bigint | number | null
+    status?: string
+    transactionHash?: string | null
+    toAddress: string
+    fromAddress?: string | null
+    description?: string | null
+    errorMessage?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    completedAt?: Date | string | null
+    userId: string
+  }
+
+  export type TransactionCreateOrConnectWithoutPayoutRequestInput = {
+    where: TransactionWhereUniqueInput
+    create: XOR<TransactionCreateWithoutPayoutRequestInput, TransactionUncheckedCreateWithoutPayoutRequestInput>
+  }
+
+  export type UserCreateWithoutPayoutRequestsReceivedInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    walletAddress?: string | null
+    isActive?: boolean
+    totalEarnings?: number
+    tasksCompleted?: number
+    accuracyRate?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskCreateNestedManyWithoutAssignedToInput
+    datasets?: DatasetCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetCreateNestedManyWithoutBudgetAuthorizedByInput
+    labels?: LabelCreateNestedManyWithoutContributorInput
+    payouts?: PayoutCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestCreateNestedManyWithoutCreatedByInput
+    transactions?: TransactionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutPayoutRequestsReceivedInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    walletAddress?: string | null
+    isActive?: boolean
+    totalEarnings?: number
+    tasksCompleted?: number
+    accuracyRate?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
+    datasets?: DatasetUncheckedCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetUncheckedCreateNestedManyWithoutBudgetAuthorizedByInput
+    labels?: LabelUncheckedCreateNestedManyWithoutContributorInput
+    payouts?: PayoutUncheckedCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestUncheckedCreateNestedManyWithoutCreatedByInput
+    transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutPayoutRequestsReceivedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutPayoutRequestsReceivedInput, UserUncheckedCreateWithoutPayoutRequestsReceivedInput>
+  }
+
+  export type UserCreateWithoutPayoutRequestsCreatedInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    walletAddress?: string | null
+    isActive?: boolean
+    totalEarnings?: number
+    tasksCompleted?: number
+    accuracyRate?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskCreateNestedManyWithoutAssignedToInput
+    datasets?: DatasetCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetCreateNestedManyWithoutBudgetAuthorizedByInput
+    labels?: LabelCreateNestedManyWithoutContributorInput
+    payouts?: PayoutCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutValidatorInput
+    payoutRequestsReceived?: PayoutRequestCreateNestedManyWithoutRecipientInput
+    transactions?: TransactionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutPayoutRequestsCreatedInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    walletAddress?: string | null
+    isActive?: boolean
+    totalEarnings?: number
+    tasksCompleted?: number
+    accuracyRate?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
+    datasets?: DatasetUncheckedCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetUncheckedCreateNestedManyWithoutBudgetAuthorizedByInput
+    labels?: LabelUncheckedCreateNestedManyWithoutContributorInput
+    payouts?: PayoutUncheckedCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutValidatorInput
+    payoutRequestsReceived?: PayoutRequestUncheckedCreateNestedManyWithoutRecipientInput
+    transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutPayoutRequestsCreatedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutPayoutRequestsCreatedInput, UserUncheckedCreateWithoutPayoutRequestsCreatedInput>
+  }
+
+  export type PayoutCreateWithoutPayoutRequestInput = {
+    id?: string
+    amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    contributor: UserCreateNestedOneWithoutPayoutsInput
+    dataset: DatasetCreateNestedOneWithoutPayoutsInput
+    label?: LabelCreateNestedOneWithoutPayoutInput
+  }
+
+  export type PayoutUncheckedCreateWithoutPayoutRequestInput = {
+    id?: string
+    amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    contributorId: string
+    datasetId: string
+    labelId?: string | null
+  }
+
+  export type PayoutCreateOrConnectWithoutPayoutRequestInput = {
+    where: PayoutWhereUniqueInput
+    create: XOR<PayoutCreateWithoutPayoutRequestInput, PayoutUncheckedCreateWithoutPayoutRequestInput>
+  }
+
+  export type PayoutCreateManyPayoutRequestInputEnvelope = {
+    data: PayoutCreateManyPayoutRequestInput | PayoutCreateManyPayoutRequestInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ValidationPayoutCreateWithoutPayoutRequestInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    validator: UserCreateNestedOneWithoutValidationPayoutsInput
+    dataset: DatasetCreateNestedOneWithoutValidationPayoutsInput
+    review: ValidationReviewCreateNestedOneWithoutPayoutInput
+  }
+
+  export type ValidationPayoutUncheckedCreateWithoutPayoutRequestInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    validatorId: string
+    datasetId: string
+    reviewId: string
+  }
+
+  export type ValidationPayoutCreateOrConnectWithoutPayoutRequestInput = {
+    where: ValidationPayoutWhereUniqueInput
+    create: XOR<ValidationPayoutCreateWithoutPayoutRequestInput, ValidationPayoutUncheckedCreateWithoutPayoutRequestInput>
+  }
+
+  export type ValidationPayoutCreateManyPayoutRequestInputEnvelope = {
+    data: ValidationPayoutCreateManyPayoutRequestInput | ValidationPayoutCreateManyPayoutRequestInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TransactionUpsertWithoutPayoutRequestInput = {
+    update: XOR<TransactionUpdateWithoutPayoutRequestInput, TransactionUncheckedUpdateWithoutPayoutRequestInput>
+    create: XOR<TransactionCreateWithoutPayoutRequestInput, TransactionUncheckedCreateWithoutPayoutRequestInput>
+    where?: TransactionWhereInput
+  }
+
+  export type TransactionUpdateToOneWithWhereWithoutPayoutRequestInput = {
+    where?: TransactionWhereInput
+    data: XOR<TransactionUpdateWithoutPayoutRequestInput, TransactionUncheckedUpdateWithoutPayoutRequestInput>
+  }
+
+  export type TransactionUpdateWithoutPayoutRequestInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    status?: StringFieldUpdateOperationsInput | string
+    transactionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    toAddress?: StringFieldUpdateOperationsInput | string
+    fromAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneRequiredWithoutTransactionsNestedInput
+  }
+
+  export type TransactionUncheckedUpdateWithoutPayoutRequestInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    status?: StringFieldUpdateOperationsInput | string
+    transactionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    toAddress?: StringFieldUpdateOperationsInput | string
+    fromAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type UserUpsertWithoutPayoutRequestsReceivedInput = {
+    update: XOR<UserUpdateWithoutPayoutRequestsReceivedInput, UserUncheckedUpdateWithoutPayoutRequestsReceivedInput>
+    create: XOR<UserCreateWithoutPayoutRequestsReceivedInput, UserUncheckedCreateWithoutPayoutRequestsReceivedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPayoutRequestsReceivedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPayoutRequestsReceivedInput, UserUncheckedUpdateWithoutPayoutRequestsReceivedInput>
+  }
+
+  export type UserUpdateWithoutPayoutRequestsReceivedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    totalEarnings?: FloatFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    accuracyRate?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUpdateManyWithoutAssignedToNestedInput
+    datasets?: DatasetUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUpdateManyWithoutBudgetAuthorizedByNestedInput
+    labels?: LabelUpdateManyWithoutContributorNestedInput
+    payouts?: PayoutUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUpdateManyWithoutCreatedByNestedInput
+    transactions?: TransactionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPayoutRequestsReceivedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    totalEarnings?: FloatFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    accuracyRate?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    datasets?: DatasetUncheckedUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByNestedInput
+    labels?: LabelUncheckedUpdateManyWithoutContributorNestedInput
+    payouts?: PayoutUncheckedUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+    transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUpsertWithoutPayoutRequestsCreatedInput = {
+    update: XOR<UserUpdateWithoutPayoutRequestsCreatedInput, UserUncheckedUpdateWithoutPayoutRequestsCreatedInput>
+    create: XOR<UserCreateWithoutPayoutRequestsCreatedInput, UserUncheckedCreateWithoutPayoutRequestsCreatedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPayoutRequestsCreatedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPayoutRequestsCreatedInput, UserUncheckedUpdateWithoutPayoutRequestsCreatedInput>
+  }
+
+  export type UserUpdateWithoutPayoutRequestsCreatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    totalEarnings?: FloatFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    accuracyRate?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUpdateManyWithoutAssignedToNestedInput
+    datasets?: DatasetUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUpdateManyWithoutBudgetAuthorizedByNestedInput
+    labels?: LabelUpdateManyWithoutContributorNestedInput
+    payouts?: PayoutUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutValidatorNestedInput
+    payoutRequestsReceived?: PayoutRequestUpdateManyWithoutRecipientNestedInput
+    transactions?: TransactionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPayoutRequestsCreatedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    walletAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    totalEarnings?: FloatFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    accuracyRate?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+    datasets?: DatasetUncheckedUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByNestedInput
+    labels?: LabelUncheckedUpdateManyWithoutContributorNestedInput
+    payouts?: PayoutUncheckedUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutValidatorNestedInput
+    payoutRequestsReceived?: PayoutRequestUncheckedUpdateManyWithoutRecipientNestedInput
+    transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type PayoutUpsertWithWhereUniqueWithoutPayoutRequestInput = {
+    where: PayoutWhereUniqueInput
+    update: XOR<PayoutUpdateWithoutPayoutRequestInput, PayoutUncheckedUpdateWithoutPayoutRequestInput>
+    create: XOR<PayoutCreateWithoutPayoutRequestInput, PayoutUncheckedCreateWithoutPayoutRequestInput>
+  }
+
+  export type PayoutUpdateWithWhereUniqueWithoutPayoutRequestInput = {
+    where: PayoutWhereUniqueInput
+    data: XOR<PayoutUpdateWithoutPayoutRequestInput, PayoutUncheckedUpdateWithoutPayoutRequestInput>
+  }
+
+  export type PayoutUpdateManyWithWhereWithoutPayoutRequestInput = {
+    where: PayoutScalarWhereInput
+    data: XOR<PayoutUpdateManyMutationInput, PayoutUncheckedUpdateManyWithoutPayoutRequestInput>
+  }
+
+  export type ValidationPayoutUpsertWithWhereUniqueWithoutPayoutRequestInput = {
+    where: ValidationPayoutWhereUniqueInput
+    update: XOR<ValidationPayoutUpdateWithoutPayoutRequestInput, ValidationPayoutUncheckedUpdateWithoutPayoutRequestInput>
+    create: XOR<ValidationPayoutCreateWithoutPayoutRequestInput, ValidationPayoutUncheckedCreateWithoutPayoutRequestInput>
+  }
+
+  export type ValidationPayoutUpdateWithWhereUniqueWithoutPayoutRequestInput = {
+    where: ValidationPayoutWhereUniqueInput
+    data: XOR<ValidationPayoutUpdateWithoutPayoutRequestInput, ValidationPayoutUncheckedUpdateWithoutPayoutRequestInput>
+  }
+
+  export type ValidationPayoutUpdateManyWithWhereWithoutPayoutRequestInput = {
+    where: ValidationPayoutScalarWhereInput
+    data: XOR<ValidationPayoutUpdateManyMutationInput, ValidationPayoutUncheckedUpdateManyWithoutPayoutRequestInput>
   }
 
   export type UserCreateWithoutTransactionsInput = {
@@ -15977,8 +24963,13 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskCreateNestedManyWithoutAssignedToInput
     datasets?: DatasetCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetCreateNestedManyWithoutBudgetAuthorizedByInput
     labels?: LabelCreateNestedManyWithoutContributorInput
     payouts?: PayoutCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestCreateNestedManyWithoutRecipientInput
   }
 
   export type UserUncheckedCreateWithoutTransactionsInput = {
@@ -15997,13 +24988,59 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskUncheckedCreateNestedManyWithoutAssignedToInput
     datasets?: DatasetUncheckedCreateNestedManyWithoutCreatedByInput
+    approvedDatasets?: DatasetUncheckedCreateNestedManyWithoutBudgetAuthorizedByInput
     labels?: LabelUncheckedCreateNestedManyWithoutContributorInput
     payouts?: PayoutUncheckedCreateNestedManyWithoutContributorInput
+    validationReviews?: ValidationReviewUncheckedCreateNestedManyWithoutReviewerInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutValidatorInput
+    payoutRequestsCreated?: PayoutRequestUncheckedCreateNestedManyWithoutCreatedByInput
+    payoutRequestsReceived?: PayoutRequestUncheckedCreateNestedManyWithoutRecipientInput
   }
 
   export type UserCreateOrConnectWithoutTransactionsInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutTransactionsInput, UserUncheckedCreateWithoutTransactionsInput>
+  }
+
+  export type PayoutRequestCreateWithoutTransactionInput = {
+    id?: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+    recipient: UserCreateNestedOneWithoutPayoutRequestsReceivedInput
+    createdBy: UserCreateNestedOneWithoutPayoutRequestsCreatedInput
+    annotationPayouts?: PayoutCreateNestedManyWithoutPayoutRequestInput
+    validationPayouts?: ValidationPayoutCreateNestedManyWithoutPayoutRequestInput
+  }
+
+  export type PayoutRequestUncheckedCreateWithoutTransactionInput = {
+    id?: string
+    recipientId: string
+    createdById: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+    annotationPayouts?: PayoutUncheckedCreateNestedManyWithoutPayoutRequestInput
+    validationPayouts?: ValidationPayoutUncheckedCreateNestedManyWithoutPayoutRequestInput
+  }
+
+  export type PayoutRequestCreateOrConnectWithoutTransactionInput = {
+    where: PayoutRequestWhereUniqueInput
+    create: XOR<PayoutRequestCreateWithoutTransactionInput, PayoutRequestUncheckedCreateWithoutTransactionInput>
   }
 
   export type UserUpsertWithoutTransactionsInput = {
@@ -16033,8 +25070,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUpdateManyWithoutAssignedToNestedInput
     datasets?: DatasetUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUpdateManyWithoutBudgetAuthorizedByNestedInput
     labels?: LabelUpdateManyWithoutContributorNestedInput
     payouts?: PayoutUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUpdateManyWithoutRecipientNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTransactionsInput = {
@@ -16053,8 +25095,60 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUncheckedUpdateManyWithoutAssignedToNestedInput
     datasets?: DatasetUncheckedUpdateManyWithoutCreatedByNestedInput
+    approvedDatasets?: DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByNestedInput
     labels?: LabelUncheckedUpdateManyWithoutContributorNestedInput
     payouts?: PayoutUncheckedUpdateManyWithoutContributorNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutReviewerNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutValidatorNestedInput
+    payoutRequestsCreated?: PayoutRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+    payoutRequestsReceived?: PayoutRequestUncheckedUpdateManyWithoutRecipientNestedInput
+  }
+
+  export type PayoutRequestUpsertWithoutTransactionInput = {
+    update: XOR<PayoutRequestUpdateWithoutTransactionInput, PayoutRequestUncheckedUpdateWithoutTransactionInput>
+    create: XOR<PayoutRequestCreateWithoutTransactionInput, PayoutRequestUncheckedCreateWithoutTransactionInput>
+    where?: PayoutRequestWhereInput
+  }
+
+  export type PayoutRequestUpdateToOneWithWhereWithoutTransactionInput = {
+    where?: PayoutRequestWhereInput
+    data: XOR<PayoutRequestUpdateWithoutTransactionInput, PayoutRequestUncheckedUpdateWithoutTransactionInput>
+  }
+
+  export type PayoutRequestUpdateWithoutTransactionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    recipient?: UserUpdateOneRequiredWithoutPayoutRequestsReceivedNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutPayoutRequestsCreatedNestedInput
+    annotationPayouts?: PayoutUpdateManyWithoutPayoutRequestNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutPayoutRequestNestedInput
+  }
+
+  export type PayoutRequestUncheckedUpdateWithoutTransactionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipientId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    annotationPayouts?: PayoutUncheckedUpdateManyWithoutPayoutRequestNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutPayoutRequestNestedInput
   }
 
   export type TaskCreateManyAssignedToInput = {
@@ -16072,6 +25166,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     datasetId: string
     recordId?: string | null
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
   }
 
   export type DatasetCreateManyCreatedByInput = {
@@ -16087,6 +25183,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: number
     rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedById?: string | null
+    budgetAuthorizedAt?: Date | string | null
     maxLabelsPerRecord?: number
     consensusThreshold?: number
     deadline?: Date | string | null
@@ -16095,6 +25202,40 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type DatasetCreateManyBudgetAuthorizedByInput = {
+    id?: string
+    name: string
+    description?: string | null
+    format: string
+    filePath: string
+    totalRecords?: number
+    labeledRecords?: number
+    labelType?: string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: number
+    rewardPerRecord?: number
+    rewardPolicyVersion?: string
+    contributorRewardBps?: number
+    totalRewardLamports?: bigint | number | null
+    contributorPoolLamports?: bigint | number | null
+    validatorPoolLamports?: bigint | number | null
+    approvalStatus?: string
+    budgetAuthorizedLamports?: bigint | number | null
+    budgetAuthorizedContributorLamports?: bigint | number | null
+    budgetAuthorizedValidatorLamports?: bigint | number | null
+    budgetAuthorizedAt?: Date | string | null
+    maxLabelsPerRecord?: number
+    consensusThreshold?: number
+    deadline?: Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdById: string
   }
 
   export type LabelCreateManyContributorInput = {
@@ -16114,6 +25255,8 @@ export namespace Prisma {
   export type PayoutCreateManyContributorInput = {
     id?: string
     amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
     status?: string
     txHash?: string | null
     createdAt?: Date | string
@@ -16121,11 +25264,69 @@ export namespace Prisma {
     processedAt?: Date | string | null
     datasetId: string
     labelId?: string | null
+    payoutRequestId?: string | null
+  }
+
+  export type ValidationReviewCreateManyReviewerInput = {
+    id?: string
+    labelId: string
+    datasetId: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+  }
+
+  export type ValidationPayoutCreateManyValidatorInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    datasetId: string
+    reviewId: string
+    payoutRequestId?: string | null
+  }
+
+  export type PayoutRequestCreateManyCreatedByInput = {
+    id?: string
+    transactionId: string
+    recipientId: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
+  }
+
+  export type PayoutRequestCreateManyRecipientInput = {
+    id?: string
+    transactionId: string
+    createdById: string
+    walletAddress: string
+    amountLamports: bigint | number
+    payoutKind: string
+    reference: string
+    network: string
+    idempotencyKey: string
+    status?: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    settledAt?: Date | string | null
   }
 
   export type TransactionCreateManyUserInput = {
     id?: string
     amount: number
+    amountLamports?: bigint | number | null
     status?: string
     transactionHash?: string | null
     toAddress: string
@@ -16150,6 +25351,8 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataset?: DatasetUpdateOneRequiredWithoutTasksNestedInput
     record?: DataRecordUpdateOneWithoutTasksNestedInput
     labels?: LabelUpdateManyWithoutTaskNestedInput
@@ -16170,6 +25373,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     datasetId?: StringFieldUpdateOperationsInput | string
     recordId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     labels?: LabelUncheckedUpdateManyWithoutTaskNestedInput
   }
 
@@ -16188,6 +25393,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     datasetId?: StringFieldUpdateOperationsInput | string
     recordId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type DatasetUpdateWithoutCreatedByInput = {
@@ -16203,6 +25410,16 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16211,9 +25428,12 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    budgetAuthorizedBy?: UserUpdateOneWithoutApprovedDatasetsNestedInput
     tasks?: TaskUpdateManyWithoutDatasetNestedInput
     records?: DataRecordUpdateManyWithoutDatasetNestedInput
     payouts?: PayoutUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutDatasetNestedInput
   }
 
   export type DatasetUncheckedUpdateWithoutCreatedByInput = {
@@ -16229,6 +25449,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedById?: NullableStringFieldUpdateOperationsInput | string | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16240,6 +25471,8 @@ export namespace Prisma {
     tasks?: TaskUncheckedUpdateManyWithoutDatasetNestedInput
     records?: DataRecordUncheckedUpdateManyWithoutDatasetNestedInput
     payouts?: PayoutUncheckedUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutDatasetNestedInput
   }
 
   export type DatasetUncheckedUpdateManyWithoutCreatedByInput = {
@@ -16255,6 +25488,17 @@ export namespace Prisma {
     labelSchema?: NullableJsonNullValueInput | InputJsonValue
     totalRewardSOL?: FloatFieldUpdateOperationsInput | number
     rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedById?: NullableStringFieldUpdateOperationsInput | string | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
     consensusThreshold?: FloatFieldUpdateOperationsInput | number
     deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16263,6 +25507,118 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DatasetUpdateWithoutBudgetAuthorizedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    format?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    totalRecords?: IntFieldUpdateOperationsInput | number
+    labeledRecords?: IntFieldUpdateOperationsInput | number
+    labelType?: StringFieldUpdateOperationsInput | string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: FloatFieldUpdateOperationsInput | number
+    rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
+    consensusThreshold?: FloatFieldUpdateOperationsInput | number
+    deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneRequiredWithoutDatasetsNestedInput
+    tasks?: TaskUpdateManyWithoutDatasetNestedInput
+    records?: DataRecordUpdateManyWithoutDatasetNestedInput
+    payouts?: PayoutUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutDatasetNestedInput
+  }
+
+  export type DatasetUncheckedUpdateWithoutBudgetAuthorizedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    format?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    totalRecords?: IntFieldUpdateOperationsInput | number
+    labeledRecords?: IntFieldUpdateOperationsInput | number
+    labelType?: StringFieldUpdateOperationsInput | string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: FloatFieldUpdateOperationsInput | number
+    rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
+    consensusThreshold?: FloatFieldUpdateOperationsInput | number
+    deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    tasks?: TaskUncheckedUpdateManyWithoutDatasetNestedInput
+    records?: DataRecordUncheckedUpdateManyWithoutDatasetNestedInput
+    payouts?: PayoutUncheckedUpdateManyWithoutDatasetNestedInput
+    validationReviews?: ValidationReviewUncheckedUpdateManyWithoutDatasetNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutDatasetNestedInput
+  }
+
+  export type DatasetUncheckedUpdateManyWithoutBudgetAuthorizedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    format?: StringFieldUpdateOperationsInput | string
+    filePath?: StringFieldUpdateOperationsInput | string
+    totalRecords?: IntFieldUpdateOperationsInput | number
+    labeledRecords?: IntFieldUpdateOperationsInput | number
+    labelType?: StringFieldUpdateOperationsInput | string
+    labelOptions?: NullableJsonNullValueInput | InputJsonValue
+    labelSchema?: NullableJsonNullValueInput | InputJsonValue
+    totalRewardSOL?: FloatFieldUpdateOperationsInput | number
+    rewardPerRecord?: FloatFieldUpdateOperationsInput | number
+    rewardPolicyVersion?: StringFieldUpdateOperationsInput | string
+    contributorRewardBps?: IntFieldUpdateOperationsInput | number
+    totalRewardLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    contributorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    validatorPoolLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    budgetAuthorizedLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedContributorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedValidatorLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    budgetAuthorizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    maxLabelsPerRecord?: IntFieldUpdateOperationsInput | number
+    consensusThreshold?: FloatFieldUpdateOperationsInput | number
+    deadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    schema?: NullableJsonNullValueInput | InputJsonValue
+    validationRules?: NullableJsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdById?: StringFieldUpdateOperationsInput | string
   }
 
   export type LabelUpdateWithoutContributorInput = {
@@ -16278,6 +25634,7 @@ export namespace Prisma {
     task?: TaskUpdateOneRequiredWithoutLabelsNestedInput
     record?: DataRecordUpdateOneWithoutLabelsNestedInput
     payout?: PayoutUpdateOneWithoutLabelNestedInput
+    validationReview?: ValidationReviewUpdateOneWithoutLabelNestedInput
   }
 
   export type LabelUncheckedUpdateWithoutContributorInput = {
@@ -16293,6 +25650,7 @@ export namespace Prisma {
     taskId?: StringFieldUpdateOperationsInput | string
     recordId?: NullableStringFieldUpdateOperationsInput | string | null
     payout?: PayoutUncheckedUpdateOneWithoutLabelNestedInput
+    validationReview?: ValidationReviewUncheckedUpdateOneWithoutLabelNestedInput
   }
 
   export type LabelUncheckedUpdateManyWithoutContributorInput = {
@@ -16312,6 +25670,8 @@ export namespace Prisma {
   export type PayoutUpdateWithoutContributorInput = {
     id?: StringFieldUpdateOperationsInput | string
     amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     txHash?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16319,11 +25679,14 @@ export namespace Prisma {
     processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataset?: DatasetUpdateOneRequiredWithoutPayoutsNestedInput
     label?: LabelUpdateOneWithoutPayoutNestedInput
+    payoutRequest?: PayoutRequestUpdateOneWithoutAnnotationPayoutsNestedInput
   }
 
   export type PayoutUncheckedUpdateWithoutContributorInput = {
     id?: StringFieldUpdateOperationsInput | string
     amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     txHash?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16331,11 +25694,14 @@ export namespace Prisma {
     processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     datasetId?: StringFieldUpdateOperationsInput | string
     labelId?: NullableStringFieldUpdateOperationsInput | string | null
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PayoutUncheckedUpdateManyWithoutContributorInput = {
     id?: StringFieldUpdateOperationsInput | string
     amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     txHash?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16343,11 +25709,191 @@ export namespace Prisma {
     processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     datasetId?: StringFieldUpdateOperationsInput | string
     labelId?: NullableStringFieldUpdateOperationsInput | string | null
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ValidationReviewUpdateWithoutReviewerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    label?: LabelUpdateOneRequiredWithoutValidationReviewNestedInput
+    dataset?: DatasetUpdateOneRequiredWithoutValidationReviewsNestedInput
+    payout?: ValidationPayoutUpdateOneWithoutReviewNestedInput
+  }
+
+  export type ValidationReviewUncheckedUpdateWithoutReviewerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    labelId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payout?: ValidationPayoutUncheckedUpdateOneWithoutReviewNestedInput
+  }
+
+  export type ValidationReviewUncheckedUpdateManyWithoutReviewerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    labelId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ValidationPayoutUpdateWithoutValidatorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataset?: DatasetUpdateOneRequiredWithoutValidationPayoutsNestedInput
+    review?: ValidationReviewUpdateOneRequiredWithoutPayoutNestedInput
+    payoutRequest?: PayoutRequestUpdateOneWithoutValidationPayoutsNestedInput
+  }
+
+  export type ValidationPayoutUncheckedUpdateWithoutValidatorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    datasetId?: StringFieldUpdateOperationsInput | string
+    reviewId?: StringFieldUpdateOperationsInput | string
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ValidationPayoutUncheckedUpdateManyWithoutValidatorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    datasetId?: StringFieldUpdateOperationsInput | string
+    reviewId?: StringFieldUpdateOperationsInput | string
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PayoutRequestUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transaction?: TransactionUpdateOneRequiredWithoutPayoutRequestNestedInput
+    recipient?: UserUpdateOneRequiredWithoutPayoutRequestsReceivedNestedInput
+    annotationPayouts?: PayoutUpdateManyWithoutPayoutRequestNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutPayoutRequestNestedInput
+  }
+
+  export type PayoutRequestUncheckedUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    recipientId?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    annotationPayouts?: PayoutUncheckedUpdateManyWithoutPayoutRequestNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutPayoutRequestNestedInput
+  }
+
+  export type PayoutRequestUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    recipientId?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PayoutRequestUpdateWithoutRecipientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transaction?: TransactionUpdateOneRequiredWithoutPayoutRequestNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutPayoutRequestsCreatedNestedInput
+    annotationPayouts?: PayoutUpdateManyWithoutPayoutRequestNestedInput
+    validationPayouts?: ValidationPayoutUpdateManyWithoutPayoutRequestNestedInput
+  }
+
+  export type PayoutRequestUncheckedUpdateWithoutRecipientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    annotationPayouts?: PayoutUncheckedUpdateManyWithoutPayoutRequestNestedInput
+    validationPayouts?: ValidationPayoutUncheckedUpdateManyWithoutPayoutRequestNestedInput
+  }
+
+  export type PayoutRequestUncheckedUpdateManyWithoutRecipientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    walletAddress?: StringFieldUpdateOperationsInput | string
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    payoutKind?: StringFieldUpdateOperationsInput | string
+    reference?: StringFieldUpdateOperationsInput | string
+    network?: StringFieldUpdateOperationsInput | string
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    settledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TransactionUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     status?: StringFieldUpdateOperationsInput | string
     transactionHash?: NullableStringFieldUpdateOperationsInput | string | null
     toAddress?: StringFieldUpdateOperationsInput | string
@@ -16357,11 +25903,13 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payoutRequest?: PayoutRequestUpdateOneWithoutTransactionNestedInput
   }
 
   export type TransactionUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     status?: StringFieldUpdateOperationsInput | string
     transactionHash?: NullableStringFieldUpdateOperationsInput | string | null
     toAddress?: StringFieldUpdateOperationsInput | string
@@ -16371,11 +25919,13 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payoutRequest?: PayoutRequestUncheckedUpdateOneWithoutTransactionNestedInput
   }
 
   export type TransactionUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
     status?: StringFieldUpdateOperationsInput | string
     transactionHash?: NullableStringFieldUpdateOperationsInput | string | null
     toAddress?: StringFieldUpdateOperationsInput | string
@@ -16402,6 +25952,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     recordId?: string | null
     assignedToId?: string | null
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
   }
 
   export type DataRecordCreateManyDatasetInput = {
@@ -16416,6 +25968,8 @@ export namespace Prisma {
   export type PayoutCreateManyDatasetInput = {
     id?: string
     amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
     status?: string
     txHash?: string | null
     createdAt?: Date | string
@@ -16423,6 +25977,31 @@ export namespace Prisma {
     processedAt?: Date | string | null
     contributorId: string
     labelId?: string | null
+    payoutRequestId?: string | null
+  }
+
+  export type ValidationReviewCreateManyDatasetInput = {
+    id?: string
+    labelId: string
+    reviewerId: string
+    decision: string
+    reviewedAt?: Date | string
+    rewardEligible?: boolean
+    rewardFinalizedAt?: Date | string | null
+  }
+
+  export type ValidationPayoutCreateManyDatasetInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    validatorId: string
+    reviewId: string
+    payoutRequestId?: string | null
   }
 
   export type TaskUpdateWithoutDatasetInput = {
@@ -16438,6 +26017,8 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     record?: DataRecordUpdateOneWithoutTasksNestedInput
     assignedTo?: UserUpdateOneWithoutTasksNestedInput
     labels?: LabelUpdateManyWithoutTaskNestedInput
@@ -16458,6 +26039,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     recordId?: NullableStringFieldUpdateOperationsInput | string | null
     assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     labels?: LabelUncheckedUpdateManyWithoutTaskNestedInput
   }
 
@@ -16476,6 +26059,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     recordId?: NullableStringFieldUpdateOperationsInput | string | null
     assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type DataRecordUpdateWithoutDatasetInput = {
@@ -16512,6 +26097,8 @@ export namespace Prisma {
   export type PayoutUpdateWithoutDatasetInput = {
     id?: StringFieldUpdateOperationsInput | string
     amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     txHash?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16519,11 +26106,14 @@ export namespace Prisma {
     processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contributor?: UserUpdateOneRequiredWithoutPayoutsNestedInput
     label?: LabelUpdateOneWithoutPayoutNestedInput
+    payoutRequest?: PayoutRequestUpdateOneWithoutAnnotationPayoutsNestedInput
   }
 
   export type PayoutUncheckedUpdateWithoutDatasetInput = {
     id?: StringFieldUpdateOperationsInput | string
     amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     txHash?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16531,11 +26121,14 @@ export namespace Prisma {
     processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contributorId?: StringFieldUpdateOperationsInput | string
     labelId?: NullableStringFieldUpdateOperationsInput | string | null
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PayoutUncheckedUpdateManyWithoutDatasetInput = {
     id?: StringFieldUpdateOperationsInput | string
     amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     txHash?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16543,6 +26136,81 @@ export namespace Prisma {
     processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contributorId?: StringFieldUpdateOperationsInput | string
     labelId?: NullableStringFieldUpdateOperationsInput | string | null
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ValidationReviewUpdateWithoutDatasetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    label?: LabelUpdateOneRequiredWithoutValidationReviewNestedInput
+    reviewer?: UserUpdateOneRequiredWithoutValidationReviewsNestedInput
+    payout?: ValidationPayoutUpdateOneWithoutReviewNestedInput
+  }
+
+  export type ValidationReviewUncheckedUpdateWithoutDatasetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    labelId?: StringFieldUpdateOperationsInput | string
+    reviewerId?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payout?: ValidationPayoutUncheckedUpdateOneWithoutReviewNestedInput
+  }
+
+  export type ValidationReviewUncheckedUpdateManyWithoutDatasetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    labelId?: StringFieldUpdateOperationsInput | string
+    reviewerId?: StringFieldUpdateOperationsInput | string
+    decision?: StringFieldUpdateOperationsInput | string
+    reviewedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rewardEligible?: BoolFieldUpdateOperationsInput | boolean
+    rewardFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ValidationPayoutUpdateWithoutDatasetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validator?: UserUpdateOneRequiredWithoutValidationPayoutsNestedInput
+    review?: ValidationReviewUpdateOneRequiredWithoutPayoutNestedInput
+    payoutRequest?: PayoutRequestUpdateOneWithoutValidationPayoutsNestedInput
+  }
+
+  export type ValidationPayoutUncheckedUpdateWithoutDatasetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validatorId?: StringFieldUpdateOperationsInput | string
+    reviewId?: StringFieldUpdateOperationsInput | string
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ValidationPayoutUncheckedUpdateManyWithoutDatasetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validatorId?: StringFieldUpdateOperationsInput | string
+    reviewId?: StringFieldUpdateOperationsInput | string
+    payoutRequestId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TaskCreateManyRecordInput = {
@@ -16560,6 +26228,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     datasetId: string
     assignedToId?: string | null
+    reviewsFinalizedAt?: Date | string | null
+    rewardsFinalizedAt?: Date | string | null
   }
 
   export type LabelCreateManyRecordInput = {
@@ -16589,6 +26259,8 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     dataset?: DatasetUpdateOneRequiredWithoutTasksNestedInput
     assignedTo?: UserUpdateOneWithoutTasksNestedInput
     labels?: LabelUpdateManyWithoutTaskNestedInput
@@ -16609,6 +26281,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     datasetId?: StringFieldUpdateOperationsInput | string
     assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     labels?: LabelUncheckedUpdateManyWithoutTaskNestedInput
   }
 
@@ -16627,6 +26301,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     datasetId?: StringFieldUpdateOperationsInput | string
     assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rewardsFinalizedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type LabelUpdateWithoutRecordInput = {
@@ -16642,6 +26318,7 @@ export namespace Prisma {
     task?: TaskUpdateOneRequiredWithoutLabelsNestedInput
     contributor?: UserUpdateOneRequiredWithoutLabelsNestedInput
     payout?: PayoutUpdateOneWithoutLabelNestedInput
+    validationReview?: ValidationReviewUpdateOneWithoutLabelNestedInput
   }
 
   export type LabelUncheckedUpdateWithoutRecordInput = {
@@ -16657,6 +26334,7 @@ export namespace Prisma {
     taskId?: StringFieldUpdateOperationsInput | string
     contributorId?: StringFieldUpdateOperationsInput | string
     payout?: PayoutUncheckedUpdateOneWithoutLabelNestedInput
+    validationReview?: ValidationReviewUncheckedUpdateOneWithoutLabelNestedInput
   }
 
   export type LabelUncheckedUpdateManyWithoutRecordInput = {
@@ -16700,6 +26378,7 @@ export namespace Prisma {
     record?: DataRecordUpdateOneWithoutLabelsNestedInput
     contributor?: UserUpdateOneRequiredWithoutLabelsNestedInput
     payout?: PayoutUpdateOneWithoutLabelNestedInput
+    validationReview?: ValidationReviewUpdateOneWithoutLabelNestedInput
   }
 
   export type LabelUncheckedUpdateWithoutTaskInput = {
@@ -16715,6 +26394,7 @@ export namespace Prisma {
     recordId?: NullableStringFieldUpdateOperationsInput | string | null
     contributorId?: StringFieldUpdateOperationsInput | string
     payout?: PayoutUncheckedUpdateOneWithoutLabelNestedInput
+    validationReview?: ValidationReviewUncheckedUpdateOneWithoutLabelNestedInput
   }
 
   export type LabelUncheckedUpdateManyWithoutTaskInput = {
@@ -16729,6 +26409,122 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     recordId?: NullableStringFieldUpdateOperationsInput | string | null
     contributorId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PayoutCreateManyPayoutRequestInput = {
+    id?: string
+    amountSOL: number
+    amountLamports?: bigint | number | null
+    kind?: string
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    contributorId: string
+    datasetId: string
+    labelId?: string | null
+  }
+
+  export type ValidationPayoutCreateManyPayoutRequestInput = {
+    id?: string
+    amountSOL: number
+    amountLamports: bigint | number
+    status?: string
+    txHash?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    processedAt?: Date | string | null
+    validatorId: string
+    datasetId: string
+    reviewId: string
+  }
+
+  export type PayoutUpdateWithoutPayoutRequestInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contributor?: UserUpdateOneRequiredWithoutPayoutsNestedInput
+    dataset?: DatasetUpdateOneRequiredWithoutPayoutsNestedInput
+    label?: LabelUpdateOneWithoutPayoutNestedInput
+  }
+
+  export type PayoutUncheckedUpdateWithoutPayoutRequestInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contributorId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    labelId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PayoutUncheckedUpdateManyWithoutPayoutRequestInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    kind?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contributorId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    labelId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ValidationPayoutUpdateWithoutPayoutRequestInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validator?: UserUpdateOneRequiredWithoutValidationPayoutsNestedInput
+    dataset?: DatasetUpdateOneRequiredWithoutValidationPayoutsNestedInput
+    review?: ValidationReviewUpdateOneRequiredWithoutPayoutNestedInput
+  }
+
+  export type ValidationPayoutUncheckedUpdateWithoutPayoutRequestInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validatorId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    reviewId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ValidationPayoutUncheckedUpdateManyWithoutPayoutRequestInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amountSOL?: FloatFieldUpdateOperationsInput | number
+    amountLamports?: BigIntFieldUpdateOperationsInput | bigint | number
+    status?: StringFieldUpdateOperationsInput | string
+    txHash?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validatorId?: StringFieldUpdateOperationsInput | string
+    datasetId?: StringFieldUpdateOperationsInput | string
+    reviewId?: StringFieldUpdateOperationsInput | string
   }
 
 

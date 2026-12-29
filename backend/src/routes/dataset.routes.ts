@@ -80,6 +80,19 @@ router.post(
   datasetController.publishDataset
 );
 
+router.post(
+  '/:id/approval',
+  authenticate,
+  authorize(UserRole.ADMIN),
+  validate([
+    param('id').isUUID(),
+    body('action').isIn(['approve', 'reject']),
+    body('totalRewardSOL').optional().isFloat({ min: 0 }),
+    body('contributorRewardBps').optional().isInt({ min: 0, max: 10_000 }),
+  ]),
+  datasetController.approveBudget
+);
+
 /**
  * @swagger
  * /datasets/{id}:

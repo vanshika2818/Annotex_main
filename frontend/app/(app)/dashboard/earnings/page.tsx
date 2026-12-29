@@ -21,6 +21,20 @@ import { API_BASE_URL } from "@/lib/constants";
 type PendingPayout = {
   totalPendingSOL: number;
   totalPendingCount: number;
+  pendingLamports: string;
+  processingLamports: string;
+  completedLamports: string;
+  completedReviewCount: number;
+  payouts: Array<{
+    id: string;
+    amountSOL: number;
+    amountLamports: string;
+    status: string;
+    kind: "annotation" | "validation";
+    createdAt: string;
+    dataset?: { name: string };
+    review?: { decision: string; reviewedAt: string };
+  }>;
 };
 
 type Transaction = {
@@ -86,17 +100,18 @@ export default function EarningsPage() {
         ),
       ]);
 
-      if (pendingData.status === "fulfilled") {
-        setPending(pendingData.value);
-      } else {
-        setPending({ totalPendingSOL: 0, totalPendingCount: 0 });
-      }
+      if (pendingData.status === "fulfilled") setPending(pendingData.value);
+      else setPending(null);
 
       if (txData.status === "fulfilled") {
         setTransactions(txData.value.transactions ?? []);
       } else {
         setTransactions([]);
       }
+      const errors = [pendingData, txData]
+        .filter((result): result is PromiseRejectedResult => result.status === "rejected")
+        .map((result) => result.reason instanceof Error ? result.reason.message : "An earnings request failed.");
+      if (errors.length) setFeedback(errors.join(" "));
     } catch (error) {
       setFeedback(error instanceof Error ? error.message : "Failed to load earnings data");
     } finally {
@@ -203,8 +218,8 @@ export default function EarningsPage() {
             <p className="eyebrow text-xs text-muted">Ready for Payout</p>
             <CircleDollarSign className="size-4 text-muted" aria-hidden="true" />
           </div>
-          <p className="mt-3 font-mono text-3xl font-bold">{pending?.totalPendingSOL ?? 0} SOL</p>
-          <p className="mt-1 text-xs text-muted">Across {pending?.totalPendingCount ?? 0} payout items</p>
+          <p className="mt-3 font-mono text-3xl font-bold">{pending ? `${pending.totalPendingSOL} SOL` : loading ? "Loading…" : "Unavailable"}</p>
+          <p className="mt-1 text-xs text-muted">{pending ? `Across ${pending.totalPendingCount} pending or processing payout items` : "Could not load payout data"}</p>
         </article>
 
         <article className="card rounded-[1.75rem] p-6">
@@ -227,6 +242,66 @@ export default function EarningsPage() {
           <p className="mt-1 text-xs text-muted">Total transaction entries</p>
         </article>
       </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        {([
+          ["Pending", pending?.pendingLamports],
+          ["Processing", pending?.processingLamports],
+          ["Completed", pending?.completedLamports],
+        ] as const).map(([label, amount]) => (
+          <article className="card rounded-[1.5rem] p-5" key={label}>
+            <p className="text-xs text-muted">{label} rewards</p>
+            <p className="mt-2 font-mono text-xl font-semibold">{amount === undefined ? "Unavailable" : `${(Number(BigInt(amount)) / 1_000_000_000).toFixed(9)} SOL`}</p>
+          </article>
+        ))}
+      </div>
+
+      {user?.role === "validator" ? (
+        <article className="card rounded-[1.75rem] p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-mono text-2xl font-semibold">Validation rewards</h2>
+              <p className="mt-1 text-sm text-muted">{pending ? `${pending.completedReviewCount} completed reviews recorded` : "Review history unavailable"}</p>
+            </div>
+            <span className="rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-900">Eligible reviews on other owners’ datasets</span>
+          </div>
+          <div className="mt-4 space-y-2">
+            {(pending?.payouts ?? []).filter((payout) => payout.kind === "validation").map((payout) => (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-black/8 bg-white/60 px-4 py-3 text-sm" key={payout.id}>
+                <div>
+                  <p className="font-semibold">Validation · {payout.review?.decision ?? "review"}</p>
+                  <p className="text-xs text-muted">{payout.dataset?.name ?? "Dataset"} · {new Date(payout.createdAt).toLocaleString()}</p>
+                </div>
+                <div className="text-right">
+                  <p className="font-mono font-semibold">{(Number(BigInt(payout.amountLamports)) / 1_000_000_000).toFixed(9)} SOL</p>
+                  <p className="text-xs capitalize text-muted">{payout.status}</p>
+                </div>
+              </div>
+            ))}
+            {pending && !pending.payouts.some((payout) => payout.kind === "validation") ? <p className="text-sm text-muted">No validator reward payouts yet.</p> : null}
+          </div>
+        </article>
+      ) : null}
+
+      <article className="card rounded-[1.75rem] p-6">
+        <h2 className="font-mono text-xl font-semibold">Reward history</h2>
+        <div className="mt-3 space-y-2">
+          {(pending?.payouts ?? []).map((payout) => (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-black/8 bg-white/60 px-4 py-3 text-sm" key={payout.id}>
+              <div>
+                <p className="font-semibold capitalize">{payout.kind} reward · {payout.dataset?.name ?? "Dataset"}</p>
+                <p className="text-xs text-muted">{new Date(payout.createdAt).toLocaleString()}</p>
+              </div>
+              <div className="text-right">
+                <p className="font-mono font-semibold">{(Number(BigInt(payout.amountLamports)) / 1_000_000_000).toFixed(9)} SOL</p>
+                <p className="text-xs capitalize text-muted">{payout.status}</p>
+              </div>
+            </div>
+          ))}
+          {pending && pending.payouts.length === 0 ? <p className="text-sm text-muted">No reward payouts yet.</p> : null}
+          {!pending && !loading ? <p className="text-sm text-muted">Reward history could not be loaded.</p> : null}
+        </div>
+      </article>
 
       {/* Transactions Section */}
       <article className="card rounded-[1.75rem] p-6">

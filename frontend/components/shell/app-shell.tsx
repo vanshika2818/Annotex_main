@@ -20,9 +20,11 @@ const navigationByRole: Record<string, NavItem[]> = {
     { href: "/dashboard", label: "Dashboard", caption: "Admin overview & analytics", roles: ["admin"] },
     { href: "/dashboard/tasks", label: "Tasks", caption: "Create & manage tasks", roles: ["admin"] },
     { href: "/dashboard/review", label: "Label Review", caption: "Review & approve labels", roles: ["admin"] },
+    { href: "/dashboard/upload-dataset", label: "Upload Dataset", caption: "Create dataset and set budget", roles: ["admin"] },
     { href: "/dashboard/users", label: "Users", caption: "Manage contributors", roles: ["admin"] },
     { href: "/dashboard/promote", label: "Promote / Demote", caption: "Manage contributor & validator roles", roles: ["admin"] },
     { href: "/dashboard/payouts", label: "Payouts", caption: "Manage payouts", roles: ["admin"] },
+    { href: "/dashboard/dataset-approvals", label: "Dataset Approvals", caption: "Authorize validator budgets", roles: ["admin"] },
     { href: "/dashboard/analytics", label: "Analytics", caption: "View metrics & insights", roles: ["admin"] },
   ],
   validator: [

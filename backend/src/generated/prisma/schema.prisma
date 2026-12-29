@@ -28,42 +28,61 @@ model User {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  tasks        Task[]        @relation("TaskAssignee")
-  datasets     Dataset[]
-  labels       Label[]
-  payouts      Payout[]
-  transactions Transaction[]
+  tasks                  Task[]             @relation("TaskAssignee")
+  datasets               Dataset[]
+  approvedDatasets       Dataset[]          @relation("DatasetApprover")
+  labels                 Label[]
+  payouts                Payout[]
+  validationReviews      ValidationReview[]
+  validationPayouts      ValidationPayout[]
+  payoutRequestsCreated  PayoutRequest[]    @relation("PayoutRequestCreator")
+  payoutRequestsReceived PayoutRequest[]    @relation("PayoutRequestRecipient")
+  transactions           Transaction[]
 
   @@map("users")
 }
 
 model Dataset {
-  id                 String    @id @default(uuid()) @db.Uuid
-  name               String
-  description        String?
-  format             String
-  filePath           String
-  totalRecords       Int       @default(0)
-  labeledRecords     Int       @default(0)
-  labelType          String    @default("text")
-  labelOptions       Json?
-  labelSchema        Json?
-  totalRewardSOL     Float     @default(0)
-  rewardPerRecord    Float     @default(0)
-  maxLabelsPerRecord Int       @default(3)
-  consensusThreshold Float     @default(0.67)
-  deadline           DateTime?
-  schema             Json?
-  validationRules    Json?
-  isActive           Boolean   @default(true)
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
-  createdById        String    @db.Uuid
+  id                                  String    @id @default(uuid()) @db.Uuid
+  name                                String
+  description                         String?
+  format                              String
+  filePath                            String
+  totalRecords                        Int       @default(0)
+  labeledRecords                      Int       @default(0)
+  labelType                           String    @default("text")
+  labelOptions                        Json?
+  labelSchema                         Json?
+  totalRewardSOL                      Float     @default(0)
+  rewardPerRecord                     Float     @default(0)
+  rewardPolicyVersion                 String    @default("legacy_contributor_only")
+  contributorRewardBps                Int       @default(8000)
+  totalRewardLamports                 BigInt?
+  contributorPoolLamports             BigInt?
+  validatorPoolLamports               BigInt?
+  approvalStatus                      String    @default("approved")
+  budgetAuthorizedLamports            BigInt?
+  budgetAuthorizedContributorLamports BigInt?
+  budgetAuthorizedValidatorLamports   BigInt?
+  budgetAuthorizedById                String?   @db.Uuid
+  budgetAuthorizedAt                  DateTime?
+  maxLabelsPerRecord                  Int       @default(3)
+  consensusThreshold                  Float     @default(0.67)
+  deadline                            DateTime?
+  schema                              Json?
+  validationRules                     Json?
+  isActive                            Boolean   @default(true)
+  createdAt                           DateTime  @default(now())
+  updatedAt                           DateTime  @updatedAt
+  createdById                         String    @db.Uuid
 
-  createdBy User         @relation(fields: [createdById], references: [id])
-  tasks     Task[]
-  records   DataRecord[]
-  payouts   Payout[]
+  createdBy          User               @relation(fields: [createdById], references: [id])
+  budgetAuthorizedBy User?              @relation("DatasetApprover", fields: [budgetAuthorizedById], references: [id])
+  tasks              Task[]
+  records            DataRecord[]
+  payouts            Payout[]
+  validationReviews  ValidationReview[]
+  validationPayouts  ValidationPayout[]
 
   @@map("datasets")
 }
@@ -102,6 +121,8 @@ model Task {
   datasetId          String    @db.Uuid
   recordId           String?   @db.Uuid
   assignedToId       String?   @db.Uuid
+  reviewsFinalizedAt DateTime?
+  rewardsFinalizedAt DateTime?
 
   dataset    Dataset     @relation(fields: [datasetId], references: [id], onDelete: Cascade)
   record     DataRecord? @relation(fields: [recordId], references: [id], onDelete: SetNull)
@@ -127,10 +148,11 @@ model Label {
   recordId         String?  @db.Uuid
   contributorId    String   @db.Uuid
 
-  task        Task        @relation(fields: [taskId], references: [id], onDelete: Cascade)
-  record      DataRecord? @relation(fields: [recordId], references: [id], onDelete: SetNull)
-  contributor User        @relation(fields: [contributorId], references: [id])
-  payout      Payout?
+  task             Task              @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  record           DataRecord?       @relation(fields: [recordId], references: [id], onDelete: SetNull)
+  contributor      User              @relation(fields: [contributorId], references: [id])
+  payout           Payout?
+  validationReview ValidationReview?
 
   @@index([taskId])
   @@index([recordId])
@@ -138,29 +160,104 @@ model Label {
 }
 
 model Payout {
-  id            String    @id @default(uuid()) @db.Uuid
-  amountSOL     Float
-  status        String    @default("pending")
-  txHash        String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  processedAt   DateTime?
-  contributorId String    @db.Uuid
-  datasetId     String    @db.Uuid
-  labelId       String?   @unique @db.Uuid
+  id              String    @id @default(uuid()) @db.Uuid
+  amountSOL       Float
+  amountLamports  BigInt?
+  kind            String    @default("annotation")
+  status          String    @default("pending")
+  txHash          String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  processedAt     DateTime?
+  contributorId   String    @db.Uuid
+  datasetId       String    @db.Uuid
+  labelId         String?   @unique @db.Uuid
+  payoutRequestId String?   @db.Uuid
 
-  contributor User    @relation(fields: [contributorId], references: [id])
-  dataset     Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
-  label       Label?  @relation(fields: [labelId], references: [id], onDelete: SetNull)
+  contributor   User           @relation(fields: [contributorId], references: [id])
+  dataset       Dataset        @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  label         Label?         @relation(fields: [labelId], references: [id], onDelete: SetNull)
+  payoutRequest PayoutRequest? @relation(fields: [payoutRequestId], references: [id], onDelete: SetNull)
 
   @@index([contributorId])
   @@index([datasetId])
   @@map("payouts")
 }
 
+model ValidationReview {
+  id                String    @id @default(uuid()) @db.Uuid
+  labelId           String    @unique @db.Uuid
+  reviewerId        String    @db.Uuid
+  datasetId         String    @db.Uuid
+  decision          String
+  reviewedAt        DateTime  @default(now())
+  rewardEligible    Boolean   @default(false)
+  rewardFinalizedAt DateTime?
+
+  label    Label             @relation(fields: [labelId], references: [id], onDelete: Cascade)
+  reviewer User              @relation(fields: [reviewerId], references: [id], onDelete: Restrict)
+  dataset  Dataset           @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  payout   ValidationPayout?
+
+  @@index([reviewerId, reviewedAt])
+  @@index([datasetId, reviewedAt])
+  @@map("validation_reviews")
+}
+
+model ValidationPayout {
+  id              String    @id @default(uuid()) @db.Uuid
+  amountSOL       Float
+  amountLamports  BigInt
+  status          String    @default("pending")
+  txHash          String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  processedAt     DateTime?
+  validatorId     String    @db.Uuid
+  datasetId       String    @db.Uuid
+  reviewId        String    @unique @db.Uuid
+  payoutRequestId String?   @db.Uuid
+
+  validator     User             @relation(fields: [validatorId], references: [id], onDelete: Restrict)
+  dataset       Dataset          @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  review        ValidationReview @relation(fields: [reviewId], references: [id], onDelete: Restrict)
+  payoutRequest PayoutRequest?   @relation(fields: [payoutRequestId], references: [id], onDelete: SetNull)
+
+  @@index([validatorId, status])
+  @@index([datasetId])
+  @@map("validation_payouts")
+}
+
+model PayoutRequest {
+  id             String    @id @default(uuid()) @db.Uuid
+  transactionId  String    @unique @db.Uuid
+  recipientId    String    @db.Uuid
+  createdById    String    @db.Uuid
+  walletAddress  String
+  amountLamports BigInt
+  payoutKind     String
+  reference      String    @unique
+  network        String
+  idempotencyKey String    @unique
+  status         String    @default("processing")
+  createdAt      DateTime  @default(now())
+  expiresAt      DateTime
+  settledAt      DateTime?
+
+  transaction       Transaction        @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  recipient         User               @relation("PayoutRequestRecipient", fields: [recipientId], references: [id], onDelete: Restrict)
+  createdBy         User               @relation("PayoutRequestCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  annotationPayouts Payout[]
+  validationPayouts ValidationPayout[]
+
+  @@index([recipientId, status])
+  @@map("payout_requests")
+}
+
 model Transaction {
   id              String    @id @default(uuid()) @db.Uuid
   amount          Float
+  amountLamports  BigInt?
   status          String    @default("pending")
   transactionHash String?
   toAddress       String
@@ -172,7 +269,8 @@ model Transaction {
   completedAt     DateTime?
   userId          String    @db.Uuid
 
-  user User @relation(fields: [userId], references: [id])
+  user          User           @relation(fields: [userId], references: [id])
+  payoutRequest PayoutRequest?
 
   @@map("transactions")
 }

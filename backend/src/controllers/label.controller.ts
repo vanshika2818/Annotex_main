@@ -105,7 +105,7 @@ export class LabelController {
       return;
     }
 
-    const label = await this.labelService.approveLabel(id);
+    const label = await this.labelService.approveLabel(id, req.userId!, req.user!.role);
 
     const response: ApiResponse = {
       success: true,
@@ -128,7 +128,7 @@ export class LabelController {
       return;
     }
 
-    const label = await this.labelService.rejectLabel(id, parsed.data.reason);
+    const label = await this.labelService.rejectLabel(id, parsed.data.reason, req.userId!, req.user!.role);
 
     const response: ApiResponse = {
       success: true,
@@ -153,7 +153,7 @@ export class LabelController {
 
     const { isAccepted, action, reason } = parsed.data;
     const accepted = typeof isAccepted === 'boolean' ? isAccepted : action === 'approve';
-    const label = await this.labelService.updateLabelStatus(id, accepted, reason);
+    const label = await this.labelService.updateLabelStatus(id, accepted, reason, req.userId!, req.user!.role);
 
     const response: ApiResponse = {
       success: true,

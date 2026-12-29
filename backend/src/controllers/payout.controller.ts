@@ -39,6 +39,7 @@ export class PayoutController {
 
   getPendingPayouts = asyncHandler(async (req: Request, res: Response) => {
     const contributorId = req.userId!;
+    await this.blockchainService.expireStalePayoutRequests();
     const result = await this.payoutService.getContributorPendingPayouts(contributorId);
 
     const response: ApiResponse = {
@@ -58,17 +59,18 @@ export class PayoutController {
       return;
     }
 
-    const { userId, datasetId } = parsed.data;
+    const { userId, datasetId, payoutKind } = parsed.data;
 
-    const payoutRequest = await this.blockchainService.createContributorPayoutRequest({
+    const payoutRequest = await this.blockchainService.createPayoutRequest({
       adminUserId: req.userId!,
-      contributorId: userId,
+      recipientId: userId,
+      payoutKind,
       datasetId,
     });
 
     const response: ApiResponse = {
       success: true,
-      message: 'Contributor payout request created successfully',
+      message: `${payoutKind === 'validation' ? 'Validator' : 'Contributor'} payout request created successfully`,
       data: payoutRequest,
       timestamp: new Date().toISOString(),
     };

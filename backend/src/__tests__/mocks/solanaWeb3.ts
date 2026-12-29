@@ -27,14 +27,25 @@ export class PublicKey {
 }
 
 export class Keypair {
-  publicKey = new PublicKey('11111111111111111111111111111111');
+  publicKey: PublicKey;
   secretKey = new Uint8Array(64);
   static generate() {
-    return new Keypair();
+    generatedReference += 1;
+    return new Keypair(new PublicKey(String(generatedReference % 9 + 1).repeat(32)));
   }
   static fromSecretKey() {
     return new Keypair();
   }
+  constructor(publicKey = new PublicKey('11111111111111111111111111111111')) {
+    this.publicKey = publicKey;
+  }
+}
+
+let generatedReference = 0;
+export const mockSolanaState = { signatures: [] as Array<{ signature: string }>, failValidation: false };
+export function resetMockSolana() {
+  mockSolanaState.signatures = [];
+  mockSolanaState.failValidation = false;
 }
 
 export class Connection {
@@ -55,6 +66,9 @@ export class Connection {
   }
   async confirmTransaction() {
     return { value: { err: null } };
+  }
+  async getSignaturesForAddress() {
+    return mockSolanaState.signatures;
   }
 }
 

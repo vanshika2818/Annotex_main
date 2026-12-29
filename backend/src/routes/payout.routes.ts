@@ -23,6 +23,7 @@ router.post(
   validate([
     body('userId').isUUID(),
     body('datasetId').optional().isUUID(),
+    body('payoutKind').optional().isIn(['annotation', 'validation']),
   ]),
   payoutController.triggerPayout
 );
